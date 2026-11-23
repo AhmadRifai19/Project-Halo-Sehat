@@ -20,6 +20,7 @@ import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
+import androidx.credentials.exceptions.NoCredentialException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.firebase.FirebaseApp
 import kotlinx.coroutines.launch
@@ -129,7 +130,9 @@ class LoginActivity : AppCompatActivity() {
                 }
             }
         } catch (e: GetCredentialCancellationException) {
-            // Handle cancellation
+            // Handle user cancellation silently
+        } catch (e: NoCredentialException) {
+            Toast.makeText(this, "Tidak ada kredensial Google yang tersedia.", Toast.LENGTH_SHORT).show()
         } catch (e: GetCredentialException) {
             Toast.makeText(this, "Google Sign-In Gagal: ${e.message}", Toast.LENGTH_SHORT).show()
         }
