@@ -33,8 +33,8 @@ class LoginActivity : AppCompatActivity() {
     private var isPasswordVisible = false
     private lateinit var auth: FirebaseAuth
     private lateinit var firestore: FirebaseFirestore
-    private val credentialManager = CredentialManager.create(this)
-    private val WEB_CLIENT_ID = getString(R.string.default_web_client_id)
+    private lateinit var credentialManager: CredentialManager
+    private lateinit var webClientId: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,6 +43,8 @@ class LoginActivity : AppCompatActivity() {
         FirebaseApp.initializeApp(this)
         auth = FirebaseAuth.getInstance()
         firestore = FirebaseFirestore.getInstance()
+        credentialManager = CredentialManager.create(this)
+        webClientId = getString(R.string.default_web_client_id)
 
         val etEmailOrPhone = findViewById<EditText>(R.id.et_email)
         val etPassword = findViewById<EditText>(R.id.et_password)
@@ -105,7 +107,7 @@ class LoginActivity : AppCompatActivity() {
 
     private fun signInGoogle() {
         val googleIdOption = GetGoogleIdOption.Builder()
-            .setServerClientId(WEB_CLIENT_ID)
+            .setServerClientId(webClientId)
             .setFilterByAuthorizedAccounts(true)
             .build()
 
