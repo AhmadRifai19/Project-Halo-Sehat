@@ -72,7 +72,7 @@ class SplashActivity : AppCompatActivity() {
 
             if (user != null && user.isEmailVerified) {
                 // Sesi valid, langsung ke Beranda
-                startActivity(Intent(this, BerandaActivity::class.java))
+                startActivity(Intent(this, MainActivity::class.java))
             } else {
                 // Harus login
                 startActivity(Intent(this, LoginActivity::class.java))
