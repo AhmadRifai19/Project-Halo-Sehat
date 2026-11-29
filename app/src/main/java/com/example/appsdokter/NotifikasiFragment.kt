@@ -11,8 +11,14 @@ class NotifikasiFragment : Fragment(R.layout.activity_notifikasi) {
 
         val tombol = view.findViewById<Button>(R.id.btn_tandai_dibaca)
         tombol.setOnClickListener {
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.fragmentContainer, NotifikasiSemuaFragment())
+            val activity = requireActivity()
+            val containerId = when {
+                activity.findViewById<View?>(R.id.fragmentContainer) != null -> R.id.fragmentContainer
+                activity.findViewById<View?>(R.id.fragment_container) != null -> R.id.fragment_container
+                else -> return@setOnClickListener
+            }
+            activity.supportFragmentManager.beginTransaction()
+                .replace(containerId, NotifikasiSemuaFragment())
                 .commit()
         }
     }

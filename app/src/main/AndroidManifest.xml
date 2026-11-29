@@ -85,6 +85,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".ProfilKesehatanActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".DetailProfilActivity"
             android:exported="false" />
 
