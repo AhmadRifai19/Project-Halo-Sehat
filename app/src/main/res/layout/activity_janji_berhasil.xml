@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F7FC">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="152dp"
+        android:orientation="vertical"
+        android:background="#2879C7"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="18dp">
+
+        <!-- STATUS BAR -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="9.41"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <!-- JUDUL -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Buat Janji Temu"
+                android:textColor="#FFFFFF"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Pilih tempat layanan kesehatan Anda."
+                android:textColor="#DFEDFF"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- KONTEN -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="16dp">
+
+            <!-- KARTU UTAMA -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="408dp"
+                android:orientation="vertical"
+                android:background="@drawable/bg_kartu_berhasil"
+                android:padding="18dp">
+
+                <!-- GAMBAR SUKSES -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:background="@drawable/bg_gambar_sukses">
+
+                    <ImageView
+                        android:id="@+id/imgSuksesOuter"
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
+                        android:layout_gravity="center"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/success_illustration_outer"
+                        android:contentDescription="Ilustrasi keberhasilan" />
+
+                    <ImageView
+                        android:id="@+id/imgSuksesInner"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_gravity="center"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_success_check"
+                        android:contentDescription="Ikon janji berhasil" />
+
+                </FrameLayout>
+
+                <!-- JUDUL BERHASIL -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:text="Janji Temu Berhasil Dibuat"
+                    android:textColor="#182D44"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <!-- DESKRIPSI -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:text="Anda akan menerima notifikasi konfirmasi segera"
+                    android:textColor="#63758A"
+                    android:textSize="12sp" />
+
+                <!-- RINGKASAN JANJI -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="161dp"
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_ringkasan_janji"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Contoh ringkasan janji"
+                        android:textColor="#2879C7"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <!-- FASILITAS -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="117dp"
+                            android:layout_height="wrap_content"
+                            android:text="Fasilitas kesehatan"
+                            android:textColor="#2879C7"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/tvFasilitas"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="RS Soegaten"
+                            android:textColor="#111827"
+                            android:textSize="11sp" />
+
+                    </LinearLayout>
+
+                    <!-- DOKTER -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="89dp"
+                            android:layout_height="wrap_content"
+                            android:text="Dokter"
+                            android:textColor="#2879C7"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/tvDokter"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="dr. Iqbal Ganteng, Sp.PD"
+                            android:textColor="#111827"
+                            android:textSize="11sp" />
+
+                    </LinearLayout>
+
+                    <!-- TANGGAL -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="89dp"
+                            android:layout_height="wrap_content"
+                            android:text="Tanggal"
+                            android:textColor="#2879C7"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/tvTanggal"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="23 Oktober 2026"
+                            android:textColor="#111827"
+                            android:textSize="11sp" />
+
+                    </LinearLayout>
+
+                    <!-- JAM -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="89dp"
+                            android:layout_height="wrap_content"
+                            android:text="Jam"
+                            android:textColor="#2879C7"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/tvJam"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="09:00 WIB"
+                            android:textColor="#111827"
+                            android:textSize="11sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- TOMBOL SELESAI -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="128dp"
+        android:gravity="top"
+        android:paddingTop="0dp"
+        android:paddingHorizontal="20dp">
+
+        <Button
+            android:id="@+id/btnSelesai"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Selesai"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:backgroundTint="#2879C7" />
+
+    </LinearLayout>
+
+</LinearLayout>

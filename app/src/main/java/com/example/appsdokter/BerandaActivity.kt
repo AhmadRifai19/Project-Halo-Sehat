@@ -18,10 +18,17 @@ class BerandaActivity : AppCompatActivity() {
 
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.menu_beranda -> gantiFragment(BerandaFragment())
-                R.id.menu_ai_konsul -> gantiFragment(AiKonsulFragment())
-                R.id.menu_notifikasi -> gantiFragment(NotifikasiFragment())
-                R.id.menu_profil -> gantiFragment(ProfilFragment())
+                R.id.menu_beranda ->
+                    gantiFragment(BerandaFragment())
+
+                R.id.menu_ai_konsul ->
+                    gantiFragment(AiKonsulFragment())
+
+                R.id.menu_notifikasi ->
+                    gantiFragment(NotifikasiFragment())
+
+                R.id.menu_profil ->
+                    gantiFragment(ProfilFragment())
             }
             true
         }

@@ -52,7 +52,10 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
-    
+
+
+    implementation("androidx.recyclerview:recyclerview:1.4.0")
+
     // Library Firebase & Auth
     implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
     implementation("com.google.firebase:firebase-auth")
