@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 
 class BannerAdapter(
     private val bannerList: List<Int>
+
 ) : RecyclerView.Adapter<BannerAdapter.BannerViewHolder>() {
 
     class BannerViewHolder(itemView: View) :
