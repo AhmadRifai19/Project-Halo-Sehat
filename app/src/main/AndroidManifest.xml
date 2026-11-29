@@ -88,6 +88,11 @@
             android:name=".DetailProfilActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".EmergencyActivity"
+            android:exported="false" />
+
+
 
 
     </application>
