@@ -104,6 +104,14 @@
             android:name=".KontakAkunActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ProfilKesehatanActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RiwayatKonsultasiActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

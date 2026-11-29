@@ -70,6 +70,22 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
             "Atur pemberitahuan aplikasi"
         )
 
+        // MENU PRIVASI DAN PERSETUJUAN DATA
+        aturMenu(
+            view,
+            R.id.itemPrivasi,
+            "Privasi dan Persetujuan Data",
+            "Kelola privasi dan persetujuan data"
+        )
+
+        // MENU BANTUAN DAN TENTANG APLIKASI
+        aturMenu(
+            view,
+            R.id.itemBantuan,
+            "Bantuan dan Tentang Aplikasi",
+            "Pusat bantuan dan informasi aplikasi"
+        )
+
         // TOMBOL EDIT PROFIL
         view.findViewById<Button>(R.id.btnEditProfil)
             .setOnClickListener {
@@ -101,9 +117,11 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
 
         val menu = rootView.findViewById<View>(viewId)
 
+        // Mengatur judul dan deskripsi menu
         menu.findViewById<TextView>(R.id.tvMenuTitle).text = judul
         menu.findViewById<TextView>(R.id.tvMenuSubtitle).text = deskripsi
 
+        // Aksi ketika menu diklik
         menu.setOnClickListener {
 
             if (viewId == R.id.itemInformasiPribadi) {
@@ -124,16 +142,31 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
                 )
                 startActivity(intent)
 
-            } else if (viewId == R.id.itemKontak) {
+            }  else if (viewId == R.id.itemKontak) {
+            val intent = Intent(
+                requireContext(),
+                KontakAkunActivity::class.java
+            )
+            startActivity(intent)
 
-                // BUKA HALAMAN KONTAK AKUN
+        } else if (viewId == R.id.itemProfilKesehatan) {
+            val intent = Intent(
+                requireContext(),
+                ProfilKesehatanActivity::class.java
+            )
+            startActivity(intent)
+
+            } else if (viewId == R.id.itemRiwayatKonsultasi) {
+
+                // BUKA HALAMAN RIWAYAT KONSULTASI
                 val intent = Intent(
                     requireContext(),
-                    KontakAkunActivity::class.java
+                    RiwayatKonsultasiActivity::class.java
                 )
                 startActivity(intent)
 
-            } else {
+        } else {
+
 
                 // BUKA HALAMAN DETAIL PROFIL UNTUK MENU LAINNYA
                 val intent = Intent(
@@ -145,6 +178,7 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
                 intent.putExtra("DESKRIPSI", deskripsi)
 
                 startActivity(intent)
+
             }
         }
     }

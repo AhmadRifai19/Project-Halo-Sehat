@@ -2,26 +2,35 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="64dp"
+    android:layout_height="wrap_content"
+    android:minHeight="58dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="8dp"
-    android:paddingEnd="8dp"
-    android:background="?attr/selectableItemBackground">
+    android:paddingStart="10dp"
+    android:paddingEnd="10dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
 
+    <!-- IKON MENU -->
     <ImageView
         android:id="@+id/ivMenuIcon"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
         android:src="@drawable/ic_profile_placeholder"
+        android:scaleType="fitCenter"
         android:contentDescription="Ikon menu" />
 
+    <!-- JUDUL DAN DESKRIPSI -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:layout_marginStart="14dp">
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp">
 
         <TextView
             android:id="@+id/tvMenuTitle"
@@ -30,22 +39,27 @@
             android:text="Informasi Pribadi"
             android:textColor="#182D44"
             android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:maxLines="1" />
 
         <TextView
             android:id="@+id/tvMenuSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
             android:text="Kelola informasi akun Anda"
             android:textColor="#63758A"
-            android:textSize="12sp" />
+            android:textSize="12sp"
+            android:maxLines="1" />
 
     </LinearLayout>
 
+    <!-- PANAH KANAN -->
     <ImageView
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
         android:src="@drawable/ic_arrow_right"
+        android:scaleType="fitCenter"
         android:contentDescription="Buka menu" />
 
 </LinearLayout>
