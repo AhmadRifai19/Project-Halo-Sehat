@@ -101,19 +101,21 @@ class PilihDokterActivity : AppCompatActivity() {
     private fun pilihDokter(namaDokter: String) {
         dokterTerpilih = namaDokter
 
-        cardDokter1.isSelected =
+        cardDokter1.isActivated =
             namaDokter == "dr. Iqbal Ganteng, Sp.PD"
 
-        cardDokter2.isSelected =
+        cardDokter2.isActivated =
             namaDokter == "dr. Arya Mohan, Sp.A"
 
-        cardDokter3.isSelected =
+        cardDokter3.isActivated =
             namaDokter == "dr. Fatah Syach, Sp.PD"
 
-        cardDokter4.isSelected =
+        cardDokter4.isActivated =
             namaDokter == "dr. Trian Tampan, Sp.PD"
 
+        // Aktifkan tombol pilih jadwal setelah dokter dipilih
         btnPilihJadwal.isEnabled = true
+        btnPilihJadwal.background = getDrawable(R.drawable.bg_button_enabled)
 
         Toast.makeText(
             this,
