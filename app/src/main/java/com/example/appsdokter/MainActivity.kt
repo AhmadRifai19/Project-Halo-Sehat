@@ -1,5 +1,6 @@
 package com.example.appsdokter
 
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
@@ -35,9 +36,8 @@ class MainActivity : AppCompatActivity() {
         navNotifikasi = findViewById(R.id.navNotifikasi)
         navProfile = findViewById(R.id.navProfile)
 
-        // Default halaman pertama kali dibuka: BerandaFragment
         if (savedInstanceState == null) {
-            bukaFragment(BerandaFragment(), navBeranda)
+            cekTargetTab(intent)
         }
 
         navBeranda.setOnClickListener {
@@ -54,6 +54,21 @@ class MainActivity : AppCompatActivity() {
 
         navProfile.setOnClickListener {
             bukaFragment(ProfilFragment(), navProfile)
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        cekTargetTab(intent)
+    }
+
+    private fun cekTargetTab(intent: Intent?) {
+        when (intent?.getStringExtra("TARGET_TAB")) {
+            "AI_KONSUL" -> bukaFragment(AiKonsulFragment(), navAiKonsul)
+            "NOTIFIKASI" -> bukaFragment(NotifikasiFragment(), navNotifikasi)
+            "PROFILE" -> bukaFragment(ProfilFragment(), navProfile)
+            else -> bukaFragment(BerandaFragment(), navBeranda)
         }
     }
 

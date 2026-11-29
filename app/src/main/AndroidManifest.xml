@@ -89,6 +89,11 @@
             android:exported="false" />
 
         <activity
+
+            android:name=".EmergencyActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".EditProfilActivity"
             android:exported="false" />
 
