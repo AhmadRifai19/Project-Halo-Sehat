@@ -2,8 +2,8 @@ package com.example.appsdokter
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
@@ -16,8 +16,8 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
     private lateinit var cardPoliPenyakitDalam: LinearLayout
     private lateinit var cardPoliGigi: LinearLayout
 
-    private lateinit var btnKembali: Button
-    private lateinit var btnPilihDokter: Button
+    private lateinit var btnKembali: TextView
+    private lateinit var btnPilihDokter: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
