@@ -95,15 +95,18 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <!-- Kartu Buat Janji -->
+
             <LinearLayout
+                android:id="@+id/cardBuatJanji"
                 android:layout_width="166dp"
                 android:layout_height="90dp"
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="414dp"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:background="@drawable/bg_service_card">
+                android:background="@drawable/bg_service_card"
+                android:clickable="true"
+                android:focusable="true">
 
                 <ImageView
                     android:layout_width="40dp"
