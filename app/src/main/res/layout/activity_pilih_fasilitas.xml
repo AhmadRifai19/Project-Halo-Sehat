@@ -18,8 +18,8 @@
 
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="@android:color/transparent"
             android:src="@drawable/ic_arrow_left"
             android:contentDescription="Kembali" />
