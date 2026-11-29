@@ -88,7 +88,21 @@
             android:name=".DetailProfilActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".EditProfilActivity"
+            android:exported="false" />
 
+        <activity
+            android:name=".InformasiPribadiActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".IdentitasAlamatActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".KontakAkunActivity"
+            android:exported="false" />
 
     </application>
 

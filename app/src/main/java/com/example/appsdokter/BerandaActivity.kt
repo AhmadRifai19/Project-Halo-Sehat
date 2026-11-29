@@ -11,7 +11,9 @@ class BerandaActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
 
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
+        val bottomNav = findViewById<BottomNavigationView>(
+            R.id.bottomNavigationView
+        )
 
         if (savedInstanceState == null) {
             gantiFragment(BerandaFragment())
@@ -19,10 +21,17 @@ class BerandaActivity : AppCompatActivity() {
 
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.menu_beranda -> gantiFragment(BerandaFragment())
-                R.id.menu_ai_konsul -> gantiFragment(AiKonsulFragment())
-                R.id.menu_notifikasi -> gantiFragment(NotifikasiFragment())
-                R.id.menu_profil -> gantiFragment(ProfilFragment())
+                R.id.menu_beranda ->
+                    gantiFragment(BerandaFragment())
+
+                R.id.menu_ai_konsul ->
+                    gantiFragment(AiKonsulFragment())
+
+                R.id.menu_notifikasi ->
+                    gantiFragment(NotifikasiFragment())
+
+                R.id.menu_profil ->
+                    gantiFragment(ProfilFragment())
             }
             true
         }

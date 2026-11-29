@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -9,7 +10,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:fillViewport="true">
+        android:fillViewport="true"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -17,7 +19,7 @@
             android:orientation="vertical"
             android:paddingBottom="20dp">
 
-            <!-- HEADER -->
+            <!-- HEADER PROFIL -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="110dp"
@@ -34,14 +36,15 @@
                     android:text="Profil"
                     android:textColor="#FFFFFF"
                     android:textSize="26sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
                     android:text="Kelola akun dan preferensi Anda."
                     android:textColor="#DFEDFF"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"/>
             </LinearLayout>
 
             <!-- RINGKASAN PROFIL -->
@@ -51,7 +54,7 @@
                 android:gravity="center"
                 android:orientation="vertical"
                 android:paddingTop="22dp"
-                android:paddingBottom="16dp">
+                android:paddingBottom="18dp">
 
                 <ImageView
                     android:id="@+id/imgFotoProfil"
@@ -60,16 +63,16 @@
                     android:src="@drawable/ic_profile_placeholder"
                     android:scaleType="centerCrop"
                     android:background="@drawable/bg_profile_circle"
-                    android:contentDescription="Foto profil" />
+                    android:contentDescription="Foto profil"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:text="Kamera  Ubah foto profil"
+                    android:text="Kamera   Ubah foto profil"
                     android:textColor="#2879C7"
                     android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"/>
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -78,7 +81,7 @@
                     android:text="Alfi Mariani"
                     android:textColor="#182D44"
                     android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"/>
 
                 <Button
                     android:id="@+id/btnEditProfil"
@@ -89,90 +92,99 @@
                     android:textColor="#FFFFFF"
                     android:textSize="14sp"
                     android:textAllCaps="false"
-                    android:background="@drawable/bg_profil_button" />
+                    android:background="@drawable/bg_profil_button"/>
             </LinearLayout>
 
             <!-- AKUN SAYA -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="9dp"
-                android:layout_marginEnd="9dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
                 android:orientation="vertical"
-                android:padding="13dp"
+                android:padding="16dp"
                 android:background="@drawable/bg_profil_card">
 
                 <TextView
                     style="@style/ProfilSectionTitle"
-                    android:text="AKUN SAYA" />
+                    android:text="AKUN SAYA"/>
 
-                <include layout="@layout/item_profil"
-                    android:id="@+id/itemInformasiPribadi" />
+                <include
+                    android:id="@+id/itemInformasiPribadi"
+                    layout="@layout/item_profil"/>
 
-                <include layout="@layout/item_profil"
-                    android:id="@+id/itemIdentitas" />
+                <include
+                    android:id="@+id/itemIdentitas"
+                    layout="@layout/item_profil"/>
 
-                <include layout="@layout/item_profil"
-                    android:id="@+id/itemKontak" />
+                <include
+                    android:id="@+id/itemKontak"
+                    layout="@layout/item_profil"/>
             </LinearLayout>
 
             <!-- INFORMASI KESEHATAN -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="9dp"
-                android:layout_marginEnd="9dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginTop="10dp"
                 android:orientation="vertical"
-                android:padding="13dp"
+                android:padding="16dp"
                 android:background="@drawable/bg_profil_card">
 
                 <TextView
                     style="@style/ProfilSectionTitle"
-                    android:text="INFORMASI KESEHATAN" />
+                    android:text="INFORMASI KESEHATAN"/>
 
-                <include layout="@layout/item_profil"
-                    android:id="@+id/itemProfilKesehatan" />
+                <include
+                    android:id="@+id/itemProfilKesehatan"
+                    layout="@layout/item_profil"/>
 
-                <include layout="@layout/item_profil"
-                    android:id="@+id/itemRiwayatKonsultasi" />
+                <include
+                    android:id="@+id/itemRiwayatKonsultasi"
+                    layout="@layout/item_profil"/>
             </LinearLayout>
 
             <!-- PENGATURAN -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="9dp"
-                android:layout_marginEnd="9dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginTop="10dp"
                 android:orientation="vertical"
-                android:padding="13dp"
+                android:padding="16dp"
                 android:background="@drawable/bg_profil_card">
 
                 <TextView
                     style="@style/ProfilSectionTitle"
-                    android:text="PENGATURAN" />
+                    android:text="PENGATURAN"/>
 
-                <include layout="@layout/item_profil"
-                    android:id="@+id/itemKeamanan" />
+                <include
+                    android:id="@+id/itemKeamanan"
+                    layout="@layout/item_profil"/>
 
-                <include layout="@layout/item_profil"
-                    android:id="@+id/itemNotifikasi" />
+                <include
+                    android:id="@+id/itemNotifikasi"
+                    layout="@layout/item_profil"/>
 
-                <include layout="@layout/item_profil"
-                    android:id="@+id/itemPrivasi" />
+                <include
+                    android:id="@+id/itemPrivasi"
+                    layout="@layout/item_profil"/>
 
-                <include layout="@layout/item_profil"
-                    android:id="@+id/itemBantuan" />
+                <include
+                    android:id="@+id/itemBantuan"
+                    layout="@layout/item_profil"/>
             </LinearLayout>
 
-            <!-- KELUAR AKUN -->
+            <!-- KELUAR DARI AKUN -->
             <TextView
                 android:id="@+id/btnKeluar"
                 android:layout_width="match_parent"
                 android:layout_height="66dp"
-                android:layout_marginStart="13dp"
-                android:layout_marginEnd="13dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
                 android:layout_marginTop="12dp"
                 android:gravity="center_vertical"
                 android:paddingStart="20dp"
@@ -180,18 +192,20 @@
                 android:textColor="#B91C1C"
                 android:textStyle="bold"
                 android:textSize="14sp"
-                android:background="@drawable/bg_logout" />
+                android:background="@drawable/bg_logout"/>
 
+            <!-- KETERANGAN -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="20dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="20dp"
                 android:text="Perubahan nama tampilan tidak mengubah data identitas Anda."
                 android:textColor="#63758A"
-                android:textSize="13sp" />
+                android:textSize="13sp"/>
 
         </LinearLayout>
     </ScrollView>
-
 
 </LinearLayout>
