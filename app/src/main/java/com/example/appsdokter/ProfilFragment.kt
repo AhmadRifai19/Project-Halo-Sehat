@@ -1,4 +1,3 @@
-
 package com.example.appsdokter
 
 import android.content.Intent
@@ -70,9 +69,25 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
             "Atur pemberitahuan aplikasi"
         )
 
+        // MENU PRIVASI DAN PERSETUJUAN DATA
+        aturMenu(
+            view,
+            R.id.itemPrivasi,
+            "Privasi dan Persetujuan Data",
+            "Kelola privasi dan persetujuan data"
+        )
+
+        // MENU BANTUAN DAN TENTANG APLIKASI
+        aturMenu(
+            view,
+            R.id.itemBantuan,
+            "Bantuan dan Tentang Aplikasi",
+            "Pusat bantuan dan informasi aplikasi"
+        )
+
         // TOMBOL EDIT PROFIL
         view.findViewById<Button>(R.id.btnEditProfil)
-            .setOnClickListener {
+            ?.setOnClickListener {
                 val intent = Intent(
                     requireContext(),
                     EditProfilActivity::class.java
@@ -82,7 +97,7 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
 
         // TOMBOL KELUAR
         view.findViewById<TextView>(R.id.btnKeluar)
-            .setOnClickListener {
+            ?.setOnClickListener {
                 Toast.makeText(
                     requireContext(),
                     "Anda memilih keluar dari akun",
@@ -98,53 +113,34 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
         judul: String,
         deskripsi: String
     ) {
+        val menu = rootView.findViewById<View>(viewId) ?: return
 
-        val menu = rootView.findViewById<View>(viewId)
+        // Mengatur judul dan deskripsi menu
+        menu.findViewById<TextView>(R.id.tvMenuTitle)?.text = judul
+        menu.findViewById<TextView>(R.id.tvMenuSubtitle)?.text = deskripsi
 
-        menu.findViewById<TextView>(R.id.tvMenuTitle).text = judul
-        menu.findViewById<TextView>(R.id.tvMenuSubtitle).text = deskripsi
-
+        // Aksi ketika menu diklik
         menu.setOnClickListener {
-
-            if (viewId == R.id.itemInformasiPribadi) {
-
-                // BUKA HALAMAN INFORMASI PRIBADI
-                val intent = Intent(
-                    requireContext(),
-                    InformasiPribadiActivity::class.java
-                )
-                startActivity(intent)
-
-            } else if (viewId == R.id.itemIdentitas) {
-
-                // BUKA HALAMAN IDENTITAS DAN ALAMAT
-                val intent = Intent(
-                    requireContext(),
-                    IdentitasAlamatActivity::class.java
-                )
-                startActivity(intent)
-
-            } else if (viewId == R.id.itemKontak) {
-
-                // BUKA HALAMAN KONTAK AKUN
-                val intent = Intent(
-                    requireContext(),
-                    KontakAkunActivity::class.java
-                )
-                startActivity(intent)
-
-            } else {
-
-                // BUKA HALAMAN DETAIL PROFIL UNTUK MENU LAINNYA
-                val intent = Intent(
-                    requireContext(),
-                    DetailProfilActivity::class.java
-                )
-
-                intent.putExtra("JUDUL", judul)
-                intent.putExtra("DESKRIPSI", deskripsi)
-
-                startActivity(intent)
+            when (viewId) {
+                R.id.itemInformasiPribadi -> {
+                    startActivity(Intent(requireContext(), InformasiPribadiActivity::class.java))
+                }
+                R.id.itemIdentitas -> {
+                    startActivity(Intent(requireContext(), IdentitasAlamatActivity::class.java))
+                }
+                R.id.itemKontak -> {
+                    startActivity(Intent(requireContext(), KontakAkunActivity::class.java))
+                }
+                R.id.itemKeamanan -> {
+                    startActivity(Intent(requireContext(), KeamananAkunActivity::class.java))
+                }
+                else -> {
+                    // BUKA HALAMAN DETAIL PROFIL UNTUK MENU LAINNYA
+                    val intent = Intent(requireContext(), DetailProfilActivity::class.java)
+                    intent.putExtra("JUDUL", judul)
+                    intent.putExtra("DESKRIPSI", deskripsi)
+                    startActivity(intent)
+                }
             }
         }
     }

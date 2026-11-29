@@ -104,6 +104,10 @@
             android:name=".KontakAkunActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".KeamananAkunActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
