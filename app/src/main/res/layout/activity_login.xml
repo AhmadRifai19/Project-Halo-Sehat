@@ -179,21 +179,6 @@
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
-                <!-- Google Login Button -->
-                <Button
-                    android:id="@+id/btn_google_login"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="12dp"
-                    android:backgroundTint="#FFFFFF"
-                    android:text="@string/txt_google_masuk"
-                    android:textAllCaps="false"
-                    android:textColor="#63758A"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    app:strokeColor="#63758A"
-                    app:strokeWidth="1dp" />
-
                 <!-- Register -->
                 <LinearLayout
                     android:layout_width="match_parent"

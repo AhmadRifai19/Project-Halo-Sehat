@@ -128,6 +128,30 @@
             android:name=".RiwayatKonsultasiActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".JanjiBerhasilActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".BantuanTentangActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PengaturanNotifikasiActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PrivasiPersetujuanActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".KeamananAkunActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".KeluarAkunActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
