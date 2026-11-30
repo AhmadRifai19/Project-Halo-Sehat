@@ -1,5 +1,6 @@
 package com.example.appsdokter
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.LinearLayout
@@ -22,11 +23,8 @@ class EmergencyContactActivity : AppCompatActivity() {
         }
 
         btnCariFasilitas.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Mencari fasilitas kesehatan terdekat",
-                Toast.LENGTH_SHORT
-            ).show()
+            val intent = Intent(this, NearbyFacilityActivity::class.java)
+            startActivity(intent)
         }
 
         btnKembaliBantuan.setOnClickListener {

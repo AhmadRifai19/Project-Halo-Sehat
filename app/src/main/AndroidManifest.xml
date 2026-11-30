@@ -113,6 +113,10 @@
             android:name=".EmergencyContactActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".NearbyFacilityActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
