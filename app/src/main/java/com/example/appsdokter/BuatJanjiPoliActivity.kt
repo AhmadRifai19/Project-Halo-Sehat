@@ -2,8 +2,8 @@ package com.example.appsdokter
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
@@ -16,8 +16,8 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
     private lateinit var cardPoliPenyakitDalam: LinearLayout
     private lateinit var cardPoliGigi: LinearLayout
 
-    private lateinit var btnKembali: Button
-    private lateinit var btnPilihDokter: Button
+    private lateinit var btnKembali: TextView
+    private lateinit var btnPilihDokter: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,6 +41,11 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
         btnKembali = findViewById(R.id.btnKembali)
         btnPilihDokter = findViewById(R.id.btnPilihDokter)
 
+        // Tombol kembali
+        btnKembali.setOnClickListener {
+            finish()
+        }
+
         // Memilih poli
         cardPoliUmum.setOnClickListener {
             pilihPoli("Poli Umum")
@@ -56,11 +61,6 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
 
         cardPoliGigi.setOnClickListener {
             pilihPoli("Poli Gigi")
-        }
-
-        // Tombol kembali
-        btnKembali.setOnClickListener {
-            finish()
         }
 
         // Tombol lanjut memilih dokter
@@ -101,25 +101,30 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
         poliTerpilih = namaPoli
 
         // Mengembalikan semua kartu ke kondisi normal
-        cardPoliUmum.isSelected = false
-        cardPoliPsikologi.isSelected = false
-        cardPoliPenyakitDalam.isSelected = false
-        cardPoliGigi.isSelected = false
+        cardPoliUmum.isActivated = false
+        cardPoliPsikologi.isActivated = false
+        cardPoliPenyakitDalam.isActivated = false
+        cardPoliGigi.isActivated = false
 
         // Menandai kartu yang dipilih
         when (namaPoli) {
             "Poli Umum" ->
-                cardPoliUmum.isSelected = true
+                cardPoliUmum.isActivated = true
 
             "Poli Psikologi" ->
-                cardPoliPsikologi.isSelected = true
+                cardPoliPsikologi.isActivated = true
 
             "Poli Penyakit Dalam" ->
-                cardPoliPenyakitDalam.isSelected = true
+                cardPoliPenyakitDalam.isActivated = true
 
             "Poli Gigi" ->
-                cardPoliGigi.isSelected = true
+                cardPoliGigi.isActivated = true
         }
+
+        // Aktifkan tombol pilih dokter setelah poli dipilih
+        btnPilihDokter.isEnabled = true
+        btnPilihDokter.background = getDrawable(R.drawable.bg_button_enabled)
+        btnKembali.isEnabled = true
 
         Toast.makeText(
             this,

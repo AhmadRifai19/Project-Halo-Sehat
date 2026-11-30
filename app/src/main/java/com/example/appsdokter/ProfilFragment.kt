@@ -1,4 +1,3 @@
-
 package com.example.appsdokter
 
 import android.content.Intent
@@ -30,6 +29,14 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
             "Kelola identitas dan alamat"
         )
 
+        // MENU PRIVASI DAN PERSETUJUAN DATA
+        aturMenu(
+            view,
+            R.id.itemPrivasi,
+            "Privasi dan Persetujuan Data",
+            "Kelola privasi dan persetujuan data"
+        )
+
         // MENU KONTAK AKUN
         aturMenu(
             view,
@@ -53,6 +60,7 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
             "Riwayat Konsultasi",
             "Lihat riwayat konsultasi Anda"
         )
+
 
         // MENU KEAMANAN AKUN
         aturMenu(
@@ -88,7 +96,7 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
 
         // TOMBOL EDIT PROFIL
         view.findViewById<Button>(R.id.btnEditProfil)
-            .setOnClickListener {
+            ?.setOnClickListener {
                 val intent = Intent(
                     requireContext(),
                     EditProfilActivity::class.java
@@ -96,14 +104,14 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
                 startActivity(intent)
             }
 
-        // TOMBOL KELUAR
+        // TOMBOL KELUAR - BUKA HALAMAN KONFIRMASI
         view.findViewById<TextView>(R.id.btnKeluar)
-            .setOnClickListener {
-                Toast.makeText(
+            ?.setOnClickListener {
+                val intent = Intent(
                     requireContext(),
-                    "Anda memilih keluar dari akun",
-                    Toast.LENGTH_SHORT
-                ).show()
+                    KeluarAkunActivity::class.java
+                )
+                startActivity(intent)
             }
     }
 
@@ -114,71 +122,52 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
         judul: String,
         deskripsi: String
     ) {
-
-        val menu = rootView.findViewById<View>(viewId)
+        val menu = rootView.findViewById<View>(viewId) ?: return
 
         // Mengatur judul dan deskripsi menu
-        menu.findViewById<TextView>(R.id.tvMenuTitle).text = judul
-        menu.findViewById<TextView>(R.id.tvMenuSubtitle).text = deskripsi
+        menu.findViewById<TextView>(R.id.tvMenuTitle)?.text = judul
+        menu.findViewById<TextView>(R.id.tvMenuSubtitle)?.text = deskripsi
 
         // Aksi ketika menu diklik
         menu.setOnClickListener {
+            when (viewId) {
+                R.id.itemInformasiPribadi -> {
+                    startActivity(Intent(requireContext(), InformasiPribadiActivity::class.java))
+                }
+                R.id.itemIdentitas -> {
+                    startActivity(Intent(requireContext(), IdentitasAlamatActivity::class.java))
+                }
+                R.id.itemKontak -> {
+                    startActivity(Intent(requireContext(), KontakAkunActivity::class.java))
+                }
+                R.id.itemKeamanan -> {
+                    startActivity(Intent(requireContext(), KeamananAkunActivity::class.java))
+                    }
+                R.id.itemNotifikasi -> {
+                    startActivity(Intent(requireContext(), PengaturanNotifikasiActivity::class.java))
+                }
 
-            if (viewId == R.id.itemInformasiPribadi) {
+                R.id.itemNotifikasi -> {
+                    startActivity(Intent(requireContext(), PengaturanNotifikasiActivity::class.java))
+                }
+                R.id.itemPrivasi -> {
+                    startActivity(
+                        Intent(requireContext(), PrivasiPersetujuanActivity::class.java))
+                }
 
-                // BUKA HALAMAN INFORMASI PRIBADI
-                val intent = Intent(
-                    requireContext(),
-                    InformasiPribadiActivity::class.java
-                )
-                startActivity(intent)
+                R.id.itemBantuan -> {
+                    startActivity(
+                        Intent(requireContext(), BantuanTentangActivity::class.java)
+                    )
+                }
 
-            } else if (viewId == R.id.itemIdentitas) {
-
-                // BUKA HALAMAN IDENTITAS DAN ALAMAT
-                val intent = Intent(
-                    requireContext(),
-                    IdentitasAlamatActivity::class.java
-                )
-                startActivity(intent)
-
-            }  else if (viewId == R.id.itemKontak) {
-            val intent = Intent(
-                requireContext(),
-                KontakAkunActivity::class.java
-            )
-            startActivity(intent)
-
-        } else if (viewId == R.id.itemProfilKesehatan) {
-            val intent = Intent(
-                requireContext(),
-                ProfilKesehatanActivity::class.java
-            )
-            startActivity(intent)
-
-            } else if (viewId == R.id.itemRiwayatKonsultasi) {
-
-                // BUKA HALAMAN RIWAYAT KONSULTASI
-                val intent = Intent(
-                    requireContext(),
-                    RiwayatKonsultasiActivity::class.java
-                )
-                startActivity(intent)
-
-        } else {
-
-
-                // BUKA HALAMAN DETAIL PROFIL UNTUK MENU LAINNYA
-                val intent = Intent(
-                    requireContext(),
-                    DetailProfilActivity::class.java
-                )
-
-                intent.putExtra("JUDUL", judul)
-                intent.putExtra("DESKRIPSI", deskripsi)
-
-                startActivity(intent)
-
+                else -> {
+                    // BUKA HALAMAN DETAIL PROFIL UNTUK MENU LAINNYA
+                    val intent = Intent(requireContext(), DetailProfilActivity::class.java)
+                    intent.putExtra("JUDUL", judul)
+                    intent.putExtra("DESKRIPSI", deskripsi)
+                    startActivity(intent)
+                }
             }
         }
     }

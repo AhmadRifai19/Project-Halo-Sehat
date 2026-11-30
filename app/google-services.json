@@ -15,11 +15,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "294011759181-3f7n07uhnk9js2dc15eo1ttde93ir5lb.apps.googleusercontent.com",
+          "client_id": "294011759181-30ln09om19jdjnehv0ufrf64k28gpmd1.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.appsdokter",
-            "certificate_hash": "50afe681c1901c5fbeec4fc7c824d0d7e9156eb0"
+            "certificate_hash": "621ae42f87ecb0ae75d43846b6ec7df52fb02528"
           }
         },
         {

@@ -50,7 +50,6 @@ fun Activity.setupBottomNav(activeMenuId: Int) {
 }
 
 private fun Activity.pindahTanpaSlide(target: Class<out Activity>) {
-    startActivity(Intent(this, target))
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
         overrideActivityTransition(Activity.OVERRIDE_TRANSITION_OPEN, 0, 0)
         overrideActivityTransition(Activity.OVERRIDE_TRANSITION_CLOSE, 0, 0)
@@ -58,5 +57,6 @@ private fun Activity.pindahTanpaSlide(target: Class<out Activity>) {
         @Suppress("DEPRECATION")
         overridePendingTransition(0, 0)
     }
+    startActivity(Intent(this, target))
     finish()
 }

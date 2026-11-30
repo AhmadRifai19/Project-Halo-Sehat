@@ -323,7 +323,7 @@
             android:textColor="#FFFFFF"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:background="@drawable/bg_button_disabled" />
+            android:background="@drawable/bg_button_enabled" />
 
     </LinearLayout>
 

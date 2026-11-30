@@ -11,7 +11,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppsDokter">
 
-
         <activity
             android:name=".SplashActivity"
             android:exported="true"
@@ -89,7 +88,6 @@
             android:exported="false" />
 
         <activity
-
             android:name=".EmergencyActivity"
             android:exported="false" />
 
@@ -109,6 +107,52 @@
             android:name=".KontakAkunActivity"
             android:exported="false" />
 
+        <!-- Hasil penggabungan dari branch ahmad -->
+        <activity
+            android:name=".ActivityPilihFasilitas"
+            android:exported="false" />
+
+        <activity
+            android:name=".BuatJanjiPoliActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PilihDokterActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PilihJadwalActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RiwayatKonsultasiActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".JanjiBerhasilActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".BantuanTentangActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PengaturanNotifikasiActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PrivasiPersetujuanActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".KeamananAkunActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".KeluarAkunActivity"
+            android:exported="false" />
+
+        <!-- Hasil penggabungan dari branch master -->
         <activity
             android:name=".EmergencyContactActivity"
             android:exported="false" />
