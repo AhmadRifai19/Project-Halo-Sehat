@@ -106,15 +106,23 @@ class ProfilActivity : AppCompatActivity() {
             .text = deskripsi
 
         menu.setOnClickListener {
-            val intent = android.content.Intent(
-                this,
-                DetailProfilActivity::class.java
-            )
-
-            intent.putExtra("JUDUL", judul)
-            intent.putExtra("DESKRIPSI", deskripsi)
-
-            startActivity(intent)
+            when (viewId) {
+                R.id.itemProfilKesehatan -> {
+                    startActivity(Intent(this, ProfilKesehatanActivity::class.java))
+                }
+                R.id.itemRiwayatKonsultasi -> {
+                    startActivity(Intent(this, RiwayatKonsultasiActivity::class.java))
+                }
+                else -> {
+                    val intent = android.content.Intent(
+                        this,
+                        DetailProfilActivity::class.java
+                    )
+                    intent.putExtra("JUDUL", judul)
+                    intent.putExtra("DESKRIPSI", deskripsi)
+                    startActivity(intent)
+                }
+            }
         }
     }
 }
