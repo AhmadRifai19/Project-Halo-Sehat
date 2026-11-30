@@ -85,10 +85,6 @@
             android:exported="false" />
 
         <activity
-            android:name=".ProfilKesehatanActivity"
-            android:exported="false" />
-
-        <activity
             android:name=".DetailProfilActivity"
             android:exported="false" />
 
@@ -106,26 +102,6 @@
 
         <activity
             android:name=".KontakAkunActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ActivityPilihFasilitas"
-            android:exported="false" />
-
-        <activity
-            android:name=".BuatJanjiPoliActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".PilihDokterActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".PilihJadwalActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".RiwayatKonsultasiActivity"
             android:exported="false" />
 
     </application>
