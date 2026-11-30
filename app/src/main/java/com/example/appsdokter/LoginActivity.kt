@@ -13,27 +13,15 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.lifecycleScope
-import androidx.credentials.CredentialManager
-import androidx.credentials.CustomCredential
-import androidx.credentials.GetCredentialRequest
-import androidx.credentials.exceptions.GetCredentialCancellationException
-import androidx.credentials.exceptions.GetCredentialException
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.SetOptions
-import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
 
     private var isPasswordVisible = false
     private lateinit var auth: FirebaseAuth
     private lateinit var firestore: FirebaseFirestore
-    private lateinit var credentialManager: CredentialManager
-    private lateinit var WEB_CLIENT_ID: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,8 +31,6 @@ class LoginActivity : AppCompatActivity() {
         FirebaseApp.initializeApp(this)
         auth = FirebaseAuth.getInstance()
         firestore = FirebaseFirestore.getInstance()
-        credentialManager = CredentialManager.create(this)
-        WEB_CLIENT_ID = getString(R.string.default_web_client_id)
 
         val etEmailOrPhone = findViewById<EditText>(R.id.et_email)
         val etPassword = findViewById<EditText>(R.id.et_password)
@@ -53,11 +39,6 @@ class LoginActivity : AppCompatActivity() {
         val btnLogin = findViewById<Button>(R.id.btn_login)
         val tvRegister = findViewById<TextView>(R.id.tv_register)
         val progressBar = findViewById<ProgressBar>(R.id.progress_bar)
-        val btnGoogleLogin = findViewById<Button>(R.id.btn_google_login)
-
-        btnGoogleLogin.setOnClickListener {
-            signInGoogle()
-        }
 
         btnEye.setOnClickListener {
             isPasswordVisible = !isPasswordVisible
@@ -109,90 +90,6 @@ class LoginActivity : AppCompatActivity() {
                 loginWithPhoneNumber(identifier, password, btnLogin, progressBar)
             }
         }
-    }
-
-    private fun signInGoogle() {
-        val googleIdOption = GetGoogleIdOption.Builder()
-            .setServerClientId(WEB_CLIENT_ID)
-            .setFilterByAuthorizedAccounts(true)
-            .build()
-
-        val request = GetCredentialRequest.Builder()
-            .addCredentialOption(googleIdOption)
-            .build()
-
-        lifecycleScope.launch {
-            try {
-                val response = credentialManager.getCredential(
-                    this@LoginActivity,
-                    request
-                )
-
-                val credential = response.credential
-
-                if (credential is CustomCredential) {
-                    val idToken =
-                        com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
-                            .createFrom(credential.data)
-                            .idToken
-
-                    firebaseAuthWithGoogle(idToken)
-                } else {
-                    Toast.makeText(
-                        this@LoginActivity,
-                        "Akun Google tidak ditemukan.",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-
-            } catch (e: GetCredentialCancellationException) {
-                // Pengguna membatalkan Google Sign-In
-            } catch (e: GetCredentialException) {
-                Toast.makeText(
-                    this@LoginActivity,
-                    "Google Sign-In Gagal: ${e.message}",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-        }
-    }
-
-    private fun firebaseAuthWithGoogle(idToken: String) {
-        val credential = GoogleAuthProvider.getCredential(idToken, null)
-
-        auth.signInWithCredential(credential)
-            .addOnCompleteListener(this) { task ->
-
-                if (task.isSuccessful) {
-                    val user = auth.currentUser
-                    val uid = user?.uid ?: return@addOnCompleteListener
-
-                    val userData = mapOf(
-                        "nama" to (user.displayName ?: ""),
-                        "email" to (user.email ?: ""),
-                        "status_aktif" to true
-                    )
-
-                    firestore.collection("users")
-                        .document(uid)
-                        .set(userData, SetOptions.merge())
-
-                    Toast.makeText(
-                        this,
-                        "Selamat datang, ${user.displayName}",
-                        Toast.LENGTH_SHORT
-                    ).show()
-
-                    navigateToMain()
-
-                } else {
-                    Toast.makeText(
-                        this,
-                        "Google Login Gagal: ${task.exception?.message}",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
     }
 
     private fun signInWithEmail(
@@ -372,7 +269,7 @@ class LoginActivity : AppCompatActivity() {
 
         intent.flags =
             Intent.FLAG_ACTIVITY_NEW_TASK or
-                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+                Intent.FLAG_ACTIVITY_CLEAR_TASK
 
         startActivity(intent)
         applyTransition(

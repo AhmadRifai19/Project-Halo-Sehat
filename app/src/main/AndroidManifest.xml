@@ -104,6 +104,50 @@
             android:name=".KontakAkunActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ActivityPilihFasilitas"
+            android:exported="false" />
+
+        <activity
+            android:name=".BuatJanjiPoliActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PilihDokterActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PilihJadwalActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RiwayatKonsultasiActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".JanjiBerhasilActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".BantuanTentangActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PengaturanNotifikasiActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PrivasiPersetujuanActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".KeamananAkunActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".KeluarAkunActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
