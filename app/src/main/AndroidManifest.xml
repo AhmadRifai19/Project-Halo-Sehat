@@ -165,6 +165,10 @@
             android:name=".NearbyFacilityActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".QueueActiveActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

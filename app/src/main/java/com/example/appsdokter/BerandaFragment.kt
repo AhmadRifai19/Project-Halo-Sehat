@@ -37,5 +37,11 @@ class BerandaFragment : Fragment(R.layout.activity_beranda) {
             val intent = Intent(requireContext(), EmergencyActivity::class.java)
             startActivity(intent)
         }
+
+        val cardCekAntrean = view.findViewById<LinearLayout>(R.id.cardCekAntrean)
+        cardCekAntrean.setOnClickListener {
+            val intent = Intent(requireContext(), QueueActiveActivity::class.java)
+            startActivity(intent)
+        }
     }
 }
