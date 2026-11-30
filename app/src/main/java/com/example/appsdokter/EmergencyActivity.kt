@@ -22,11 +22,8 @@ class EmergencyActivity : AppCompatActivity() {
         }
 
         cariFasilitas.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Mencari fasilitas kesehatan terdekat",
-                Toast.LENGTH_SHORT
-            ).show()
+            val intent = Intent(this, NearbyFacilityActivity::class.java)
+            startActivity(intent)
         }
 
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
