@@ -29,6 +29,14 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
             "Kelola identitas dan alamat"
         )
 
+        // MENU PRIVASI DAN PERSETUJUAN DATA
+        aturMenu(
+            view,
+            R.id.itemPrivasi,
+            "Privasi dan Persetujuan Data",
+            "Kelola privasi dan persetujuan data"
+        )
+
         // MENU KONTAK AKUN
         aturMenu(
             view,
@@ -52,6 +60,7 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
             "Riwayat Konsultasi",
             "Lihat riwayat konsultasi Anda"
         )
+
 
         // MENU KEAMANAN AKUN
         aturMenu(
@@ -95,14 +104,14 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
                 startActivity(intent)
             }
 
-        // TOMBOL KELUAR
+        // TOMBOL KELUAR - BUKA HALAMAN KONFIRMASI
         view.findViewById<TextView>(R.id.btnKeluar)
             ?.setOnClickListener {
-                Toast.makeText(
+                val intent = Intent(
                     requireContext(),
-                    "Anda memilih keluar dari akun",
-                    Toast.LENGTH_SHORT
-                ).show()
+                    KeluarAkunActivity::class.java
+                )
+                startActivity(intent)
             }
     }
 
@@ -133,7 +142,25 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
                 }
                 R.id.itemKeamanan -> {
                     startActivity(Intent(requireContext(), KeamananAkunActivity::class.java))
+                    }
+                R.id.itemNotifikasi -> {
+                    startActivity(Intent(requireContext(), PengaturanNotifikasiActivity::class.java))
                 }
+
+                R.id.itemNotifikasi -> {
+                    startActivity(Intent(requireContext(), PengaturanNotifikasiActivity::class.java))
+                }
+                R.id.itemPrivasi -> {
+                    startActivity(
+                        Intent(requireContext(), PrivasiPersetujuanActivity::class.java))
+                }
+
+                R.id.itemBantuan -> {
+                    startActivity(
+                        Intent(requireContext(), BantuanTentangActivity::class.java)
+                    )
+                }
+
                 else -> {
                     // BUKA HALAMAN DETAIL PROFIL UNTUK MENU LAINNYA
                     val intent = Intent(requireContext(), DetailProfilActivity::class.java)
