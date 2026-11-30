@@ -84,6 +84,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".ProfilKesehatanActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".DetailProfilActivity"
             android:exported="false" />
 
@@ -159,6 +163,10 @@
 
         <activity
             android:name=".NearbyFacilityActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".QueueActiveActivity"
             android:exported="false" />
 
     </application>

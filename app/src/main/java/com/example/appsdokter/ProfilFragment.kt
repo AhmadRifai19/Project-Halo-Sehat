@@ -146,6 +146,12 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
                 R.id.itemNotifikasi -> {
                     startActivity(Intent(requireContext(), PengaturanNotifikasiActivity::class.java))
                 }
+                R.id.itemProfilKesehatan -> {
+                    startActivity(Intent(requireContext(), ProfilKesehatanActivity::class.java))
+                }
+                R.id.itemRiwayatKonsultasi -> {
+                    startActivity(Intent(requireContext(), RiwayatKonsultasiActivity::class.java))
+                }
 
                 R.id.itemNotifikasi -> {
                     startActivity(Intent(requireContext(), PengaturanNotifikasiActivity::class.java))
