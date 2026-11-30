@@ -49,7 +49,8 @@ class FasilitasAdapter(
         holder.alamat.text = item.alamat
         holder.jarak.text = item.jarak
 
-        holder.card.isActivated = position == selectedPosition
+        // Mengatur warna kartu sesuai pilihan
+        holder.card.isSelected = position == selectedPosition
 
         holder.card.setOnClickListener {
 
