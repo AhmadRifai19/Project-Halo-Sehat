@@ -1,0 +1,44 @@
+package com.example.appsdokter
+
+import android.os.Bundle
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+
+class EmergencyContactActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_emergency_contact)
+
+        val btnKembaliPilihan = findViewById<LinearLayout>(R.id.btnKembaliPilihan)
+        val btnHubungiFasilitas = findViewById<Button>(R.id.btnHubungiFasilitas)
+        val btnCariFasilitas = findViewById<Button>(R.id.btnCariFasilitas)
+        val btnKembaliBantuan = findViewById<Button>(R.id.btnKembaliBantuan)
+
+        btnKembaliPilihan.setOnClickListener {
+            finish()
+        }
+
+        btnCariFasilitas.setOnClickListener {
+            Toast.makeText(
+                this,
+                "Mencari fasilitas kesehatan terdekat",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+
+        btnKembaliBantuan.setOnClickListener {
+            finish()
+        }
+
+        btnHubungiFasilitas.setOnClickListener {
+            Toast.makeText(
+                this,
+                "Nomor fasilitas belum tersedia",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+}

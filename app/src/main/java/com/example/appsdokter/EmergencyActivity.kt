@@ -17,11 +17,8 @@ class EmergencyActivity : AppCompatActivity() {
         val cariFasilitas = findViewById<LinearLayout>(R.id.cardFasilitas)
 
         hubungiBantuan.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Informasi kontak bantuan darurat",
-                Toast.LENGTH_SHORT
-            ).show()
+            val intent = Intent(this, EmergencyContactActivity::class.java)
+            startActivity(intent)
         }
 
         cariFasilitas.setOnClickListener {
