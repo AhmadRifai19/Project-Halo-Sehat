@@ -168,12 +168,15 @@
 
             <!-- Kartu Gawat Darurat -->
             <LinearLayout
+                android:id="@+id/cardGawatDarurat"
                 android:layout_width="166dp"
                 android:layout_height="90dp"
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="512dp"
                 android:orientation="vertical"
                 android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
                 android:background="@drawable/bg_service_card">
 
                 <ImageView

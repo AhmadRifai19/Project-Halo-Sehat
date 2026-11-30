@@ -110,7 +110,7 @@
                         <ImageView
                             android:layout_width="16dp"
                             android:layout_height="16dp"
-                            android:src="@drawable/ic_camera"
+                            android:src="@android:drawable/ic_menu_camera"
                             android:contentDescription="Kamera" />
 
                         <TextView

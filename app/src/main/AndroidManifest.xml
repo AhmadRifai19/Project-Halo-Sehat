@@ -11,7 +11,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppsDokter">
 
-
         <activity
             android:name=".SplashActivity"
             android:exported="true"
@@ -93,6 +92,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".EmergencyActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".EditProfilActivity"
             android:exported="false" />
 
@@ -108,6 +111,7 @@
             android:name=".KontakAkunActivity"
             android:exported="false" />
 
+        <!-- Hasil penggabungan dari branch ahmad -->
         <activity
             android:name=".ActivityPilihFasilitas"
             android:exported="false" />
@@ -150,6 +154,15 @@
 
         <activity
             android:name=".KeluarAkunActivity"
+            android:exported="false" />
+
+        <!-- Hasil penggabungan dari branch master -->
+        <activity
+            android:name=".EmergencyContactActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".NearbyFacilityActivity"
             android:exported="false" />
 
     </application>
