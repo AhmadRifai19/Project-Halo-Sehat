@@ -2,19 +2,21 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="#F5F7FC">
 
-    <!-- HEADER -->
+    <!-- HEADER BIRU -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="152dp"
+        android:layout_height="122dp"
         android:orientation="vertical"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
-        android:paddingTop="46dp">
+        android:paddingTop="20dp"
+        android:background="@drawable/bg_header_buat_janji">
 
         <ImageButton
             android:id="@+id/btnBack"
@@ -22,24 +24,24 @@
             android:layout_height="48dp"
             android:background="@android:color/transparent"
             android:src="@drawable/ic_arrow_left"
-            android:contentDescription="Kembali" />
+            app:tint="#FFFFFF"
+            android:contentDescription="Kembali"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="Buat Janji"
-            android:textSize="24sp"
+            android:layout_marginTop="3dp"
+            android:text="Buat Janji Temu"
+            android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="#182D44" />
+            android:textColor="#FFFFFF"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Pilih fasilitas kesehatan"
-            android:textSize="14sp"
-            android:textColor="#777777" />
+            android:text="Pilih tempat layanan kesehatan Anda."
+            android:textSize="11sp"
+            android:textColor="#FFFFFF"/>
 
     </LinearLayout>
 
@@ -52,129 +54,130 @@
         android:paddingStart="20dp"
         android:paddingEnd="20dp">
 
-        <!-- PROGRESS BAR -->
+        <!-- PROGRESS -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="6dp"
+            android:layout_height="5dp"
             android:orientation="horizontal"
-            android:layout_marginTop="20dp">
+            android:layout_marginTop="14dp">
 
             <View
                 android:layout_width="0dp"
-                android:layout_height="6dp"
+                android:layout_height="5dp"
                 android:layout_weight="1"
-                android:background="#182D44" />
+                android:background="#2879C7"/>
 
             <View
                 android:layout_width="0dp"
-                android:layout_height="6dp"
+                android:layout_height="5dp"
                 android:layout_weight="1"
-                android:layout_marginStart="8dp"
-                android:background="#D9E0E8" />
+                android:layout_marginStart="6dp"
+                android:background="#DEE6F0"/>
 
             <View
                 android:layout_width="0dp"
-                android:layout_height="6dp"
+                android:layout_height="5dp"
                 android:layout_weight="1"
-                android:layout_marginStart="8dp"
-                android:background="#D9E0E8" />
+                android:layout_marginStart="6dp"
+                android:background="#DEE6F0"/>
 
             <View
                 android:layout_width="0dp"
-                android:layout_height="6dp"
+                android:layout_height="5dp"
                 android:layout_weight="1"
-                android:layout_marginStart="8dp"
-                android:background="#D9E0E8" />
+                android:layout_marginStart="6dp"
+                android:background="#DEE6F0"/>
+
         </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Langkah 1 dari 4"
-            android:textSize="12sp"
-            android:textColor="#777777" />
+            android:layout_marginTop="6dp"
+            android:text="1 dari 4 — Fasilitas"
+            android:textSize="10sp"
+            android:textColor="#718096"/>
 
+        <!-- JUDUL -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="10dp"
             android:text="Pilih Fasilitas Kesehatan"
-            android:textSize="16sp"
+            android:textSize="14sp"
             android:textStyle="bold"
-            android:textColor="#182D44" />
+            android:textColor="#182D44"/>
 
-        <!-- FACILITY LIST -->
-        <!-- MAIN BUTTON -->
+        <!-- DAFTAR FASILITAS -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerFasilitas"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:clipToPadding="false"
-            android:paddingBottom="8dp"
+            android:paddingBottom="4dp"
             tools:listitem="@layout/item_fasilitas"
-            tools:itemCount="4" />
+            tools:itemCount="4"/>
 
+        <!-- TOMBOL LANJUT -->
         <Button
             android:id="@+id/btnLanjut"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="12dp"
+            android:layout_height="48dp"
             android:layout_marginBottom="12dp"
-            android:text="Lanjutkan"
+            android:text="Lanjut pilih Poli"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:backgroundTint="#182D44" />
+            android:textSize="12sp"
+            android:backgroundTint="#2879C7"/>
 
     </LinearLayout>
 
     <!-- BOTTOM NAVIGATION -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="68dp"
+        android:layout_height="60dp"
         android:orientation="horizontal"
         android:gravity="center"
         android:background="#FFFFFF"
-        android:elevation="8dp">
+        android:elevation="6dp">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Beranda"
+            android:text="⌂\nBeranda"
             android:textSize="11sp"
-            android:textColor="#777777" />
+            android:textColor="#777777"/>
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="AI Konsul"
+            android:text="♧\nAI Konsul"
             android:textSize="11sp"
-            android:textColor="#777777" />
+            android:textColor="#777777"/>
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Notifikasi"
+            android:text="♧\nNotifikasi"
             android:textSize="11sp"
-            android:textColor="#777777" />
+            android:textColor="#777777"/>
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Profile"
+            android:text="♙\nProfile"
             android:textSize="11sp"
-            android:textColor="#777777" />
+            android:textColor="#777777"/>
 
     </LinearLayout>
 
