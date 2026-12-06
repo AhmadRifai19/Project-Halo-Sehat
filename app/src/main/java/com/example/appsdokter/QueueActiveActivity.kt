@@ -31,7 +31,7 @@ class QueueActiveActivity : AppCompatActivity() {
     }
 
     private fun bukaTabBeranda(targetTab: String) {
-        val intent = Intent(this, BerandaActivity::class.java).apply {
+        val intent = Intent(this, MainActivity::class.java).apply {
             putExtra("TARGET_TAB", targetTab)
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
