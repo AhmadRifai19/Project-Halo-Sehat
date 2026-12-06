@@ -8,9 +8,19 @@
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="bottomNavigationStyle">@style/CustomBottomNav</item>
     </style>
+
     <style name="Theme.AppsDokter" parent="Base.Theme.AppsDokter" />
-    
+
+    <!-- Style global BottomNavigationView tanpa kapsul indikator gelap -->
+    <style name="CustomBottomNav" parent="Widget.Material3.BottomNavigationView">
+
+        <item name="itemIconTint">@color/nav_item_color</item>
+        <item name="itemTextColor">@color/nav_item_color</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
     <!-- Tema khusus Splash Screen agar Fullscreen dan menggunakan layout XML -->
     <style name="Theme.App.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
