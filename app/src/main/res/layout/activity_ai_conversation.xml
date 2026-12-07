@@ -9,39 +9,30 @@
     <!-- HEADER AI KONSUL -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="116dp"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#2879C7">
-
-        <!-- STATUS BAR -->
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="44dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="40dp"
-                android:layout_marginTop="13dp"
-                android:text="9.41"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold"/>
-        </FrameLayout>
+        android:background="#2879C7"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="40dp"
+        android:paddingBottom="18dp"
+        android:elevation="6dp">
 
         <!-- IDENTITAS ASISTEN -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="20dp">
+            android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="48dp"
-                android:layout_height="38dp"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_ai_avatar"
+                android:padding="6dp"
                 android:src="@drawable/ic_ai_robot"
-                android:scaleType="fitCenter"/>
+                android:scaleType="fitCenter"
+                android:contentDescription="Avatar AI"/>
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -51,7 +42,7 @@
 
                 <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="30dp"
+                    android:layout_height="wrap_content"
                     android:text="AI Konsul"
                     android:textColor="#FFFFFF"
                     android:textSize="20sp"
@@ -59,10 +50,11 @@
 
                 <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="17dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
                     android:text="Teman cerita kesehatanmu"
                     android:textColor="#DFEDFF"
-                    android:textSize="11sp"/>
+                    android:textSize="12sp"/>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
@@ -82,14 +74,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="12dp">
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="16dp">
 
             <TextView
                 android:layout_width="match_parent"
-                android:layout_height="16dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
                 android:text="Hari ini • 09.41"
                 android:textColor="#63758A"
                 android:textSize="11sp"/>
@@ -97,14 +90,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="14dp"
                 android:gravity="end"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="312dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:padding="10dp"
+                    android:maxWidth="300dp"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="10dp"
                     android:background="@drawable/bg_chat_user"
                     android:text="Sejak pagi saya pilek dan bersin, tapi tidak demam. Apa yang bisa saya lakukan?"
                     android:textColor="#182D44"
@@ -121,7 +116,7 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="24dp"
+                    android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
@@ -132,8 +127,8 @@
 
                     <TextView
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
-                        android:layout_marginStart="7dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
                         android:text="AI Konsul"
                         android:textColor="#2879C7"
                         android:textSize="13sp"
@@ -143,7 +138,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="22dp"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="3dp"
                     android:text="Pilek dan bersin bisa dipicu banyak hal."
                     android:textColor="#182D44"
                     android:textSize="14sp"/>
@@ -156,7 +152,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="8dp">
+        android:background="#F5F7FC"
+        android:paddingTop="4dp"
+        android:paddingBottom="18dp">
 
         <!-- QUICK CHAT -->
         <HorizontalScrollView
@@ -225,56 +223,51 @@
             android:layout_width="match_parent"
             android:layout_height="80dp"
             android:orientation="horizontal"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
             android:paddingTop="8dp"
             android:visibility="gone" />
 
-        <FrameLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="70dp">
+            android:layout_height="52dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_chat_input"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="8dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_chat_input"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="12dp"
-                android:paddingEnd="8dp">
+            <ImageView
+                android:id="@+id/btnLampiran"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_attachment"/>
 
-                <ImageView
-                    android:id="@+id/btnLampiran"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:src="@drawable/ic_attachment"/>
+            <EditText
+                android:id="@+id/etPesan"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:background="@null"
+                android:hint="Tulis pesan kamu..."
+                android:textColor="#182D44"
+                android:textColorHint="#63758A"
+                android:textSize="13sp"
+                android:singleLine="true"/>
 
-                <EditText
-                    android:id="@+id/etPesan"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:layout_marginStart="12dp"
-                    android:background="@null"
-                    android:hint="Tulis pesan kamu..."
-                    android:textColor="#182D44"
-                    android:textColorHint="#63758A"
-                    android:textSize="12sp"
-                    android:singleLine="true"/>
+            <ImageView
+                android:id="@+id/btnKirimPesan"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="8dp"
+                android:background="@drawable/bg_chat_send"
+                android:src="@drawable/ic_send"/>
 
-                <ImageView
-                    android:id="@+id/btnKirimPesan"
-                    android:layout_width="34dp"
-                    android:layout_height="34dp"
-                    android:padding="7dp"
-                    android:background="@drawable/bg_chat_send"
-                    android:src="@drawable/ic_send"/>
-
-            </LinearLayout>
-        </FrameLayout>
+        </LinearLayout>
     </LinearLayout>
 
 </LinearLayout>
