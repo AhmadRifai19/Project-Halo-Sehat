@@ -3,10 +3,20 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
+
+    <!-- Antena Atas -->
     <path
         android:fillColor="#2879C7"
-        android:pathData="M12,2a2,2 0,0 0,-2 2v1H7a3,3 0,0 0,-3 3v9a3,3 0,0 0,3 3h10a3,3 0,0 0,3 -3V8a3,3 0,0 0,-3 -3h-3V4a2,2 0,0 0,-2 -2zM7,8h10v8H7z"/>
+        android:pathData="M10.2,3h3.6v3.2h-1.1v1.3h-1.4v-1.3h-1.1z" />
+
+    <!-- Telinga Kiri & Kanan -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M9,10a1,1 0,1 0,0 2a1,1 0,0 0,0 -2M15,10a1,1 0,1 0,0 2a1,1 0,0 0,0 -2M9,14h6v1H9z"/>
+        android:fillColor="#2879C7"
+        android:pathData="M3,10h1.8v7h-1.8zM19.2,10h1.8v7h-1.8z" />
+
+    <!-- Kepala Robot (dengan lubang mata & mulut) -->
+    <path
+        android:fillColor="#2879C7"
+        android:fillType="evenOdd"
+        android:pathData="M6,7.5h12v12H6zM7.8,10.5v3.2h3.2v-3.2zM13,10.5v3.2h3.2v-3.2zM9,15.8v1.6h6v-1.6z" />
 </vector>
