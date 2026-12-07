@@ -158,17 +158,26 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
 
     // Fungsi navigasi Bottom Navigation
     private fun bukaTabBeranda(tab: String) {
+        when (tab) {
+            "BERANDA" -> {
+                startActivity(Intent(this, BerandaActivity::class.java))
+            }
 
-        val intent = Intent(
-            this,
-            BerandaActivity::class.java
-        )
+            "AI_KONSUL" -> {
+                startActivity(Intent(this, AiKonsulActivity::class.java))
+            }
 
-        intent.putExtra("TAB_TUJUAN", tab)
+            "NOTIFIKASI" -> {
+                startActivity(Intent(this, NotifikasiActivity::class.java))
+            }
 
-        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                Intent.FLAG_ACTIVITY_SINGLE_TOP
-
-        startActivity(intent)
+            "PROFILE" -> {
+                Toast.makeText(
+                    this,
+                    "Halaman Profil belum tersedia",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
     }
 }

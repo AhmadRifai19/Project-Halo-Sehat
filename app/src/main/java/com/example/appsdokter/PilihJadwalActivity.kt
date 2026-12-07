@@ -135,14 +135,27 @@ class PilihJadwalActivity : AppCompatActivity() {
         }
     }
     private fun bukaTabBeranda(tab: String) {
-        val intent = Intent(this, BerandaActivity::class.java)
+        when (tab) {
+            "BERANDA" -> {
+                startActivity(Intent(this, BerandaActivity::class.java))
+            }
 
-        intent.putExtra("TAB_TUJUAN", tab)
+            "AI_KONSUL" -> {
+                startActivity(Intent(this, AiKonsulActivity::class.java))
+            }
 
-        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                Intent.FLAG_ACTIVITY_SINGLE_TOP
+            "NOTIFIKASI" -> {
+                startActivity(Intent(this, NotifikasiActivity::class.java))
+            }
 
-        startActivity(intent)
+            "PROFILE" -> {
+                Toast.makeText(
+                    this,
+                    "Halaman Profil belum tersedia",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
     }
 
     private fun tampilkanKalender() {
