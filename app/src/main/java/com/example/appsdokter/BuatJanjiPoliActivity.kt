@@ -6,6 +6,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class BuatJanjiPoliActivity : AppCompatActivity() {
 
@@ -41,6 +42,21 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
         btnKembali = findViewById(R.id.btnKembali)
         btnPilihDokter = findViewById(R.id.btnPilihDokter)
 
+        // Bottom Navigation
+        val bottomNav = findViewById<BottomNavigationView>(
+            R.id.bottomNavigationView
+        )
+
+        bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.menu_beranda -> bukaTabBeranda("BERANDA")
+                R.id.menu_ai_konsul -> bukaTabBeranda("AI_KONSUL")
+                R.id.menu_notifikasi -> bukaTabBeranda("NOTIFIKASI")
+                R.id.menu_profil -> bukaTabBeranda("PROFILE")
+            }
+            true
+        }
+
         // Tombol kembali
         btnKembali.setOnClickListener {
             finish()
@@ -64,6 +80,8 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
         }
 
         // Tombol lanjut memilih dokter
+        btnPilihDokter.isEnabled = false
+
         btnPilihDokter.setOnClickListener {
 
             if (poliTerpilih == null) {
@@ -81,11 +99,13 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
                     PilihDokterActivity::class.java
                 )
 
+                // Mengirim nama poli
                 intentDokter.putExtra(
                     "POLI_TERPILIH",
                     poliTerpilih
                 )
 
+                // Mengirim nama fasilitas
                 intentDokter.putExtra(
                     "NAMA_FASILITAS",
                     namaFasilitas
@@ -96,6 +116,7 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
         }
     }
 
+    // Fungsi memilih poli
     private fun pilihPoli(namaPoli: String) {
 
         poliTerpilih = namaPoli
@@ -121,9 +142,11 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
                 cardPoliGigi.isActivated = true
         }
 
-        // Aktifkan tombol pilih dokter setelah poli dipilih
+        // Aktifkan tombol pilih dokter
         btnPilihDokter.isEnabled = true
-        btnPilihDokter.background = getDrawable(R.drawable.bg_button_enabled)
+        btnPilihDokter.background =
+            getDrawable(R.drawable.bg_button_enabled)
+
         btnKembali.isEnabled = true
 
         Toast.makeText(
@@ -131,5 +154,21 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
             "$namaPoli berhasil dipilih",
             Toast.LENGTH_SHORT
         ).show()
+    }
+
+    // Fungsi navigasi Bottom Navigation
+    private fun bukaTabBeranda(tab: String) {
+
+        val intent = Intent(
+            this,
+            BerandaActivity::class.java
+        )
+
+        intent.putExtra("TAB_TUJUAN", tab)
+
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+        startActivity(intent)
     }
 }

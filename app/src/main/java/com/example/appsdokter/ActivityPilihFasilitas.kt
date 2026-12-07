@@ -1,13 +1,13 @@
 package com.example.appsdokter
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageButton
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import android.content.Intent
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class ActivityPilihFasilitas : AppCompatActivity() {
 
@@ -21,9 +21,26 @@ class ActivityPilihFasilitas : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pilih_fasilitas)
 
+        // Menghubungkan komponen XML
         recyclerFasilitas = findViewById(R.id.recyclerFasilitas)
         btnLanjut = findViewById(R.id.btnLanjut)
 
+        // Bottom Navigation
+        val bottomNav = findViewById<BottomNavigationView>(
+            R.id.bottomNavigationView
+        )
+
+        bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.menu_beranda -> bukaTabBeranda("BERANDA")
+                R.id.menu_ai_konsul -> bukaTabBeranda("AI_KONSUL")
+                R.id.menu_notifikasi -> bukaTabBeranda("NOTIFIKASI")
+                R.id.menu_profil -> bukaTabBeranda("PROFILE")
+            }
+            true
+        }
+
+        // Daftar fasilitas kesehatan
         val daftarFasilitas = listOf(
             Fasilitas(
                 "RS Soegaten",
@@ -47,6 +64,7 @@ class ActivityPilihFasilitas : AppCompatActivity() {
             )
         )
 
+        // Adapter fasilitas
         adapter = FasilitasAdapter(daftarFasilitas) { fasilitas ->
             fasilitasTerpilih = fasilitas
             btnLanjut.isEnabled = true
@@ -55,8 +73,10 @@ class ActivityPilihFasilitas : AppCompatActivity() {
         recyclerFasilitas.layoutManager = LinearLayoutManager(this)
         recyclerFasilitas.adapter = adapter
 
+        // Tombol lanjut dinonaktifkan sebelum memilih fasilitas
         btnLanjut.isEnabled = false
 
+        // Tombol lanjut ke halaman pilih poli
         btnLanjut.setOnClickListener {
             fasilitasTerpilih?.let { fasilitas ->
 
@@ -65,16 +85,36 @@ class ActivityPilihFasilitas : AppCompatActivity() {
                     BuatJanjiPoliActivity::class.java
                 )
 
-                intent.putExtra("NAMA_FASILITAS", fasilitas.nama)
+                intent.putExtra(
+                    "NAMA_FASILITAS",
+                    fasilitas.nama
+                )
 
                 startActivity(intent)
             }
         }
 
+        // Tombol kembali
         val btnBack = findViewById<ImageButton>(R.id.btnBack)
 
         btnBack.setOnClickListener {
             finish()
         }
+    }
+
+    // Fungsi navigasi Bottom Navigation
+    private fun bukaTabBeranda(tab: String) {
+
+        val intent = Intent(
+            this,
+            BerandaActivity::class.java
+        )
+
+        intent.putExtra("TAB_TUJUAN", tab)
+
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+        startActivity(intent)
     }
 }

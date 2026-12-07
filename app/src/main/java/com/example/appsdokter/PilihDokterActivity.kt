@@ -1,11 +1,13 @@
 package com.example.appsdokter
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import android.content.Intent
+import com.google.android.material.bottomnavigation.BottomNavigationView
+
 class PilihDokterActivity : AppCompatActivity() {
 
     private var dokterTerpilih: String? = null
@@ -30,6 +32,21 @@ class PilihDokterActivity : AppCompatActivity() {
 
         btnKembali = findViewById(R.id.btnKembali)
         btnPilihJadwal = findViewById(R.id.btnPilihJadwal)
+
+        // Bottom Navigation
+        val bottomNav = findViewById<BottomNavigationView>(
+            R.id.bottomNavigationView
+        )
+
+        bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.menu_beranda -> bukaTabBeranda("BERANDA")
+                R.id.menu_ai_konsul -> bukaTabBeranda("AI_KONSUL")
+                R.id.menu_notifikasi -> bukaTabBeranda("NOTIFIKASI")
+                R.id.menu_profil -> bukaTabBeranda("PROFILE")
+            }
+            true
+        }
 
         // Tombol pilih jadwal dinonaktifkan sebelum memilih dokter
         btnPilihJadwal.isEnabled = false
@@ -57,7 +74,6 @@ class PilihDokterActivity : AppCompatActivity() {
         }
 
         // Tombol pilih jadwal
-
         btnPilihJadwal.setOnClickListener {
 
             if (dokterTerpilih == null) {
@@ -87,7 +103,7 @@ class PilihDokterActivity : AppCompatActivity() {
                 intent.getStringExtra("POLI_TERPILIH")
             )
 
-            // Mengirim nama fasilitas jika tersedia
+            // Mengirim nama fasilitas
             intentJadwal.putExtra(
                 "NAMA_FASILITAS",
                 intent.getStringExtra("NAMA_FASILITAS")
@@ -95,9 +111,9 @@ class PilihDokterActivity : AppCompatActivity() {
 
             startActivity(intentJadwal)
         }
-
     }
 
+    // Fungsi memilih dokter
     private fun pilihDokter(namaDokter: String) {
         dokterTerpilih = namaDokter
 
@@ -113,14 +129,30 @@ class PilihDokterActivity : AppCompatActivity() {
         cardDokter4.isActivated =
             namaDokter == "dr. Trian Tampan, Sp.PD"
 
-        // Aktifkan tombol pilih jadwal setelah dokter dipilih
+        // Aktifkan tombol pilih jadwal
         btnPilihJadwal.isEnabled = true
-        btnPilihJadwal.background = getDrawable(R.drawable.bg_button_enabled)
+        btnPilihJadwal.background =
+            getDrawable(R.drawable.bg_button_enabled)
 
         Toast.makeText(
             this,
             "Dokter dipilih: $namaDokter",
             Toast.LENGTH_SHORT
         ).show()
+    }
+
+    // Fungsi navigasi Bottom Navigation
+    private fun bukaTabBeranda(tab: String) {
+        val intent = Intent(
+            this,
+            BerandaActivity::class.java
+        )
+
+        intent.putExtra("TAB_TUJUAN", tab)
+
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+        startActivity(intent)
     }
 }

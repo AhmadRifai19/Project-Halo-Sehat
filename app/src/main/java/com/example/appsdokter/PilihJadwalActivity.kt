@@ -10,6 +10,8 @@ import androidx.appcompat.app.AppCompatActivity
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import android.content.Intent
 
 class PilihJadwalActivity : AppCompatActivity() {
 
@@ -23,6 +25,21 @@ class PilihJadwalActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pilih_jadwal)
+
+        // Bottom Navigation
+        val bottomNav = findViewById<BottomNavigationView>(
+            R.id.bottomNavigationView
+        )
+
+        bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.menu_beranda -> bukaTabBeranda("BERANDA")
+                R.id.menu_ai_konsul -> bukaTabBeranda("AI_KONSUL")
+                R.id.menu_notifikasi -> bukaTabBeranda("NOTIFIKASI")
+                R.id.menu_profil -> bukaTabBeranda("PROFILE")
+            }
+            true
+        }
 
         val namaDokter = intent.getStringExtra("DOKTER_TERPILIH")
         val namaPoli = intent.getStringExtra("POLI_TERPILIH")
@@ -116,6 +133,16 @@ class PilihJadwalActivity : AppCompatActivity() {
                 Toast.LENGTH_LONG
             ).show()
         }
+    }
+    private fun bukaTabBeranda(tab: String) {
+        val intent = Intent(this, BerandaActivity::class.java)
+
+        intent.putExtra("TAB_TUJUAN", tab)
+
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+        startActivity(intent)
     }
 
     private fun tampilkanKalender() {

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -181,9 +182,9 @@
                     android:layout_weight="1"
                     android:layout_marginStart="5dp"
                     android:gravity="center"
-                    android:background="#DCEEFF"
                     android:text="09:00\nTersedia"
-                    android:textColor="#2879C7"
+                    android:background="#DCEEFF"
+                    android:textColor="#145A96"
                     android:textStyle="bold"
                     android:textSize="13sp" />
 
@@ -203,9 +204,9 @@
                     android:layout_weight="1"
                     android:layout_marginEnd="5dp"
                     android:gravity="center"
-                    android:background="#EEF1F5"
                     android:text="10:00\nPenuh"
-                    android:textColor="#94A3B8"
+                    android:background="#EEF1F5"
+                    android:textColor="#526174"
                     android:textSize="13sp" />
 
                 <TextView
@@ -331,49 +332,16 @@
     </ScrollView>
 
     <!-- BOTTOM NAVIGATION SEMENTARA -->
-    <LinearLayout
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationView"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:background="#F0F1FD">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="⌂\nBeranda"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="✦\nAI Konsul"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="♧\nNotifikasi"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="○\nProfile"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
-
-    </LinearLayout>
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        app:elevation="8dp"
+        app:itemIconSize="24dp"
+        app:itemIconTint="@color/nav_item_color"
+        app:itemTextColor="@color/nav_item_color"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
 
 </LinearLayout>
