@@ -157,11 +157,7 @@ class PilihDokterActivity : AppCompatActivity() {
             }
 
             "PROFILE" -> {
-                Toast.makeText(
-                    this,
-                    "Halaman Profil belum tersedia",
-                    Toast.LENGTH_SHORT
-                ).show()
+                startActivity(Intent(this, ProfilActivity::class.java))
             }
         }
     }
