@@ -8,36 +8,14 @@
     <!-- HEADER -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="148dp"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="12dp"
-        android:background="#2879C7">
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="44dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:text="9.41"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:text="●  Wi-Fi  ▰"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp" />
-        </RelativeLayout>
+        android:paddingTop="24dp"
+        android:paddingBottom="20dp"
+        android:background="#2879C7"
+        android:elevation="6dp">
 
         <TextView
             android:layout_width="match_parent"
@@ -84,7 +62,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Waktu kirim belum tersedia"
+                    android:text="Hari ini"
                     android:textColor="#63758A"
                     android:textSize="11sp" />
 
@@ -92,7 +70,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="4 sudah dibaca"
-                    android:textColor="#2879C7"
+                    android:textColor="#63758A"
                     android:textStyle="bold"
                     android:textSize="11sp" />
             </LinearLayout>
@@ -119,12 +97,12 @@
     <!-- STATUS SEMUA SUDAH DIBACA -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="76dp"
+        android:layout_height="64dp"
         android:orientation="vertical"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
         android:paddingTop="8dp"
-        android:paddingBottom="20dp">
+        android:paddingBottom="8dp">
 
         <TextView
             android:layout_width="match_parent"
@@ -136,5 +114,4 @@
             android:textStyle="bold"
             android:background="@drawable/bg_notif_semua_selesai" />
     </LinearLayout>
-
 </LinearLayout>
