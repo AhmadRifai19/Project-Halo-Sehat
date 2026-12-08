@@ -127,11 +127,15 @@ class PilihJadwalActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            Toast.makeText(
-                this,
-                "Tanggal: $tanggal\nWaktu: $waktuTerpilih",
-                Toast.LENGTH_LONG
-            ).show()
+            val intentBerhasil = Intent(this, JanjiBerhasilActivity::class.java).apply {
+                putExtra("NAMA_FASILITAS", namaFasilitas)
+                putExtra("POLI_TERPILIH", namaPoli)
+                putExtra("DOKTER_TERPILIH", namaDokter)
+                putExtra("TANGGAL_TERPILIH", tanggal)
+                putExtra("WAKTU_TERPILIH", waktuTerpilih)
+            }
+            startActivity(intentBerhasil)
+            finish()
         }
     }
     private fun bukaTabBeranda(tab: String) {
