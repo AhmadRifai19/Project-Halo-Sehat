@@ -244,6 +244,12 @@
                 android:id="@+id/btnLampiran"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
+                android:layout_gravity="center_vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Lampirkan file"
+                android:padding="2dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
                 android:src="@drawable/ic_attachment"/>
 
             <EditText
@@ -263,8 +269,13 @@
                 android:id="@+id/btnKirimPesan"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="4dp"
                 android:padding="8dp"
                 android:background="@drawable/bg_chat_send"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Kirim pesan"
                 android:src="@drawable/ic_send"/>
 
         </LinearLayout>

@@ -164,6 +164,18 @@
                     android:paddingEnd="10dp"
                     android:background="@drawable/bg_form_input" />
 
+                <!-- NOMOR HP -->
+                <TextView
+                    style="@style/FormLabel"
+                    android:text="Nomor HP" />
+
+                <EditText
+                    android:id="@+id/etNoHp"
+                    style="@style/FormInput"
+                    android:hint="Contoh: 081234567890"
+                    android:inputType="phone"
+                    android:maxLength="15" />
+
                 <!-- ALAMAT -->
                 <TextView
                     style="@style/FormLabel"
