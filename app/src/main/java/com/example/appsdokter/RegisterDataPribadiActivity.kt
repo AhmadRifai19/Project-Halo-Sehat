@@ -19,11 +19,15 @@ class RegisterDataPribadiActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register_data_pribadi)
 
+        // Jaga input tidak tertutup keyboard saat fokus
+        jagaInputTerlihat()
+
         // 1. Menghubungkan komponen XML dengan Kotlin
         val etNik = findViewById<EditText>(R.id.etNik)
         val etTempatLahir = findViewById<EditText>(R.id.etTempatLahir)
         val etTanggalLahir = findViewById<EditText>(R.id.etTanggalLahir)
         val spJenisKelamin = findViewById<Spinner>(R.id.spJenisKelamin)
+        val etNoHp = findViewById<EditText>(R.id.etNoHp)
         val etAlamat = findViewById<EditText>(R.id.etAlamat)
         val cbPersetujuan = findViewById<CheckBox>(R.id.cbPersetujuan)
         val btnDaftar = findViewById<Button>(R.id.btnDaftar)
@@ -32,7 +36,6 @@ class RegisterDataPribadiActivity : AppCompatActivity() {
         val emailFromIntent = intent.getStringExtra("email") ?: ""
         val passwordFromIntent = intent.getStringExtra("password") ?: ""
         val namaFromIntent = intent.getStringExtra("nama") ?: ""
-        val noHpFromIntent = intent.getStringExtra("no_hp") ?: ""
 
         val btnKembaliRegistrasi = findViewById<TextView>(R.id.btnKembaliRegistrasi)
 
@@ -102,6 +105,7 @@ class RegisterDataPribadiActivity : AppCompatActivity() {
             val nik = etNik.text.toString().trim()
             val tempatLahir = etTempatLahir.text.toString().trim()
             val tanggalLahir = etTanggalLahir.text.toString().trim()
+            val noHp = etNoHp.text.toString().trim()
             val alamat = etAlamat.text.toString().trim()
 
             // Validasi NIK harus 16 digit angka
@@ -138,6 +142,13 @@ class RegisterDataPribadiActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            // Validasi nomor HP
+            if (!noHp.matches(Regex("^(08|\\+628|628)[0-9]{8,12}$"))) {
+                etNoHp.error = "Nomor HP tidak valid"
+                etNoHp.requestFocus()
+                return@setOnClickListener
+            }
+
             // Validasi alamat
             if (alamat.isEmpty()) {
                 etAlamat.error = "Alamat harus diisi"
@@ -167,7 +178,7 @@ class RegisterDataPribadiActivity : AppCompatActivity() {
                             "jenis_kelamin" to spJenisKelamin.selectedItem.toString(),
                             "alamat" to alamat,
                             "nama" to namaFromIntent,
-                            "no_hp" to noHpFromIntent,
+                            "no_hp" to noHp,
                             "email" to emailFromIntent,
                             "status_aktif" to false
                         )

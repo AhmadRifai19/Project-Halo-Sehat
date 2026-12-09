@@ -1,5 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Base.Theme.AppsDokter" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowSoftInputMode">adjustResize</item>
         <item name="colorPrimary">@color/doctor_primary</item>
         <item name="colorPrimaryVariant">@color/doctor_primary_dark</item>
         <item name="colorOnPrimary">@color/white</item>

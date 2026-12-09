@@ -20,6 +20,9 @@ class RegisterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register_account)
 
+        // Jaga input tidak tertutup keyboard saat fokus
+        jagaInputTerlihat()
+
         // 1. Inisialisasi Komponen UI
         val etNama = findViewById<EditText>(R.id.et_nama)
         val etEmail = findViewById<EditText>(R.id.et_email)

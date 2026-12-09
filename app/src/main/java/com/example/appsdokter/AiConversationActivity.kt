@@ -148,10 +148,18 @@ class AiConversationActivity : AppCompatActivity() {
                 addChatMessage(pesan, true)
                 sendToAi(pesan)
                 etPesan.text.clear()
+                // Feedback subtle
+                btnKirimPesan.animate().scaleX(0.9f).scaleY(0.9f).setDuration(100).withEndAction {
+                    btnKirimPesan.animate().scaleX(1f).scaleY(1f).setDuration(100)
+                }
+            } else {
+                etPesan.error = "Tulis pesan terlebih dahulu"
             }
         }
 
-        btnLampiran.setOnClickListener { showAttachmentOptions() }
+        btnLampiran.setOnClickListener {
+            showAttachmentOptions()
+        }
 
         // Load riwayat chat
         loadChatFromFirestore()
@@ -211,19 +219,43 @@ class AiConversationActivity : AppCompatActivity() {
         val userMsg = ChatMessage(message, true)
         chatHistory.add(userMsg)
         saveMessageToFirestore(userMsg)
-        showLoadingBubble()
 
         // Sembunyikan chip quick chat setelah user mulai chat
         hideQuickChats()
 
-        // Konversi URI lampiran ke Bitmap
+        // Tampilkan loading bubble untuk chat biasa, atau status lampiran
+        if (attachmentList.isEmpty()) {
+            showLoadingBubble()
+        }
+
+        // Konversi URI lampiran: gambar ke Bitmap, PDF dirender jadi Bitmap
         val bitmaps = mutableListOf<android.graphics.Bitmap>()
+        val fileTidakDiterima = mutableListOf<String>()
+
         for (uri in attachmentList) {
             try {
-                val inputStream = contentResolver.openInputStream(uri)
-                android.graphics.BitmapFactory.decodeStream(inputStream)?.let { bitmaps.add(it) }
+                val mime = contentResolver.getType(uri) ?: ""
+                if (mime.startsWith("image/")) {
+                    val bitmap = contentResolver.openInputStream(uri)
+                        ?.use { it.readBytes() }
+                        ?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) }
+                    if (bitmap != null) {
+                        bitmaps.add(bitmap)
+                    } else {
+                        fileTidakDiterima.add(uri.lastPathSegment ?: "file")
+                    }
+                } else if (mime == "application/pdf") {
+                    val pdfBitmaps = renderPdfToBitmaps(uri)
+                    if (pdfBitmaps.isNotEmpty()) {
+                        bitmaps.addAll(pdfBitmaps)
+                    } else {
+                        fileTidakDiterima.add(uri.lastPathSegment ?: "dokumen")
+                    }
+                } else {
+                    fileTidakDiterima.add(uri.lastPathSegment ?: "file")
+                }
             } catch (e: Exception) {
-                e.printStackTrace()
+                fileTidakDiterima.add(uri.lastPathSegment ?: "file")
             }
         }
 
@@ -231,7 +263,26 @@ class AiConversationActivity : AppCompatActivity() {
             try {
                 // Tunggu profil selesai dimuat
                 profileJob?.join()
-                android.util.Log.d("AiConversation", "Mengirim ke AI, profil: $userProfileData, summary: $activeSummary")
+
+                // Tolak hanya jika semua lampiran gagal diproses
+                if (bitmaps.isEmpty() && fileTidakDiterima.isNotEmpty()) {
+                    attachmentList.clear()
+                    adapter.notifyDataSetChanged()
+                    findViewById<RecyclerView>(R.id.rv_attachments).visibility = View.GONE
+
+                    val pesan = "Lampiran tidak bisa dikirim ke AI (hanya gambar dan PDF): " +
+                            fileTidakDiterima.joinToString(", ")
+                    addChatMessage(pesan, false)
+                    return@launch
+                }
+
+                // Jika ada lampiran, tampilkan status sebelum mengirim
+                if (attachmentList.isNotEmpty()) {
+                    Toast.makeText(this@AiConversationActivity, "Memproses ${attachmentList.size} lampiran...", Toast.LENGTH_SHORT).show()
+                    addChatMessage("Memproses ${attachmentList.size} lampiran...", false)
+                }
+
+                android.util.Log.d("AiConversation", "Mengirim ke AI, profil: $userProfileData, summary: $activeSummary, bitmaps: ${bitmaps.size}")
                 val (response, newNote, newSummary) = aiService.getAiResponse(message, chatHistory, profileNotes, userProfileData, activeSummary, bitmaps)
 
                 removeLoadingBubble()
@@ -246,7 +297,7 @@ class AiConversationActivity : AppCompatActivity() {
                 }
 
                 if (newSummary != null) {
-                    activeSummary = newSummary // Update sesi lokal
+                    activeSummary = newSummary
                     saveSummaryToFirestore(newSummary)
                     Toast.makeText(this@AiConversationActivity, "Ringkasan percakapan diperbarui", Toast.LENGTH_SHORT).show()
                 }
@@ -298,6 +349,31 @@ class AiConversationActivity : AppCompatActivity() {
                 android.util.Log.e("AiConversation", "Gagal simpan summary: ${e.message}")
             }
         }
+    }
+
+    private fun renderPdfToBitmaps(uri: Uri): List<android.graphics.Bitmap> {
+        val bitmaps = mutableListOf<android.graphics.Bitmap>()
+        try {
+            val parcelFileDescriptor = contentResolver.openFileDescriptor(uri, "r") ?: return bitmaps
+            val renderer = android.graphics.pdf.PdfRenderer(parcelFileDescriptor)
+            val pageCount = renderer.pageCount
+            // Render up to first 3 pages
+            val maxPages = minOf(pageCount, 3)
+            for (i in 0 until maxPages) {
+                val page = renderer.openPage(i)
+                val width = page.width * 2
+                val height = page.height * 2
+                val bitmap = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888)
+                page.render(bitmap, null, null, android.graphics.pdf.PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                bitmaps.add(bitmap)
+                page.close()
+            }
+            renderer.close()
+            parcelFileDescriptor.close()
+        } catch (e: Exception) {
+            android.util.Log.e("AiConversation", "Gagal render PDF ke Bitmap: ${e.message}")
+        }
+        return bitmaps
     }
 
     private fun showAttachmentOptions() {
