@@ -57,6 +57,8 @@ class AiConversationActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ai_conversation)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         val etPesan = findViewById<EditText>(R.id.etPesan)
         val btnKirimPesan = findViewById<ImageView>(R.id.btnKirimPesan)
         val btnLampiran = findViewById<ImageView>(R.id.btnLampiran)
@@ -135,6 +137,18 @@ class AiConversationActivity : AppCompatActivity() {
         }
         rvAttachments.adapter = adapter
         rvAttachments.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+
+        // Terima lampiran dari layar AI Konsul (jika ada)
+        val attachmentUris = intent.getStringArrayListExtra("ATTACHMENTS")
+        if (attachmentUris != null) {
+            attachmentUris.forEach { str ->
+                Uri.parse(str)?.let { attachmentList.add(it) }
+            }
+            if (attachmentList.isNotEmpty()) {
+                adapter.notifyDataSetChanged()
+                rvAttachments.visibility = View.VISIBLE
+            }
+        }
 
         val initialMessage = intent.getStringExtra("INITIAL_MESSAGE")
         if (!initialMessage.isNullOrEmpty()) {

@@ -14,8 +14,8 @@
         android:background="#2879C7"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
-        android:paddingTop="40dp"
-        android:paddingBottom="18dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp"
         android:elevation="6dp">
 
         <!-- IDENTITAS ASISTEN -->
@@ -26,11 +26,11 @@
             android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="46dp"
-                android:layout_height="46dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:background="@drawable/bg_ai_avatar"
-                android:padding="6dp"
-                android:src="@drawable/ic_ai_robot"
+                android:padding="5dp"
+                android:src="@drawable/ic_robot"
                 android:scaleType="fitCenter"
                 android:contentDescription="Avatar AI"/>
 
@@ -51,10 +51,9 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
                     android:text="Teman cerita kesehatanmu"
                     android:textColor="#DFEDFF"
-                    android:textSize="12sp"/>
+                    android:textSize="11sp"/>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
