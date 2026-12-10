@@ -6,72 +6,47 @@
     android:orientation="vertical"
     android:background="#F5F7FC">
 
-    <!-- Header Biru Rounded Bottom -->
+<!-- HEADER SERAGAM -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="160dp"
         android:orientation="vertical"
-        android:background="@drawable/bg_header_emergency"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:paddingTop="24dp"
-        android:paddingBottom="22dp">
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:paddingTop="30dp"
+        android:paddingBottom="20dp"
+        android:gravity="bottom"
+        android:background="@drawable/bg_header_profile">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Informasi layanan darurat"
-            android:textColor="#DCEBFA"
-            android:textSize="13sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Fasilitas Terdekat"
-            android:textColor="#FFFFFF"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+        <ImageView
+            android:id="@+id/btnKembaliPilihan"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_arrow_back"
+            android:background="@android:color/transparent"
+            android:scaleType="centerInside"
+            android:padding="12dp"
+            android:contentDescription="Kembali"
+            android:clickable="true"
+            android:focusable="true"
+            android:tint="#FFFFFF" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:text="Fasilitas Terdekat"
+            android:textColor="#FFFFFF"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
             android:text="Kondisi gawat? Jangan menunggu janji. Segera cari bantuan medis atau menuju IGD."
-            android:textColor="#EBF4FF"
-            android:textSize="13.5sp"
-            android:lineSpacingExtra="3dp" />
-
-        <!-- Tombol Kapsul Kembali -->
-        <LinearLayout
-            android:id="@+id/btnKembaliPilihan"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:layout_marginTop="16dp"
-            android:paddingStart="14dp"
-            android:paddingEnd="16dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:background="@drawable/bg_pill_back_emergency"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:src="@drawable/ic_arrow_left"
-                android:contentDescription="Kembali" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="Pilihan Bantuan"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-        </LinearLayout>
+            android:textColor="#E8F3FF"
+            android:textSize="12sp" />
 
     </LinearLayout>
 

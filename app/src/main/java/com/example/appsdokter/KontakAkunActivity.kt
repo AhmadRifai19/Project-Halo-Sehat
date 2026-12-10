@@ -1,4 +1,3 @@
-
 package com.example.appsdokter
 
 import android.os.Bundle
@@ -8,6 +7,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.google.firebase.auth.FirebaseAuth
+import kotlinx.coroutines.launch
 
 class KontakAkunActivity : AppCompatActivity() {
 
@@ -17,64 +19,48 @@ class KontakAkunActivity : AppCompatActivity() {
 
         StatusBars.apply(this, findViewById(android.R.id.content))
 
-        // Inisialisasi komponen
         val etEmail = findViewById<EditText>(R.id.etEmail)
         val etNomorHP = findViewById<EditText>(R.id.etNomorHP)
 
         val btnBack = findViewById<ImageView>(R.id.btnBackKontak)
         val btnUbahEmail = findViewById<TextView>(R.id.btnUbahEmail)
         val btnUbahNomor = findViewById<TextView>(R.id.btnUbahNomor)
+        val btnVerifikasiNomor = findViewById<Button>(R.id.btnVerifikasiNomor)
+        val btnSimpanKontak = findViewById<Button>(R.id.btnSimpanKontak)
 
-        val btnVerifikasiNomor =
-            findViewById<Button>(R.id.btnVerifikasiNomor)
+        // Muat data kontak dari Firestore (fallback cache lokal).
+        lifecycleScope.launch {
+            val data = UserProfileRepository.loadProfile()
 
-        val btnSimpanKontak =
-            findViewById<Button>(R.id.btnSimpanKontak)
-
-        // SharedPreferences
-        val sharedPreferences = getSharedPreferences(
-            "KontakUser",
-            MODE_PRIVATE
-        )
-
-        // Tampilkan data yang sudah tersimpan
-        etEmail.setText(
-            sharedPreferences.getString("email_user", "")
-        )
-
-        etNomorHP.setText(
-            sharedPreferences.getString("nomor_hp", "")
-        )
-
-        // Tombol kembali
-        btnBack.setOnClickListener {
-            finish()
+            val email = data["email"].takeUnless { it.isNullOrEmpty() }
+                ?: FirebaseAuth.getInstance().currentUser?.email
+                ?: ""
+            etEmail.setText(email)
+            etNomorHP.setText(data["no_hp"] ?: "")
         }
 
-        // Tombol ubah email
+        btnBack.setOnClickListener { finish() }
+
         btnUbahEmail.setOnClickListener {
             etEmail.requestFocus()
             etEmail.setSelection(etEmail.text.length)
         }
 
-        // Tombol ubah nomor HP
         btnUbahNomor.setOnClickListener {
             etNomorHP.requestFocus()
             etNomorHP.setSelection(etNomorHP.text.length)
         }
 
-        // Tombol verifikasi nomor
+        // Tanpa SMS berbayar: nomor HP disimpan sebagai data profil.
         btnVerifikasiNomor.setOnClickListener {
             Toast.makeText(
                 this,
-                "Fitur verifikasi OTP akan dibuat selanjutnya",
+                "Nomor HP tersimpan sebagai data kontak.",
                 Toast.LENGTH_SHORT
             ).show()
         }
 
-        // Tombol simpan kontak
         btnSimpanKontak.setOnClickListener {
-
             val email = etEmail.text.toString().trim()
             val nomorHP = etNomorHP.text.toString().trim()
 
@@ -84,8 +70,7 @@ class KontakAkunActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            if (!android.util.Patterns.EMAIL_ADDRESS
-                    .matcher(email).matches()) {
+            if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                 etEmail.error = "Format email tidak valid"
                 etEmail.requestFocus()
                 return@setOnClickListener
@@ -97,19 +82,32 @@ class KontakAkunActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Simpan data kontak
-            sharedPreferences.edit()
-                .putString("email_user", email)
-                .putString("nomor_hp", nomorHP)
-                .apply()
+            if (!nomorHP.matches(Regex("^(08|\\+628|628)[0-9]{8,12}$"))) {
+                etNomorHP.error = "Nomor HP tidak valid (contoh: 08xxxxxxxxxx)"
+                etNomorHP.requestFocus()
+                return@setOnClickListener
+            }
 
-            Toast.makeText(
-                this,
-                "Kontak akun berhasil disimpan",
-                Toast.LENGTH_SHORT
-            ).show()
+            lifecycleScope.launch {
+                val berhasil = UserProfileRepository.saveProfile(
+                    mapOf(
+                        "email" to email,
+                        "no_hp" to nomorHP
+                    )
+                )
 
-            finish()
+                Toast.makeText(
+                    this@KontakAkunActivity,
+                    if (berhasil) {
+                        "Kontak akun berhasil disimpan"
+                    } else {
+                        "Tersimpan lokal. Data online akan disinkronkan saat login."
+                    },
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                if (berhasil) finish()
+            }
         }
     }
 }

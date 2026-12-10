@@ -2,19 +2,32 @@ package com.example.appsdokter
 
 import android.app.DatePickerDialog
 import android.os.Bundle
-import android.widget.*
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.Spinner
+import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import java.util.Calendar
 
 class InformasiPribadiActivity : AppCompatActivity() {
 
     private lateinit var etNama: EditText
+    private lateinit var etTempatLahir: EditText
+    private lateinit var etAlamat: EditText
     private lateinit var tvTanggal: TextView
     private lateinit var spJenisKelamin: Spinner
 
-    private val prefs by lazy {
-        getSharedPreferences("data_pribadi", MODE_PRIVATE)
-    }
+    private val daftarJenisKelamin = listOf(
+        "Belum diisi",
+        "Laki-laki",
+        "Perempuan"
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,130 +36,93 @@ class InformasiPribadiActivity : AppCompatActivity() {
         StatusBars.apply(this, findViewById(android.R.id.content))
 
         etNama = findViewById(R.id.etNamaLengkapInformasi)
+        etTempatLahir = findViewById(R.id.etTempatLahirInformasi)
+        etAlamat = findViewById(R.id.etAlamatInformasi)
         tvTanggal = findViewById(R.id.tvTanggalLahir)
         spJenisKelamin = findViewById(R.id.spJenisKelaminInformasi)
-
-        val btnBack = findViewById<ImageView>(
-            R.id.btnBackInformasi
-        )
-
-        val btnPilihTanggal = findViewById<LinearLayout>(
-            R.id.btnPilihTanggal
-        )
-
-        val btnSimpan = findViewById<Button>(
-            R.id.btnSimpanInformasi
-        )
-
-        val tvEditData = findViewById<TextView>(
-            R.id.tvEditData
-        )
-
-        // Dropdown jenis kelamin
-        val daftarJenisKelamin = listOf(
-            "Belum diisi",
-            "Laki-laki",
-            "Perempuan"
-        )
 
         val adapter = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_item,
             daftarJenisKelamin
         )
-
         adapter.setDropDownViewResource(
             android.R.layout.simple_spinner_dropdown_item
         )
-
         spJenisKelamin.adapter = adapter
 
-        // Ambil data tersimpan
+        lifecycleScope.launch { muatData() }
+
+        findViewById<ImageView>(R.id.btnBackInformasi)
+            .setOnClickListener { finish() }
+
+        findViewById<Button>(R.id.btnSimpanInformasi)
+            .setOnClickListener { simpanInformasi() }
+
+        findViewById<LinearLayout>(R.id.btnPilihTanggal)
+            .setOnClickListener { tampilkanDatePicker() }
+
+        findViewById<TextView>(R.id.tvEditData)
+            .setOnClickListener {
+                etNama.requestFocus()
+                etNama.setSelection(etNama.text.length)
+                Toast.makeText(
+                    this,
+                    "Silakan ubah data pribadi Anda",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+    }
+
+    private suspend fun muatData() {
+        val data = UserProfileRepository.loadProfile()
+
         etNama.setText(
-            prefs.getString("nama", "Alfi Mariani")
+            data["nama"].takeUnless { it.isNullOrEmpty() }
+                ?: data["nama_tampilan"].takeUnless { it.isNullOrEmpty() }
+                ?: ""
         )
+        etTempatLahir.setText(data["tempat_lahir"] ?: "")
+        etAlamat.setText(data["alamat"] ?: "")
 
-        tvTanggal.text = prefs.getString(
-            "tanggal",
-            "Belum diisi"
-        )
+        val tanggal = data["tanggal_lahir"].takeUnless { it.isNullOrEmpty() }
+            ?: "Belum diisi"
+        tvTanggal.text = tanggal
 
-        val jenisKelamin = prefs.getString(
-            "jenis_kelamin",
-            "Belum diisi"
-        )
-
-        val posisi = daftarJenisKelamin.indexOf(
-            jenisKelamin
-        )
-
-        spJenisKelamin.setSelection(
-            if (posisi >= 0) posisi else 0
-        )
-
-        // Tombol kembali
-        btnBack.setOnClickListener {
-            finish()
-        }
-
-        // Edit data
-        tvEditData.setOnClickListener {
-            etNama.requestFocus()
-            etNama.setSelection(etNama.text.length)
-            Toast.makeText(
-                this,
-                "Silakan ubah data pribadi Anda",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-
-        // Pilih tanggal lahir
-        btnPilihTanggal.setOnClickListener {
-            tampilkanDatePicker()
-        }
-
-        // Simpan informasi
-        btnSimpan.setOnClickListener {
-            simpanInformasi()
-        }
+        val jenis = data["jenis_kelamin"].takeUnless { it.isNullOrEmpty() }
+            ?: "Belum diisi"
+        val posisi = daftarJenisKelamin.indexOf(jenis)
+        spJenisKelamin.setSelection(if (posisi >= 0) posisi else 0)
     }
 
     private fun tampilkanDatePicker() {
-
         val calendar = Calendar.getInstance()
 
         val datePicker = DatePickerDialog(
             this,
             { _, tahun, bulan, hari ->
-
-                val tanggal = String.format(
+                tvTanggal.text = String.format(
                     "%02d/%02d/%04d",
                     hari,
                     bulan + 1,
                     tahun
                 )
-
-                tvTanggal.text = tanggal
-
             },
             calendar.get(Calendar.YEAR),
             calendar.get(Calendar.MONTH),
             calendar.get(Calendar.DAY_OF_MONTH)
         )
 
-        datePicker.datePicker.maxDate =
-            System.currentTimeMillis()
-
+        datePicker.datePicker.maxDate = System.currentTimeMillis()
         datePicker.show()
     }
 
     private fun simpanInformasi() {
-
         val nama = etNama.text.toString().trim()
-        val tanggal = tvTanggal.text.toString()
-
-        val jenisKelamin =
-            spJenisKelamin.selectedItem.toString()
+        val tempatLahir = etTempatLahir.text.toString().trim()
+        val alamat = etAlamat.text.toString().trim()
+        val tanggal = tvTanggal.text.toString().trim()
+        val jenisKelamin = spJenisKelamin.selectedItem.toString()
 
         if (nama.isEmpty()) {
             etNama.error = "Nama lengkap wajib diisi"
@@ -154,7 +130,7 @@ class InformasiPribadiActivity : AppCompatActivity() {
             return
         }
 
-        if (tanggal == "Belum diisi") {
+        if (tanggal.isEmpty() || tanggal == "Belum diisi") {
             Toast.makeText(
                 this,
                 "Silakan isi tanggal lahir",
@@ -172,18 +148,28 @@ class InformasiPribadiActivity : AppCompatActivity() {
             return
         }
 
-        prefs.edit()
-            .putString("nama", nama)
-            .putString("tanggal", tanggal)
-            .putString("jenis_kelamin", jenisKelamin)
-            .apply()
+        lifecycleScope.launch {
+            val data = mapOf(
+                "nama" to nama,
+                "tempat_lahir" to tempatLahir,
+                "alamat" to alamat,
+                "tanggal_lahir" to tanggal,
+                "jenis_kelamin" to jenisKelamin
+            )
 
-        Toast.makeText(
-            this,
-            "Informasi pribadi berhasil disimpan",
-            Toast.LENGTH_SHORT
-        ).show()
+            val berhasil = UserProfileRepository.saveProfile(data)
 
-        finish()
+            Toast.makeText(
+                this@InformasiPribadiActivity,
+                if (berhasil) {
+                    "Informasi pribadi berhasil disimpan"
+                } else {
+                    "Tersimpan lokal. Akan disinkronkan saat login."
+                },
+                Toast.LENGTH_SHORT
+            ).show()
+
+            if (berhasil) finish()
+        }
     }
 }

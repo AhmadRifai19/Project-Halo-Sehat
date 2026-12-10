@@ -29,6 +29,8 @@ class SplashActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_splash)
 
+        AppLocalContext.init(this)
+
         // Referensi View
         val logo = findViewById<ImageView>(R.id.imgLogo)
         val title = findViewById<TextView>(R.id.tvTitle)

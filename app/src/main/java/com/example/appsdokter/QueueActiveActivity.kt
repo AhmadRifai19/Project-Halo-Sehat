@@ -3,7 +3,6 @@ package com.example.appsdokter
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -15,8 +14,9 @@ class QueueActiveActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_queue_active)
+        StatusBars.apply(this, findViewById(android.R.id.content))
 
-        val btnKembali = findViewById<LinearLayout>(R.id.btnKembali)
+        val btnKembali = findViewById<android.widget.ImageView>(R.id.btnKembali)
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
 
         btnKembali.setOnClickListener {

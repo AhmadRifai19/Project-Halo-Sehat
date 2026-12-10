@@ -6,46 +6,47 @@
     android:orientation="vertical"
     android:background="#F5F7FC">
 
-    <!-- HEADER -->
+    <!-- HEADER SERAGAM -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="160dp"
         android:orientation="vertical"
-        android:padding="20dp"
-        android:background="#2879C7">
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:paddingTop="30dp"
+        android:paddingBottom="20dp"
+        android:gravity="bottom"
+        android:background="@drawable/bg_header_profile">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/btnBackHeader"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:gravity="center"
-                android:text="‹"
-                android:textColor="#FFFFFF"
-                android:textSize="32sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Buat Janji Temu"
-                android:textColor="#FFFFFF"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-        </LinearLayout>
+        <ImageView
+            android:id="@+id/btnBackHeader"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_arrow_back"
+            android:background="@android:color/transparent"
+            android:scaleType="centerInside"
+            android:padding="12dp"
+            android:contentDescription="Kembali"
+            android:clickable="true"
+            android:focusable="true"
+            android:tint="#FFFFFF" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="40dp"
-            android:text="Pilih tempat layanan kesehatan Anda."
+            android:layout_marginTop="8dp"
+            android:text="Buat Janji Temu"
             android:textColor="#FFFFFF"
-            android:textSize="13sp" />
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Pilih tempat layanan kesehatan Anda."
+            android:textColor="#E8F3FF"
+            android:textSize="12sp" />
 
     </LinearLayout>
 

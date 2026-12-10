@@ -26,6 +26,8 @@ class ActivityPilihFasilitas : AppCompatActivity() {
         recyclerFasilitas = findViewById(R.id.recyclerFasilitas)
         btnLanjut = findViewById(R.id.btnLanjut)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         // Bottom Navigation
         val bottomNav = findViewById<BottomNavigationView>(
             R.id.bottomNavigationView
@@ -96,7 +98,7 @@ class ActivityPilihFasilitas : AppCompatActivity() {
         }
 
         // Tombol kembali
-        val btnBack = findViewById<ImageButton>(R.id.btnBack)
+        val btnBack = findViewById<android.widget.ImageView>(R.id.btnBack)
 
         btnBack.setOnClickListener {
             finish()

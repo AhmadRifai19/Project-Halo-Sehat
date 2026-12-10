@@ -23,6 +23,7 @@ class PilihDokterActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pilih_dokter)
+        StatusBars.apply(this, findViewById(android.R.id.content))
 
         // Menghubungkan komponen XML
         cardDokter1 = findViewById(R.id.cardDokter1)
@@ -141,24 +142,13 @@ class PilihDokterActivity : AppCompatActivity() {
         ).show()
     }
 
-    // Fungsi navigasi Bottom Navigation
+    // Fungsi navigasi Bottom Navigation — via MainActivity agar bottom bar tetap tampil
     private fun bukaTabBeranda(tab: String) {
-        when (tab) {
-            "BERANDA" -> {
-                startActivity(Intent(this, BerandaActivity::class.java))
-            }
-
-            "AI_KONSUL" -> {
-                startActivity(Intent(this, AiKonsulActivity::class.java))
-            }
-
-            "NOTIFIKASI" -> {
-                startActivity(Intent(this, NotifikasiActivity::class.java))
-            }
-
-            "PROFILE" -> {
-                startActivity(Intent(this, ProfilActivity::class.java))
-            }
+        val intent = Intent(this, MainActivity::class.java).apply {
+            putExtra("TARGET_TAB", tab)
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
+        startActivity(intent)
+        finish()
     }
 }

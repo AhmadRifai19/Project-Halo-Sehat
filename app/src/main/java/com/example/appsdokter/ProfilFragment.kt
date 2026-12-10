@@ -35,14 +35,6 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
             "Kelola informasi akun Anda"
         )
 
-        // MENU IDENTITAS DAN ALAMAT
-        aturMenu(
-            view,
-            R.id.itemIdentitas,
-            "Identitas dan Alamat",
-            "Kelola identitas dan alamat"
-        )
-
         // MENU KONTAK AKUN
         aturMenu(
             view,
@@ -57,22 +49,6 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
             R.id.itemProfilKesehatan,
             "Profil Kesehatan",
             "Kelola informasi kesehatan"
-        )
-
-        // MENU RIWAYAT KONSULTASI
-        aturMenu(
-            view,
-            R.id.itemRiwayatKonsultasi,
-            "Riwayat Konsultasi",
-            "Lihat riwayat konsultasi Anda"
-        )
-
-        // MENU KEAMANAN AKUN
-        aturMenu(
-            view,
-            R.id.itemKeamanan,
-            "Keamanan Akun",
-            "Kelola keamanan akun"
         )
 
         // MENU PENGATURAN NOTIFIKASI
@@ -184,11 +160,8 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
         // Set ikon khusus agar setiap menu mudah dikenali.
         val ikon = when (viewId) {
             R.id.itemInformasiPribadi -> R.drawable.ic_user_round
-            R.id.itemIdentitas -> R.drawable.ic_location
             R.id.itemKontak -> R.drawable.ic_address_book
             R.id.itemProfilKesehatan -> R.drawable.ic_stethoscope
-            R.id.itemRiwayatKonsultasi -> R.drawable.ic_clock
-            R.id.itemKeamanan -> R.drawable.ic_shield_lock
             R.id.itemNotifikasi -> R.drawable.ic_bell
             R.id.itemPrivasi -> R.drawable.ic_shield_lock
             R.id.itemBantuan -> R.drawable.ic_help_circle
@@ -205,23 +178,14 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
                 R.id.itemInformasiPribadi -> {
                     startActivity(Intent(requireContext(), InformasiPribadiActivity::class.java))
                 }
-                R.id.itemIdentitas -> {
-                    startActivity(Intent(requireContext(), IdentitasAlamatActivity::class.java))
-                }
                 R.id.itemKontak -> {
                     startActivity(Intent(requireContext(), KontakAkunActivity::class.java))
-                }
-                R.id.itemKeamanan -> {
-                    startActivity(Intent(requireContext(), KeamananAkunActivity::class.java))
                 }
                 R.id.itemNotifikasi -> {
                     startActivity(Intent(requireContext(), PengaturanNotifikasiActivity::class.java))
                 }
                 R.id.itemProfilKesehatan -> {
                     startActivity(Intent(requireContext(), ProfilKesehatanActivity::class.java))
-                }
-                R.id.itemRiwayatKonsultasi -> {
-                    startActivity(Intent(requireContext(), RiwayatKonsultasiActivity::class.java))
                 }
                 R.id.itemPrivasi -> {
                     startActivity(Intent(requireContext(), PrivasiPersetujuanActivity::class.java))
