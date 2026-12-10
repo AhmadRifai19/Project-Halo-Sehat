@@ -3,7 +3,6 @@ package com.example.appsdokter
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -12,9 +11,11 @@ class NearbyFacilityActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         setContentView(R.layout.activity_nearby_facility)
 
-        val btnKembaliPilihan = findViewById<LinearLayout>(R.id.btnKembaliPilihan)
+        val btnKembaliPilihan = findViewById<android.widget.ImageView>(R.id.btnKembaliPilihan)
         val btnHubungiFasilitas = findViewById<Button>(R.id.btnHubungiFasilitas)
         val btnPetunjukIGD = findViewById<Button>(R.id.btnPetunjukIGD)
         val btnKembaliBantuan = findViewById<Button>(R.id.btnKembaliBantuan)

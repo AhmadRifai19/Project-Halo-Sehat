@@ -24,6 +24,8 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_buat_janji_poli)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         // Menerima nama fasilitas
         val namaFasilitas = intent.getStringExtra("NAMA_FASILITAS")
 
@@ -42,7 +44,7 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
         btnKembali = findViewById(R.id.btnKembali)
         btnPilihDokter = findViewById(R.id.btnPilihDokter)
 
-        // Bottom Navigation
+        // Bottom Navigation — arahkan ke MainActivity (yang punya bottom nav tetap)
         val bottomNav = findViewById<BottomNavigationView>(
             R.id.bottomNavigationView
         )
@@ -156,24 +158,13 @@ class BuatJanjiPoliActivity : AppCompatActivity() {
         ).show()
     }
 
-    // Fungsi navigasi Bottom Navigation
+    // Fungsi navigasi Bottom Navigation — via MainActivity agar bottom bar tetap tampil
     private fun bukaTabBeranda(tab: String) {
-        when (tab) {
-            "BERANDA" -> {
-                startActivity(Intent(this, BerandaActivity::class.java))
-            }
-
-            "AI_KONSUL" -> {
-                startActivity(Intent(this, AiKonsulActivity::class.java))
-            }
-
-            "NOTIFIKASI" -> {
-                startActivity(Intent(this, NotifikasiActivity::class.java))
-            }
-
-            "PROFILE" -> {
-                startActivity(Intent(this, ProfilActivity::class.java))
-            }
+        val intent = Intent(this, MainActivity::class.java).apply {
+            putExtra("TARGET_TAB", tab)
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
+        startActivity(intent)
+        finish()
     }
 }

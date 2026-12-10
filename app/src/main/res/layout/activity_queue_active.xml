@@ -6,63 +6,47 @@
     android:orientation="vertical"
     android:background="#F5F7FC">
 
-    <!-- Header Biru Rounded Bottom -->
+<!-- HEADER SERAGAM -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="160dp"
         android:orientation="vertical"
-        android:background="@drawable/bg_header_emergency"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:paddingTop="24dp"
-        android:paddingBottom="22dp">
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:paddingTop="30dp"
+        android:paddingBottom="20dp"
+        android:gravity="bottom"
+        android:background="@drawable/bg_header_profile">
 
-        <!-- Tombol Kapsul Kembali -->
-        <LinearLayout
+        <ImageView
             android:id="@+id/btnKembali"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:paddingStart="14dp"
-            android:paddingEnd="16dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:background="@drawable/bg_pill_back_emergency"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_arrow_back"
+            android:background="@android:color/transparent"
+            android:scaleType="centerInside"
+            android:padding="12dp"
+            android:contentDescription="Kembali"
             android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:src="@drawable/ic_arrow_left"
-                android:contentDescription="Kembali" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="Kembali"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-        </LinearLayout>
+            android:focusable="true"
+            android:tint="#FFFFFF" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="8dp"
             android:text="Cek Antrean"
             android:textColor="#FFFFFF"
-            android:textSize="26sp"
+            android:textSize="21sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Nomor antrean dan estimasi waktu tunggu."
-            android:textColor="#EBF4FF"
-            android:textSize="13.5sp" />
+            android:layout_marginTop="5dp"
+            android:text="Pantau status antrean Anda secara langsung."
+            android:textColor="#E8F3FF"
+            android:textSize="12sp" />
 
     </LinearLayout>
 

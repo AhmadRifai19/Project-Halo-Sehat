@@ -4,6 +4,7 @@ import android.app.DatePickerDialog
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -24,6 +25,8 @@ class PilihJadwalActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         setContentView(R.layout.activity_pilih_jadwal)
 
         // Bottom Navigation
@@ -49,7 +52,7 @@ class PilihJadwalActivity : AppCompatActivity() {
 
         val btnKembali = findViewById<Button>(R.id.btnKembali)
         val btnBuatJanji = findViewById<Button>(R.id.btnBuatJanji)
-        val btnBackHeader = findViewById<TextView>(R.id.btnBackHeader)
+        val btnBackHeader = findViewById<ImageView>(R.id.btnBackHeader)
 
         Toast.makeText(
             this,
@@ -139,23 +142,12 @@ class PilihJadwalActivity : AppCompatActivity() {
         }
     }
     private fun bukaTabBeranda(tab: String) {
-        when (tab) {
-            "BERANDA" -> {
-                startActivity(Intent(this, BerandaActivity::class.java))
-            }
-
-            "AI_KONSUL" -> {
-                startActivity(Intent(this, AiKonsulActivity::class.java))
-            }
-
-            "NOTIFIKASI" -> {
-                startActivity(Intent(this, NotifikasiActivity::class.java))
-            }
-
-            "PROFILE" -> {
-                startActivity(Intent(this, ProfilActivity::class.java))
-            }
+        val intent = Intent(this, MainActivity::class.java).apply {
+            putExtra("TARGET_TAB", tab)
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
+        startActivity(intent)
+        finish()
     }
 
     private fun tampilkanKalender() {

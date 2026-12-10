@@ -138,10 +138,6 @@
                     layout="@layout/item_profil" />
 
                 <include
-                    android:id="@+id/itemIdentitas"
-                    layout="@layout/item_profil" />
-
-                <include
                     android:id="@+id/itemKontak"
                     layout="@layout/item_profil" />
             </LinearLayout>
@@ -165,9 +161,7 @@
                     android:id="@+id/itemProfilKesehatan"
                     layout="@layout/item_profil" />
 
-                <include
-                    android:id="@+id/itemRiwayatKonsultasi"
-                    layout="@layout/item_profil" />
+                <!-- itemRiwayatKonsultasi dihapus -->
             </LinearLayout>
 
             <!-- PENGATURAN -->
@@ -185,9 +179,7 @@
                     style="@style/ProfilSectionTitle"
                     android:text="PENGATURAN" />
 
-                <include
-                    android:id="@+id/itemKeamanan"
-                    layout="@layout/item_profil" />
+                <!-- itemKeamanan dihapus -->
 
                 <include
                     android:id="@+id/itemNotifikasi"

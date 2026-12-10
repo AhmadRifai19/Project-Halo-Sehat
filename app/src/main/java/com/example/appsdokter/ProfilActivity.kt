@@ -37,13 +37,6 @@ class ProfilActivity : AppCompatActivity() {
         )
 
         aturMenu(
-            R.id.itemIdentitas,
-            "Identitas dan Alamat",
-            "Kelola identitas dan alamat",
-            "Membuka Identitas dan Alamat"
-        )
-
-        aturMenu(
             R.id.itemKontak,
             "Kontak Akun",
             "Kelola email dan nomor HP",
@@ -55,20 +48,6 @@ class ProfilActivity : AppCompatActivity() {
             "Profil Kesehatan",
             "Kelola informasi kesehatan",
             "Membuka Profil Kesehatan"
-        )
-
-        aturMenu(
-            R.id.itemRiwayatKonsultasi,
-            "Riwayat Konsultasi",
-            "Lihat riwayat konsultasi Anda",
-            "Membuka Riwayat Konsultasi"
-        )
-
-        aturMenu(
-            R.id.itemKeamanan,
-            "Keamanan Akun",
-            "Kelola keamanan akun",
-            "Membuka Keamanan Akun"
         )
 
         aturMenu(
@@ -166,9 +145,6 @@ class ProfilActivity : AppCompatActivity() {
             when (viewId) {
                 R.id.itemProfilKesehatan -> {
                     startActivity(Intent(this, ProfilKesehatanActivity::class.java))
-                }
-                R.id.itemRiwayatKonsultasi -> {
-                    startActivity(Intent(this, RiwayatKonsultasiActivity::class.java))
                 }
                 else -> {
                     val intent = Intent(

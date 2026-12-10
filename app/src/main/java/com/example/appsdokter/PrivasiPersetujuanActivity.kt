@@ -7,8 +7,18 @@ import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 
 class PrivasiPersetujuanActivity : AppCompatActivity() {
+
+    companion object {
+        private const val PREFS_PRIVASI = "preferensi_privasi"
+        private const val DOC_PRIVASI = "privasi"
+        private const val DATA_KESEHATAN = "data_kesehatan"
+        private const val PERSONALISASI = "personalisasi"
+        private const val ANALITIK = "analitik"
+    }
 
     private lateinit var switchDataKesehatan: Switch
     private lateinit var switchPersonalisasi: Switch
@@ -18,15 +28,12 @@ class PrivasiPersetujuanActivity : AppCompatActivity() {
     private lateinit var tvStatusPersonalisasi: TextView
     private lateinit var tvStatusAnalitik: TextView
 
-    private val namaPreferensi = "preferensi_privasi"
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_privasi_persetujuan)
 
         StatusBars.apply(this, findViewById(android.R.id.content))
 
-        // Inisialisasi komponen
         switchDataKesehatan = findViewById(R.id.switchDataKesehatan)
         switchPersonalisasi = findViewById(R.id.switchPersonalisasi)
         switchAnalitik = findViewById(R.id.switchAnalitik)
@@ -35,71 +42,70 @@ class PrivasiPersetujuanActivity : AppCompatActivity() {
         tvStatusPersonalisasi = findViewById(R.id.tvStatusPersonalisasi)
         tvStatusAnalitik = findViewById(R.id.tvStatusAnalitik)
 
-        // Mengambil pilihan yang sebelumnya disimpan
-        val preferences = getSharedPreferences(namaPreferensi, MODE_PRIVATE)
+        lifecycleScope.launch {
+            val data = UserSettingsRepository.load(
+                this@PrivasiPersetujuanActivity,
+                PREFS_PRIVASI,
+                DOC_PRIVASI,
+                mapOf(
+                    DATA_KESEHATAN to false,
+                    PERSONALISASI to false,
+                    ANALITIK to false
+                )
+            )
 
-        switchDataKesehatan.isChecked =
-            preferences.getBoolean("data_kesehatan", false)
+            switchDataKesehatan.isChecked = data[DATA_KESEHATAN] ?: false
+            switchPersonalisasi.isChecked = data[PERSONALISASI] ?: false
+            switchAnalitik.isChecked = data[ANALITIK] ?: false
+            perbaruiStatus()
+        }
 
-        switchPersonalisasi.isChecked =
-            preferences.getBoolean("personalisasi", false)
-
-        switchAnalitik.isChecked =
-            preferences.getBoolean("analitik", false)
-
-        // Memperbarui status switch
-        perbaruiStatus()
-
-        // Tombol kembali
         findViewById<ImageView>(R.id.btnBackPrivasi).setOnClickListener {
             finish()
         }
 
-        // Perubahan switch data kesehatan
-        switchDataKesehatan.setOnCheckedChangeListener { _, _ ->
-            perbaruiStatus()
-        }
+        switchDataKesehatan.setOnCheckedChangeListener { _, _ -> perbaruiStatus() }
+        switchPersonalisasi.setOnCheckedChangeListener { _, _ -> perbaruiStatus() }
+        switchAnalitik.setOnCheckedChangeListener { _, _ -> perbaruiStatus() }
 
-        // Perubahan switch personalisasi
-        switchPersonalisasi.setOnCheckedChangeListener { _, _ ->
-            perbaruiStatus()
-        }
-
-        // Perubahan switch analitik
-        switchAnalitik.setOnCheckedChangeListener { _, _ ->
-            perbaruiStatus()
-        }
-
-        // Tombol simpan pilihan
         findViewById<Button>(R.id.btnSimpanPrivasi).setOnClickListener {
+            val values = mapOf(
+                DATA_KESEHATAN to switchDataKesehatan.isChecked,
+                PERSONALISASI to switchPersonalisasi.isChecked,
+                ANALITIK to switchAnalitik.isChecked
+            )
 
-            preferences.edit()
-                .putBoolean("data_kesehatan", switchDataKesehatan.isChecked)
-                .putBoolean("personalisasi", switchPersonalisasi.isChecked)
-                .putBoolean("analitik", switchAnalitik.isChecked)
-                .apply()
+            lifecycleScope.launch {
+                val berhasil = UserSettingsRepository.save(
+                    this@PrivasiPersetujuanActivity,
+                    PREFS_PRIVASI,
+                    DOC_PRIVASI,
+                    values
+                )
 
-            Toast.makeText(
-                this,
-                "Pilihan privasi berhasil disimpan",
-                Toast.LENGTH_SHORT
-            ).show()
+                Toast.makeText(
+                    this@PrivasiPersetujuanActivity,
+                    if (berhasil) {
+                        "Pilihan privasi berhasil disimpan"
+                    } else {
+                        "Pilihan tersimpan lokal. Akan disinkronkan saat login."
+                    },
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         }
 
-        // Menu kebijakan privasi
         findViewById<android.view.View>(R.id.itemKebijakanPrivasi)
             .setOnClickListener {
                 Toast.makeText(
                     this,
-                    "Halaman kebijakan privasi akan tersedia selanjutnya",
+                    "Kebijakan Privasi akan tersedia selanjutnya",
                     Toast.LENGTH_SHORT
                 ).show()
             }
     }
 
-    // Fungsi memperbarui tulisan status switch
     private fun perbaruiStatus() {
-
         tvStatusDataKesehatan.text =
             if (switchDataKesehatan.isChecked) "Aktif" else "Nonaktif"
 

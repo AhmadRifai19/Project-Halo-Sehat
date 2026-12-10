@@ -14,6 +14,8 @@ class JanjiBerhasilActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         setContentView(R.layout.activity_janji_berhasil)
 
         val namaFasilitas = intent.getStringExtra("NAMA_FASILITAS") ?: "-"

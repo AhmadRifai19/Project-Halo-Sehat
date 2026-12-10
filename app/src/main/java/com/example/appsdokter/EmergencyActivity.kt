@@ -12,6 +12,9 @@ class EmergencyActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_emergency)
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
+        findViewById<android.widget.ImageView>(R.id.btnBackEmergency).setOnClickListener { finish() }
 
         val hubungiBantuan = findViewById<LinearLayout>(R.id.cardHubungi)
         val cariFasilitas = findViewById<LinearLayout>(R.id.cardFasilitas)

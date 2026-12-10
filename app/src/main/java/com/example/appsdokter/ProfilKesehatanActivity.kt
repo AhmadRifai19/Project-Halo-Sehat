@@ -13,6 +13,8 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 
 class ProfilKesehatanActivity : AppCompatActivity() {
 
@@ -88,7 +90,35 @@ class ProfilKesehatanActivity : AppCompatActivity() {
                 ).show()
             }
 
+        lifecycleScope.launch { muatDataDariSumberUtama() }
+    }
+
+    private suspend fun muatDataDariSumberUtama() {
+        val data = UserProfileRepository.loadProfile()
+        val prefsEditor = prefs.edit()
+
+        data["riwayat_alergi"]?.let { prefsEditor.putString("alergi", it) }
+        data["riwayat"]?.let { prefsEditor.putString("riwayat", it) }
+        data["obat"]?.let { prefsEditor.putString("obat", it) }
+        data["golongan_darah"]?.let { prefsEditor.putString("golongan_darah", it) }
+        data["tinggi"]?.let { prefsEditor.putString("tinggi", it) }
+        data["berat"]?.let { prefsEditor.putString("berat", it) }
+        prefsEditor.apply()
+
         perbaruiTampilan()
+    }
+
+    private fun simpanKesehatanKeFirestore(data: Map<String, String>) {
+        lifecycleScope.launch {
+            val berhasil = UserProfileRepository.saveProfile(data)
+            if (!berhasil) {
+                Toast.makeText(
+                    this@ProfilKesehatanActivity,
+                    "Tersimpan lokal. Data online akan disinkronkan saat login.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
     }
 
     private fun tampilkanInput(
@@ -127,6 +157,8 @@ class ProfilKesehatanActivity : AppCompatActivity() {
 
                 if (isi.isNotEmpty()) {
                     prefs.edit().putString(kunci, isi).apply()
+                    val fieldFirestore = if (kunci == "alergi") "riwayat_alergi" else kunci
+                    simpanKesehatanKeFirestore(mapOf(fieldFirestore to isi))
                     tampilan.text = isi
                     perbaruiTampilan()
 
@@ -178,11 +210,23 @@ class ProfilKesehatanActivity : AppCompatActivity() {
             .setView(container)
             .setNegativeButton("Batal", null)
             .setPositiveButton("Simpan") { _, _ ->
+                val golonganDarah = golongan.text.toString().trim()
+                val tinggiBadan = tinggi.text.toString().trim()
+                val beratBadan = berat.text.toString().trim()
+
                 prefs.edit()
-                    .putString("golongan_darah", golongan.text.toString().trim())
-                    .putString("tinggi", tinggi.text.toString().trim())
-                    .putString("berat", berat.text.toString().trim())
+                    .putString("golongan_darah", golonganDarah)
+                    .putString("tinggi", tinggiBadan)
+                    .putString("berat", beratBadan)
                     .apply()
+
+                simpanKesehatanKeFirestore(
+                    mapOf(
+                        "golongan_darah" to golonganDarah,
+                        "tinggi" to tinggiBadan,
+                        "berat" to beratBadan
+                    )
+                )
 
                 perbaruiTampilan()
 

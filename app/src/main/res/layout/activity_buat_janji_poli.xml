@@ -8,52 +8,47 @@
     android:orientation="vertical"
     android:background="#F5F7FC">
 
-    <!-- HEADER -->
+    <!-- HEADER SERAGAM -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="160dp"
         android:orientation="vertical"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:paddingTop="18dp"
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:paddingTop="30dp"
         android:paddingBottom="20dp"
-        android:background="#2879C7"
-        android:elevation="8dp">
+        android:gravity="bottom"
+        android:background="@drawable/bg_header_profile">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="18dp"
-            android:text="9.41"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <ImageButton
+        <ImageView
             android:id="@+id/btnKembaliHeader"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_marginTop="10dp"
+            android:src="@drawable/ic_arrow_back"
             android:background="@android:color/transparent"
+            android:scaleType="centerInside"
+            android:padding="12dp"
             android:contentDescription="Kembali"
-            android:src="@drawable/ic_arrow_left"
-            app:tint="#FFFFFF" />
+            android:clickable="true"
+            android:focusable="true"
+            android:tint="#FFFFFF" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="8dp"
             android:text="Buat Janji Temu"
             android:textColor="#FFFFFF"
-            android:textSize="26sp"
+            android:textSize="21sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="5dp"
             android:text="Pilih tempat layanan kesehatan Anda."
-            android:textColor="#DFEDFF"
-            android:textSize="14sp" />
+            android:textColor="#E8F3FF"
+            android:textSize="12sp" />
 
     </LinearLayout>
 
