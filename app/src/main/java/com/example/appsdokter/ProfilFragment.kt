@@ -1,18 +1,31 @@
 package com.example.appsdokter
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.fragment.app.Fragment
+import coil.load
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class ProfilFragment : Fragment(R.layout.activity_profil) {
 
+    private var imgFotoProfil: ImageView? = null
+    private var tvNamaProfil: TextView? = null
+
+    private val auth by lazy { FirebaseAuth.getInstance() }
+    private val firestore by lazy { FirebaseFirestore.getInstance() }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        imgFotoProfil = view.findViewById(R.id.imgFotoProfil)
+        tvNamaProfil = view.findViewById(R.id.tvNamaProfil)
 
         // MENU INFORMASI PRIBADI
         aturMenu(
@@ -28,14 +41,6 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
             R.id.itemIdentitas,
             "Identitas dan Alamat",
             "Kelola identitas dan alamat"
-        )
-
-        // MENU PRIVASI DAN PERSETUJUAN DATA
-        aturMenu(
-            view,
-            R.id.itemPrivasi,
-            "Privasi dan Persetujuan Data",
-            "Kelola privasi dan persetujuan data"
         )
 
         // MENU KONTAK AKUN
@@ -61,7 +66,6 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
             "Riwayat Konsultasi",
             "Lihat riwayat konsultasi Anda"
         )
-
 
         // MENU KEAMANAN AKUN
         aturMenu(
@@ -95,25 +99,73 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
             "Pusat bantuan dan informasi aplikasi"
         )
 
-        // TOMBOL EDIT PROFIL
-        view.findViewById<Button>(R.id.btnEditProfil)
-            ?.setOnClickListener {
-                val intent = Intent(
-                    requireContext(),
-                    EditProfilActivity::class.java
-                )
-                startActivity(intent)
-            }
+        // BUKA EDIT PROFIL (Tombol Edit Profil, Foto, dan Teks "Ubah foto profil")
+        val bukaEditProfil = {
+            startActivity(Intent(requireContext(), EditProfilActivity::class.java))
+        }
+        view.findViewById<Button>(R.id.btnEditProfil)?.setOnClickListener { bukaEditProfil() }
+        view.findViewById<LinearLayout>(R.id.btnUbahFoto)?.setOnClickListener { bukaEditProfil() }
+        imgFotoProfil?.setOnClickListener { bukaEditProfil() }
 
         // TOMBOL KELUAR - BUKA HALAMAN KONFIRMASI
         view.findViewById<TextView>(R.id.btnKeluar)
             ?.setOnClickListener {
-                val intent = Intent(
-                    requireContext(),
-                    KeluarAkunActivity::class.java
-                )
-                startActivity(intent)
+                startActivity(Intent(requireContext(), KeluarAkunActivity::class.java))
             }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadProfilData()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        imgFotoProfil = null
+        tvNamaProfil = null
+    }
+
+    private fun loadProfilData() {
+        val ctx = context ?: return
+        val sharedPreferences = ctx.getSharedPreferences("ProfilUser", Context.MODE_PRIVATE)
+        val namaLokal = sharedPreferences.getString("nama_tampilan", "") ?: ""
+        val fotoLokal = sharedPreferences.getString("photo_url", null)
+
+        if (namaLokal.isNotEmpty()) {
+            tvNamaProfil?.text = namaLokal
+        }
+        if (!fotoLokal.isNullOrEmpty()) {
+            tampilkanFoto(fotoLokal)
+        }
+
+        // Sinkronisasi dari Firestore jika user sudah login
+        val uid = auth.currentUser?.uid ?: return
+        firestore.collection("users").document(uid).get()
+            .addOnSuccessListener { doc ->
+                if (!isAdded || view == null) return@addOnSuccessListener
+
+                if (doc.exists()) {
+                    val namaDb = doc.getString("nama_tampilan")
+                    val fotoDb = doc.getString("photo_url")
+
+                    if (!namaDb.isNullOrEmpty()) {
+                        tvNamaProfil?.text = namaDb
+                        sharedPreferences.edit().putString("nama_tampilan", namaDb).apply()
+                    }
+                    if (!fotoDb.isNullOrEmpty()) {
+                        tampilkanFoto(fotoDb)
+                        sharedPreferences.edit().putString("photo_url", fotoDb).apply()
+                    }
+                }
+            }
+    }
+
+    private fun tampilkanFoto(url: String) {
+        imgFotoProfil?.load(url) {
+            crossfade(true)
+            placeholder(R.drawable.ic_profile_placeholder)
+            error(R.drawable.ic_profile_placeholder)
+        }
     }
 
     // FUNGSI NAVIGASI SETIAP MENU
@@ -172,18 +224,12 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
                     startActivity(Intent(requireContext(), RiwayatKonsultasiActivity::class.java))
                 }
                 R.id.itemPrivasi -> {
-                    startActivity(
-                        Intent(requireContext(), PrivasiPersetujuanActivity::class.java))
+                    startActivity(Intent(requireContext(), PrivasiPersetujuanActivity::class.java))
                 }
-
                 R.id.itemBantuan -> {
-                    startActivity(
-                        Intent(requireContext(), BantuanTentangActivity::class.java)
-                    )
+                    startActivity(Intent(requireContext(), BantuanTentangActivity::class.java))
                 }
-
                 else -> {
-                    // BUKA HALAMAN DETAIL PROFIL UNTUK MENU LAINNYA
                     val intent = Intent(requireContext(), DetailProfilActivity::class.java)
                     intent.putExtra("JUDUL", judul)
                     intent.putExtra("DESKRIPSI", deskripsi)

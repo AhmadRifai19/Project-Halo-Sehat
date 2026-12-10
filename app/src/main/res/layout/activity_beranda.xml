@@ -66,11 +66,12 @@
             <!-- ================= BANNER AI HEALTH ================= -->
 
             <ImageView
+                android:id="@+id/imgFotoProfilBeranda"
                 android:layout_width="55dp"
                 android:layout_height="55dp"
                 android:layout_gravity="top|end"
-                android:layout_marginTop="60dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginTop="63dp"
+                android:layout_marginEnd="22dp"
                 android:contentDescription="Foto profil"
                 android:scaleType="centerCrop"
                 android:src="@drawable/profile_avatar" />
