@@ -25,7 +25,7 @@ class LupaPasswordActivity : AppCompatActivity() {
         val btnKembali = findViewById<ImageView>(R.id.btnKembali)
         val tvKembaliLogin = findViewById<TextView>(R.id.tvKembaliLogin)
 
-        btnKirimLink.text = "Kirim Link Reset"
+        btnKirimLink.text = "Kirim Link Reset ke Email"
 
         btnKirimLink.setOnClickListener {
             val email = etEmail.text.toString().trim()
@@ -50,17 +50,32 @@ class LupaPasswordActivity : AppCompatActivity() {
         })
     }
 
+    private fun applyExitTransition(enterAnim: Int, exitAnim: Int) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(android.app.Activity.OVERRIDE_TRANSITION_OPEN, enterAnim, exitAnim)
+            overrideActivityTransition(android.app.Activity.OVERRIDE_TRANSITION_CLOSE, enterAnim, exitAnim)
+        } else {
+            overridePendingTransition(enterAnim, exitAnim)
+        }
+    }
+
     private fun resetPasswordTanpaOTP(emailInput: String) {
         if (emailInput.isEmpty()) {
-            Toast.makeText(this, "Masukkan email Anda", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Masukkan alamat email Anda", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(emailInput).matches()) {
+            Toast.makeText(this, "Format email tidak valid", Toast.LENGTH_SHORT).show()
             return
         }
 
         auth.sendPasswordResetEmail(emailInput)
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
-                    Toast.makeText(this, "Link reset password telah dikirim ke email Anda.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Link pemulihan password telah dikirim ke email Anda.", Toast.LENGTH_LONG).show()
                     finish()
+                    applyExitTransition(android.R.anim.fade_in, android.R.anim.fade_out)
                 } else {
                     val errorMessage = task.exception?.message ?: "Gagal mengirim email reset password"
                     Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show()

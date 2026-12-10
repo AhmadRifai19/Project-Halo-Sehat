@@ -51,7 +51,7 @@
                     
 
                     
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:text="Kontak dan status verifikasi di layar ini adalah contoh, bukan data kontak asli Alfi." android:textColor="#185FA5" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:text="Perbarui alamat email dan nomor HP yang digunakan untuk informasi akun Anda." android:textColor="#185FA5" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
                     
                 
                 </LinearLayout>
@@ -117,7 +117,7 @@
                         
 
                         
-                        <TextView android:id="@+id/tvStatusEmail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="7dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:text="Terverifikasi · contoh" android:textColor="#247A62" android:textSize="9sp" android:textStyle="bold" android:background="@drawable/bg_status_verified"/>
+                        <TextView android:id="@+id/tvStatusEmail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="7dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:text="Tersimpan" android:textColor="#247A62" android:textSize="9sp" android:textStyle="bold" android:background="@drawable/bg_status_verified"/>
                         
                     
                     </LinearLayout>
@@ -179,25 +179,25 @@
                     
 
                     
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Nomor disamarkan untuk tampilan contoh." android:textColor="#63758A" android:textSize="9sp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Gunakan nomor aktif, misalnya 081234567890." android:textColor="#63758A" android:textSize="9sp"/>
                     
 
                     
                     <!-- STATUS NOMOR HP -->
                     
                     
-                    <TextView android:id="@+id/tvStatusNomor" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:text="Belum terverifikasi · contoh" android:textColor="#91621B" android:textSize="9sp" android:textStyle="bold" android:background="@drawable/bg_status_pending"/>
+                    <TextView android:id="@+id/tvStatusNomor" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:text="Belum disimpan" android:textColor="#91621B" android:textSize="9sp" android:textStyle="bold" android:background="@drawable/bg_status_pending"/>
                     
 
                     
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Verifikasi nomor Anda untuk menerima kode konfirmasi akun." android:textColor="#63758A" android:textSize="10sp" android:lineSpacingExtra="2dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Nomor HP disimpan sebagai informasi kontak akun. Tidak ada verifikasi SMS." android:textColor="#63758A" android:textSize="10sp" android:lineSpacingExtra="2dp"/>
                     
 
                     
                     <!-- VERIFIKASI NOMOR -->
                     
                     
-                    <Button android:id="@+id/btnVerifikasiNomor" android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="14dp" android:text="Verifikasi nomor HP" android:textColor="#2879C7" android:textSize="13sp" android:textStyle="bold" android:textAllCaps="false" android:background="@drawable/bg_button_outline_kontak"/>
+                    <Button android:id="@+id/btnVerifikasiNomor" android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="14dp" android:text="Simpan nomor HP" android:textColor="#2879C7" android:textSize="13sp" android:textStyle="bold" android:textAllCaps="false" android:background="@drawable/bg_button_outline_kontak"/>
                     
                 
                 </LinearLayout>

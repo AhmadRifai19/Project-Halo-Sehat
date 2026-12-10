@@ -1,5 +1,8 @@
 package com.example.appsdokter
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
@@ -7,6 +10,7 @@ import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 
@@ -28,6 +32,19 @@ class PengaturanNotifikasiActivity : AppCompatActivity() {
         setContentView(R.layout.activity_pengaturan_notifikasi)
 
         StatusBars.apply(this, findViewById(android.R.id.content))
+
+        // Pastikan kanal notifikasi siap dan minta izin Android 13+
+        NotificationHelper.createNotificationChannel(this)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                1001
+            )
+        }
 
         findViewById<ImageView>(R.id.btnBackNotifikasi).setOnClickListener {
             finish()
@@ -119,6 +136,16 @@ class PengaturanNotifikasiActivity : AppCompatActivity() {
                     },
                     Toast.LENGTH_SHORT
                 ).show()
+
+                // Munculkan notifikasi nyata sebagai konfirmasi jika notifikasi aplikasi aktif
+                if (switchAplikasi.isChecked) {
+                    NotificationHelper.showHeadsUpNotification(
+                        context = this@PengaturanNotifikasiActivity,
+                        notificationId = 2001,
+                        title = "Preferensi notifikasi tersimpan",
+                        message = "Notifikasi untuk aplikasi sudah aktif. Pengingat konsultasi dan pesan dokter akan muncul di sini."
+                    )
+                }
             }
         }
     }

@@ -57,6 +57,20 @@ class ProfilActivity : AppCompatActivity() {
             "Membuka Pengaturan Notifikasi"
         )
 
+        aturMenu(
+            R.id.itemPrivasi,
+            "Privasi dan Persetujuan Data",
+            "Kelola privasi dan persetujuan data",
+            "Membuka Privasi dan Persetujuan Data"
+        )
+
+        aturMenu(
+            R.id.itemBantuan,
+            "Bantuan dan Tentang Aplikasi",
+            "FAQ, kebijakan privasi, dan kontak bantuan",
+            "Membuka Bantuan dan Tentang Aplikasi"
+        )
+
         // Buka Edit Profil saat klik tombol Edit Profil, foto, atau teks "Ubah foto profil"
         val bukaEditProfil = {
             startActivity(Intent(this, EditProfilActivity::class.java))
@@ -133,7 +147,7 @@ class ProfilActivity : AppCompatActivity() {
         deskripsi: String,
         pesan: String
     ) {
-        val menu = findViewById<android.view.View>(viewId)
+        val menu = findViewById<android.view.View>(viewId) ?: return
 
         menu.findViewById<TextView>(R.id.tvMenuTitle)
             .text = judul
@@ -141,10 +155,40 @@ class ProfilActivity : AppCompatActivity() {
         menu.findViewById<TextView>(R.id.tvMenuSubtitle)
             .text = deskripsi
 
+        // Set ikon per-menu agar konsisten dengan ProfilFragment
+        val ikon = when (viewId) {
+            R.id.itemInformasiPribadi -> R.drawable.ic_user_round
+            R.id.itemKontak -> R.drawable.ic_address_book
+            R.id.itemProfilKesehatan -> R.drawable.ic_stethoscope
+            R.id.itemNotifikasi -> R.drawable.ic_bell
+            R.id.itemPrivasi -> R.drawable.ic_shield_lock
+            R.id.itemBantuan -> R.drawable.ic_help_circle
+            else -> R.drawable.ic_profile_placeholder
+        }
+        menu.findViewById<ImageView>(R.id.ivMenuIcon)?.apply {
+            setImageResource(ikon)
+            setColorFilter(android.graphics.Color.rgb(40, 121, 199))
+        }
+
         menu.setOnClickListener {
             when (viewId) {
+                R.id.itemInformasiPribadi -> {
+                    startActivity(Intent(this, InformasiPribadiActivity::class.java))
+                }
+                R.id.itemKontak -> {
+                    startActivity(Intent(this, KontakAkunActivity::class.java))
+                }
+                R.id.itemNotifikasi -> {
+                    startActivity(Intent(this, PengaturanNotifikasiActivity::class.java))
+                }
                 R.id.itemProfilKesehatan -> {
                     startActivity(Intent(this, ProfilKesehatanActivity::class.java))
+                }
+                R.id.itemPrivasi -> {
+                    startActivity(Intent(this, PrivasiPersetujuanActivity::class.java))
+                }
+                R.id.itemBantuan -> {
+                    startActivity(Intent(this, BantuanTentangActivity::class.java))
                 }
                 else -> {
                     val intent = Intent(
