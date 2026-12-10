@@ -16,6 +16,8 @@ class EditProfilActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_edit_profil)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         // Inisialisasi komponen
         val btnBack = findViewById<ImageView>(R.id.btnBack)
 

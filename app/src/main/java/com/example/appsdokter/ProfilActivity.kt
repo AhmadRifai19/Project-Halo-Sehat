@@ -13,6 +13,8 @@ class ProfilActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profil)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         aturMenu(
             R.id.itemInformasiPribadi,
             "Informasi Pribadi",

@@ -28,6 +28,8 @@ class RiwayatKonsultasiActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_riwayat_konsultasi)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         // INISIALISASI KOMPONEN
         etCariRiwayat = findViewById(R.id.etCariRiwayat)
         tvJumlahRiwayat = findViewById(R.id.tvJumlahRiwayat)

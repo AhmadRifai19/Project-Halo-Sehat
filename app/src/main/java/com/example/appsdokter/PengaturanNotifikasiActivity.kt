@@ -14,6 +14,8 @@ class PengaturanNotifikasiActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pengaturan_notifikasi)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         // TOMBOL KEMBALI
         findViewById<ImageView>(R.id.btnBackNotifikasi)
             .setOnClickListener {

@@ -15,6 +15,8 @@ class KeluarAkunActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_keluar_akun)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         auth = FirebaseAuth.getInstance()
 
         // Tombol kembali

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
@@ -128,6 +129,24 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
         menu.findViewById<TextView>(R.id.tvMenuTitle)?.text = judul
         menu.findViewById<TextView>(R.id.tvMenuSubtitle)?.text = deskripsi
 
+        // Set ikon khusus agar setiap menu mudah dikenali.
+        val ikon = when (viewId) {
+            R.id.itemInformasiPribadi -> R.drawable.ic_user_round
+            R.id.itemIdentitas -> R.drawable.ic_location
+            R.id.itemKontak -> R.drawable.ic_address_book
+            R.id.itemProfilKesehatan -> R.drawable.ic_stethoscope
+            R.id.itemRiwayatKonsultasi -> R.drawable.ic_clock
+            R.id.itemKeamanan -> R.drawable.ic_shield_lock
+            R.id.itemNotifikasi -> R.drawable.ic_bell
+            R.id.itemPrivasi -> R.drawable.ic_shield_lock
+            R.id.itemBantuan -> R.drawable.ic_help_circle
+            else -> R.drawable.ic_profile_placeholder
+        }
+        menu.findViewById<ImageView>(R.id.ivMenuIcon)?.apply {
+            setImageResource(ikon)
+            setColorFilter(android.graphics.Color.rgb(40, 121, 199))
+        }
+
         // Aksi ketika menu diklik
         menu.setOnClickListener {
             when (viewId) {
@@ -142,7 +161,7 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
                 }
                 R.id.itemKeamanan -> {
                     startActivity(Intent(requireContext(), KeamananAkunActivity::class.java))
-                    }
+                }
                 R.id.itemNotifikasi -> {
                     startActivity(Intent(requireContext(), PengaturanNotifikasiActivity::class.java))
                 }
@@ -151,10 +170,6 @@ class ProfilFragment : Fragment(R.layout.activity_profil) {
                 }
                 R.id.itemRiwayatKonsultasi -> {
                     startActivity(Intent(requireContext(), RiwayatKonsultasiActivity::class.java))
-                }
-
-                R.id.itemNotifikasi -> {
-                    startActivity(Intent(requireContext(), PengaturanNotifikasiActivity::class.java))
                 }
                 R.id.itemPrivasi -> {
                     startActivity(

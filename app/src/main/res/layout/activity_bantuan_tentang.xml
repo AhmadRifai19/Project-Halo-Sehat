@@ -1,618 +1,836 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#F5F7FC">
+<?xml version="1.0" ?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#F5F7FC">
+    
+    
+    
 
+    
+    
+    
     <!-- HEADER -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="177dp"
-        android:orientation="vertical"
-        android:background="@drawable/bg_profil_header"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp">
+    
+    
+    
+    
+    
+                    
+        
+    
+    <!-- HEADER PROFIL -->
+    
+    
+        
+            
+        
+    
+    <LinearLayout android:layout_width="match_parent" android:layout_height="160dp" android:orientation="vertical" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="30dp" android:paddingBottom="20dp" android:gravity="bottom" android:background="@drawable/bg_header_profile">
+        
+        
+            
 
-        <!-- Navigasi kembali -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+                
+            
+        
+        <ImageView android:id="@+id/btnBackBantuan" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_arrow_back" android:background="@android:color/transparent" android:scaleType="centerInside" android:contentDescription="Kembali" android:padding="12dp" android:clickable="true" android:focusable="true" android:tint="#FFFFFF"/>
+        
+        
+            
 
-            <TextView
-                android:id="@+id/btnBackBantuan"
-                android:layout_width="30dp"
-                android:layout_height="40dp"
-                android:gravity="center"
-                android:text="‹"
-                android:textColor="#FFFFFF"
-                android:textSize="32sp"
-                android:contentDescription="Kembali" />
+                
+            
+        
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Bantuan dan Tentang Aplikasi" android:textColor="#FFFFFF" android:textSize="21sp" android:textStyle="bold"/>
+        
+        
+            
 
-        </LinearLayout>
-
-        <!-- Judul -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Bantuan dan Tentang\nAplikasi"
-            android:textColor="#FFFFFF"
-            android:textSize="23sp"
-            android:textStyle="bold"
-            android:lineSpacingExtra="2dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Temukan jawaban dan informasi seputar aplikasi."
-            android:textColor="#DFEDFF"
-            android:textSize="13sp" />
-
+                
+            
+        
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Temukan jawaban dan informasi seputar aplikasi." android:textColor="#E8F3FF" android:textSize="12sp"/>
+        
+        
+            
+            
+        
+    
     </LinearLayout>
+    
+    
+    
+    
 
+    
+    
+    
     <!-- KONTEN -->
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true">
+    
+    
+    
+    
+    
+    
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        
+        
+        
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:paddingTop="24dp"
-            android:paddingBottom="24dp">
+        
+        
+        
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="30dp" android:paddingBottom="24dp">
+            
+            
+            
 
+            
+            
+            
             <!-- PENCARIAN -->
-            <EditText
-                android:id="@+id/etCariBantuan"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:background="@drawable/bg_bantuan_input"
-                android:drawableStart="@android:drawable/ic_menu_search"
-                android:drawablePadding="12dp"
-                android:hint="Cari topik atau pertanyaan"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
-                android:textColor="#182D44"
-                android:textColorHint="#63758A"
-                android:textSize="14sp"
-                android:singleLine="true"
-                android:inputType="text" />
+            
+            
+            
+            
+            
+            
+            <EditText android:id="@+id/etCariBantuan" android:layout_width="match_parent" android:layout_height="50dp" android:background="@drawable/bg_bantuan_input" android:drawableStart="@drawable/ic_search" android:drawablePadding="12dp" android:hint="Cari topik atau pertanyaan" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="#182D44" android:textColorHint="#63758A" android:textSize="14sp" android:singleLine="true" android:inputType="text"/>
+            
+            
+            
 
+            
+            
+            
             <!-- PERTANYAAN UMUM -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:orientation="vertical"
-                android:padding="18dp"
-                android:background="@drawable/bg_profil_card">
+            
+            
+            
+            
+            
+            
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:orientation="vertical" android:padding="18dp" android:background="@drawable/bg_profil_card">
+                
+                
+                
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Pertanyaan umum"
-                    android:textColor="#182D44"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                
+                
+                
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pertanyaan umum" android:textColor="#182D44" android:textSize="16sp" android:textStyle="bold"/>
+                
+                
+                
 
+                
+                
+                
                 <!-- FAQ 1 -->
-                <LinearLayout
-                    android:id="@+id/faq1"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:orientation="vertical">
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:id="@+id/faq1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="vertical">
+                    
+                    
+                    
 
-                    <LinearLayout
-                        android:id="@+id/faqQuestion1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                    
+                    
+                    
+                    <LinearLayout android:id="@+id/faqQuestion1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Bagaimana memperbarui alergi?"
-                            android:textColor="#1760A5"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                        
+                        
+                        
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Bagaimana memperbarui alergi?" android:textColor="#1760A5" android:textSize="14sp" android:textStyle="bold"/>
+                        
+                        
+                        
 
-                        <TextView
-                            android:id="@+id/faqArrow1"
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:gravity="center"
-                            android:text="⌃"
-                            android:textColor="#63758A"
-                            android:textSize="18sp" />
+                        
+                        
+                        
+                        <TextView android:id="@+id/faqArrow1" android:layout_width="24dp" android:layout_height="24dp" android:gravity="center" android:text="⌃" android:textColor="#63758A" android:textSize="18sp"/>
+                        
+                        
+                        
+                    
+                    
+                    
                     </LinearLayout>
+                    
+                    
+                    
 
-                    <TextView
-                        android:id="@+id/faqAnswer1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="Buka Profil Kesehatan, lalu pilih Tambahkan pada bagian Alergi. Isi alergi yang Anda ketahui dan simpan. Bila ragu, diskusikan dengan dokter."
-                        android:textColor="#63758A"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="3dp" />
+                    
+                    
+                    
+                    <TextView android:id="@+id/faqAnswer1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Buka Profil Kesehatan, lalu pilih Tambahkan pada bagian Alergi. Isi alergi yang Anda ketahui dan simpan. Bila ragu, diskusikan dengan dokter." android:textColor="#63758A" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+                    
+                    
+                    
 
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="16dp"
-                    android:background="#DEE6F0" />
+                
+                
+                
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="16dp" android:background="#DEE6F0"/>
+                
+                
+                
 
+                
+                
+                
                 <!-- FAQ 2 -->
-                <LinearLayout
-                    android:id="@+id/faq2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp">
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:id="@+id/faq2" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="30dp" android:paddingBottom="16dp">
+                    
+                    
+                    
 
-                    <LinearLayout
-                        android:id="@+id/faqQuestion2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                    
+                    
+                    
+                    <LinearLayout android:id="@+id/faqQuestion2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Mengapa kode verifikasi belum masuk?"
-                            android:textColor="#182D44"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                        
+                        
+                        
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Mengapa kode verifikasi belum masuk?" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                        
+                        
+                        
 
-                        <TextView
-                            android:id="@+id/faqArrow2"
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:gravity="center"
-                            android:text="⌄"
-                            android:textColor="#63758A"
-                            android:textSize="18sp" />
+                        
+                        
+                        
+                        <TextView android:id="@+id/faqArrow2" android:layout_width="24dp" android:layout_height="24dp" android:gravity="center" android:text="⌄" android:textColor="#63758A" android:textSize="18sp"/>
+                        
+                        
+                        
+                    
+                    
+                    
                     </LinearLayout>
+                    
+                    
+                    
 
-                    <TextView
-                        android:id="@+id/faqAnswer2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="Informasi jawaban belum tersedia."
-                        android:textColor="#63758A"
-                        android:textSize="13sp"
-                        android:visibility="gone" />
+                    
+                    
+                    
+                    <TextView android:id="@+id/faqAnswer2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Informasi jawaban belum tersedia." android:textColor="#63758A" android:textSize="13sp" android:visibility="gone"/>
+                    
+                    
+                    
 
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#DEE6F0" />
+                
+                
+                
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#DEE6F0"/>
+                
+                
+                
 
+                
+                
+                
                 <!-- FAQ 3 -->
-                <LinearLayout
-                    android:id="@+id/faq3"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp">
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:id="@+id/faq3" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="30dp" android:paddingBottom="16dp">
+                    
+                    
+                    
 
-                    <LinearLayout
-                        android:id="@+id/faqQuestion3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                    
+                    
+                    
+                    <LinearLayout android:id="@+id/faqQuestion3" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Di mana ringkasan konsultasi saya?"
-                            android:textColor="#182D44"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                        
+                        
+                        
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Di mana ringkasan konsultasi saya?" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                        
+                        
+                        
 
-                        <TextView
-                            android:id="@+id/faqArrow3"
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:gravity="center"
-                            android:text="⌄"
-                            android:textColor="#63758A"
-                            android:textSize="18sp" />
+                        
+                        
+                        
+                        <TextView android:id="@+id/faqArrow3" android:layout_width="24dp" android:layout_height="24dp" android:gravity="center" android:text="⌄" android:textColor="#63758A" android:textSize="18sp"/>
+                        
+                        
+                        
+                    
+                    
+                    
                     </LinearLayout>
+                    
+                    
+                    
 
-                    <TextView
-                        android:id="@+id/faqAnswer3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="Informasi jawaban belum tersedia."
-                        android:textColor="#63758A"
-                        android:textSize="13sp"
-                        android:visibility="gone" />
+                    
+                    
+                    
+                    <TextView android:id="@+id/faqAnswer3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Informasi jawaban belum tersedia." android:textColor="#63758A" android:textSize="13sp" android:visibility="gone"/>
+                    
+                    
+                    
 
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#DEE6F0" />
+                
+                
+                
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#DEE6F0"/>
+                
+                
+                
 
+                
+                
+                
                 <!-- FAQ 4 -->
-                <LinearLayout
-                    android:id="@+id/faq4"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="4dp">
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:id="@+id/faq4" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="30dp" android:paddingBottom="4dp">
+                    
+                    
+                    
 
-                    <LinearLayout
-                        android:id="@+id/faqQuestion4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                    
+                    
+                    
+                    <LinearLayout android:id="@+id/faqQuestion4" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Bagaimana mengatur izin data kesehatan?"
-                            android:textColor="#182D44"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                        
+                        
+                        
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Bagaimana mengatur izin data kesehatan?" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                        
+                        
+                        
 
-                        <TextView
-                            android:id="@+id/faqArrow4"
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:gravity="center"
-                            android:text="⌄"
-                            android:textColor="#63758A"
-                            android:textSize="18sp" />
+                        
+                        
+                        
+                        <TextView android:id="@+id/faqArrow4" android:layout_width="24dp" android:layout_height="24dp" android:gravity="center" android:text="⌄" android:textColor="#63758A" android:textSize="18sp"/>
+                        
+                        
+                        
+                    
+                    
+                    
                     </LinearLayout>
+                    
+                    
+                    
 
-                    <TextView
-                        android:id="@+id/faqAnswer4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="Informasi jawaban belum tersedia."
-                        android:textColor="#63758A"
-                        android:textSize="13sp"
-                        android:visibility="gone" />
+                    
+                    
+                    
+                    <TextView android:id="@+id/faqAnswer4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Informasi jawaban belum tersedia." android:textColor="#63758A" android:textSize="13sp" android:visibility="gone"/>
+                    
+                    
+                    
 
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
 
+            
+            
+            
             </LinearLayout>
+            
+            
+            
 
+            
+            
+            
             <!-- CATATAN DARURAT -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:orientation="horizontal"
-                android:padding="14dp"
-                android:background="@drawable/bg_bantuan_note">
+            
+            
+            
+            
+            
+            
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="horizontal" android:padding="14dp" android:background="@drawable/bg_bantuan_note">
+                
+                
+                
 
-                <TextView
-                    android:layout_width="24dp"
-                    android:layout_height="wrap_content"
-                    android:text="♡"
-                    android:textColor="#B87920"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                
+                
+                
+                <TextView android:layout_width="24dp" android:layout_height="wrap_content" android:text="♡" android:textColor="#B87920" android:textSize="20sp" android:textStyle="bold"/>
+                
+                
+                
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    android:text="Untuk kondisi darurat, segera hubungi layanan darurat setempat atau kunjungi fasilitas kesehatan terdekat. Jangan menunggu bantuan aplikasi."
-                    android:textColor="#91621B"
-                    android:textSize="13sp"
-                    android:lineSpacingExtra="3dp" />
+                
+                
+                
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:text="Untuk kondisi darurat, segera hubungi layanan darurat setempat atau kunjungi fasilitas kesehatan terdekat. Jangan menunggu bantuan aplikasi." android:textColor="#91621B" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+                
+                
+                
 
+            
+            
+            
             </LinearLayout>
+            
+            
+            
 
+            
+            
+            
             <!-- BUTUH BANTUAN LAINNYA -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:orientation="vertical"
-                android:padding="18dp"
-                android:background="@drawable/bg_profil_card">
+            
+            
+            
+            
+            
+            
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="vertical" android:padding="18dp" android:background="@drawable/bg_profil_card">
+                
+                
+                
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Butuh bantuan lainnya?"
-                    android:textColor="#182D44"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                
+                
+                
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Butuh bantuan lainnya?" android:textColor="#182D44" android:textSize="16sp" android:textStyle="bold"/>
+                
+                
+                
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Kanal bantuan berikut adalah placeholder dan belum terhubung ke layanan resmi."
-                    android:textColor="#63758A"
-                    android:textSize="13sp"
-                    android:lineSpacingExtra="3dp" />
+                
+                
+                
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Kanal bantuan berikut adalah placeholder dan belum terhubung ke layanan resmi." android:textColor="#63758A" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+                
+                
+                
 
+                
+                
+                
                 <!-- PUSAT BANTUAN -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="60dp"
-                    android:layout_marginTop="12dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:gravity="center"
-                        android:text="▣"
-                        android:textColor="#2879C7"
-                        android:textSize="20sp"
-                        android:background="@drawable/bg_bantuan_icon" />
+                    
+                    
+                    
+                    <TextView android:layout_width="38dp" android:layout_height="38dp" android:gravity="center" android:text="▣" android:textColor="#2879C7" android:textSize="20sp" android:background="@drawable/bg_bantuan_icon"/>
+                    
+                    
+                    
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="12dp">
+                    
+                    
+                    
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Pusat bantuan"
-                            android:textColor="#182D44"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                        
+                        
+                        
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pusat bantuan" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Placeholder · belum tersedia"
-                            android:textColor="#63758A"
-                            android:textSize="12sp" />
+                        
+                        
+                        
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Placeholder · belum tersedia" android:textColor="#63758A" android:textSize="12sp"/>
+                        
+                        
+                        
+                    
+                    
+                    
                     </LinearLayout>
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="20dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:text="—"
-                        android:textColor="#2879C7"
-                        android:textSize="16sp" />
+                    
+                    
+                    
+                    <TextView android:layout_width="20dp" android:layout_height="wrap_content" android:gravity="center" android:text="—" android:textColor="#2879C7" android:textSize="16sp"/>
+                    
+                    
+                    
 
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#DEE6F0" />
+                
+                
+                
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#DEE6F0"/>
+                
+                
+                
 
+                
+                
+                
                 <!-- EMAIL DUKUNGAN -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="60dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:layout_width="match_parent" android:layout_height="60dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:gravity="center"
-                        android:text="✉"
-                        android:textColor="#2879C7"
-                        android:textSize="20sp"
-                        android:background="@drawable/bg_bantuan_icon" />
+                    
+                    
+                    
+                    <TextView android:layout_width="38dp" android:layout_height="38dp" android:gravity="center" android:text="✉" android:textColor="#2879C7" android:textSize="20sp" android:background="@drawable/bg_bantuan_icon"/>
+                    
+                    
+                    
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="12dp">
+                    
+                    
+                    
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Email dukungan"
-                            android:textColor="#182D44"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                        
+                        
+                        
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Email dukungan" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Placeholder · belum dikonfigurasi"
-                            android:textColor="#63758A"
-                            android:textSize="12sp" />
+                        
+                        
+                        
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Placeholder · belum dikonfigurasi" android:textColor="#63758A" android:textSize="12sp"/>
+                        
+                        
+                        
+                    
+                    
+                    
                     </LinearLayout>
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="20dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:text="—"
-                        android:textColor="#2879C7"
-                        android:textSize="16sp" />
+                    
+                    
+                    
+                    <TextView android:layout_width="20dp" android:layout_height="wrap_content" android:gravity="center" android:text="—" android:textColor="#2879C7" android:textSize="16sp"/>
+                    
+                    
+                    
 
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
 
+            
+            
+            
             </LinearLayout>
+            
+            
+            
 
+            
+            
+            
             <!-- TENTANG APLIKASI -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:orientation="vertical"
-                android:padding="18dp"
-                android:background="@drawable/bg_profil_card">
+            
+            
+            
+            
+            
+            
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="vertical" android:padding="18dp" android:background="@drawable/bg_profil_card">
+                
+                
+                
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Tentang aplikasi"
-                    android:textColor="#182D44"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                
+                
+                
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tentang aplikasi" android:textColor="#182D44" android:textSize="16sp" android:textStyle="bold"/>
+                
+                
+                
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Akses profil, konsultasi, dan preferensi kesehatan dalam satu aplikasi."
-                    android:textColor="#63758A"
-                    android:textSize="13sp"
-                    android:lineSpacingExtra="3dp" />
+                
+                
+                
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Akses profil, konsultasi, dan preferensi kesehatan dalam satu aplikasi." android:textColor="#63758A" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+                
+                
+                
 
+                
+                
+                
                 <!-- VERSI APLIKASI -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="58dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:layout_width="match_parent" android:layout_height="58dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Versi 1.0.0 (100)"
-                        android:textColor="#182D44"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                    
+                    
+                    
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Versi 1.0.0 (100)" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="58dp"
-                        android:layout_height="24dp"
-                        android:gravity="center"
-                        android:text="Contoh"
-                        android:textColor="#63758A"
-                        android:textSize="11sp"
-                        android:textStyle="bold"
-                        android:background="@drawable/bg_bantuan_version" />
+                    
+                    
+                    
+                    <TextView android:layout_width="58dp" android:layout_height="24dp" android:gravity="center" android:text="Contoh" android:textColor="#63758A" android:textSize="11sp" android:textStyle="bold" android:background="@drawable/bg_bantuan_version"/>
+                    
+                    
+                    
 
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#DEE6F0" />
+                
+                
+                
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#DEE6F0"/>
+                
+                
+                
 
+                
+                
+                
                 <!-- KEBIJAKAN PRIVASI -->
-                <LinearLayout
-                    android:id="@+id/btnKebijakanPrivasi"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:id="@+id/btnKebijakanPrivasi" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:gravity="center"
-                        android:text="▤"
-                        android:textColor="#2879C7"
-                        android:textSize="20sp"
-                        android:background="@drawable/bg_bantuan_icon" />
+                    
+                    
+                    
+                    <TextView android:layout_width="38dp" android:layout_height="38dp" android:gravity="center" android:text="▤" android:textColor="#2879C7" android:textSize="20sp" android:background="@drawable/bg_bantuan_icon"/>
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="12dp"
-                        android:text="Kebijakan privasi"
-                        android:textColor="#182D44"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                    
+                    
+                    
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:text="Kebijakan privasi" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="20dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:text="›"
-                        android:textColor="#63758A"
-                        android:textSize="24sp" />
+                    
+                    
+                    
+                    <TextView android:layout_width="20dp" android:layout_height="wrap_content" android:gravity="center" android:text="›" android:textColor="#63758A" android:textSize="24sp"/>
+                    
+                    
+                    
 
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#DEE6F0" />
+                
+                
+                
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#DEE6F0"/>
+                
+                
+                
 
+                
+                
+                
                 <!-- SYARAT DAN KETENTUAN -->
-                <LinearLayout
-                    android:id="@+id/btnSyaratKetentuan"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:id="@+id/btnSyaratKetentuan" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:gravity="center"
-                        android:text="▤"
-                        android:textColor="#2879C7"
-                        android:textSize="20sp"
-                        android:background="@drawable/bg_bantuan_icon" />
+                    
+                    
+                    
+                    <TextView android:layout_width="38dp" android:layout_height="38dp" android:gravity="center" android:text="▤" android:textColor="#2879C7" android:textSize="20sp" android:background="@drawable/bg_bantuan_icon"/>
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="12dp"
-                        android:text="Syarat dan ketentuan"
-                        android:textColor="#182D44"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                    
+                    
+                    
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:text="Syarat dan ketentuan" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="20dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:text="›"
-                        android:textColor="#63758A"
-                        android:textSize="24sp" />
+                    
+                    
+                    
+                    <TextView android:layout_width="20dp" android:layout_height="wrap_content" android:gravity="center" android:text="›" android:textColor="#63758A" android:textSize="24sp"/>
+                    
+                    
+                    
 
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
 
+            
+            
+            
             </LinearLayout>
+            
+            
+            
 
+        
+        
+        
         </LinearLayout>
+        
+        
+        
+    
+    
+    
     </ScrollView>
+    
+    
+    
+
+
+
 
 </LinearLayout>

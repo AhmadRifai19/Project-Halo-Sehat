@@ -1,438 +1,757 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#F5F7FC">
+<?xml version="1.0" ?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#F5F7FC">
+    
+    
+    
+    
 
+    
+    
+    
+    
     <!-- HEADER -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="@drawable/bg_header_privasi">
+    
+    
+    
+    
+    
+    
+                    
+        
+    
+    
+    <!-- HEADER PROFIL -->
+    
+    
+    
+        
+            
+        
+    
+    
+    <LinearLayout android:layout_width="match_parent" android:layout_height="160dp" android:orientation="vertical" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="30dp" android:paddingBottom="20dp" android:gravity="bottom" android:background="@drawable/bg_header_profile">
+        
+        
+        
+            
 
-        <!-- NAVIGASI KEMBALI -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:gravity="center_vertical"
-            android:paddingStart="20dp">
+                
+            
+        
+        
+        <ImageView android:id="@+id/btnBackPrivasi" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_arrow_back" android:background="@android:color/transparent" android:scaleType="centerInside" android:contentDescription="Kembali" android:padding="12dp" android:clickable="true" android:focusable="true" android:tint="#FFFFFF"/>
+        
+        
+        
+            
 
-            <ImageView
-                android:id="@+id/btnBackPrivasi"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/ic_arrow_left"
-                android:contentDescription="Kembali" />
-        </LinearLayout>
+                
+            
+        
+        
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Privasi &amp; Persetujuan" android:textColor="#FFFFFF" android:textSize="21sp" android:textStyle="bold"/>
+        
+        
+        
+            
 
-        <!-- JUDUL HEADER -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="24dp"
-            android:paddingEnd="24dp"
-            android:paddingTop="14dp"
-            android:paddingBottom="26dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Privasi dan Persetujuan Data"
-                android:textColor="#FFFFFF"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                android:fontFamily="sans" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Pahami penggunaan data dan tentukan pilihan Anda."
-                android:textColor="#DFEDFF"
-                android:textSize="14sp"
-                android:lineSpacingExtra="3dp" />
-        </LinearLayout>
+                
+            
+        
+        
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Kelola privasi dan persetujuan data Anda." android:textColor="#E8F3FF" android:textSize="12sp"/>
+        
+        
+        
+            
+            
+        
+    
+    
     </LinearLayout>
+    
+    
+    
+    
+    
 
+    
+    
+    
+    
     <!-- KONTEN -->
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true"
-        android:clipToPadding="false">
+    
+    
+    
+    
+    
+    
+    
+    
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:clipToPadding="false">
+        
+        
+        
+        
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:paddingTop="24dp"
-            android:paddingBottom="28dp">
+        
+        
+        
+        
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="30dp" android:paddingBottom="28dp">
+            
+            
+            
+            
 
+            
+            
+            
+            
             <!-- CATATAN -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="top"
-                android:padding="14dp"
-                android:background="@drawable/bg_note_privasi">
+            
+            
+            
+            
+            
+            
+            
+            
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="top" android:padding="14dp" android:background="@drawable/bg_note_privasi">
+                
+                
+                
+                
 
-                <TextView
-                    android:layout_width="18dp"
-                    android:layout_height="wrap_content"
-                    android:text="☞"
-                    android:textColor="#185FA5"
-                    android:textSize="17sp"
-                    android:gravity="center" />
+                
+                
+                
+                
+                <TextView android:layout_width="18dp" android:layout_height="wrap_content" android:text="☞" android:textColor="#185FA5" android:textSize="17sp" android:gravity="center"/>
+                
+                
+                
+                
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="10dp"
-                    android:text="Contoh pengaturan: semua persetujuan di bawah belum diaktifkan. Ini bukan catatan persetujuan asli Alfi."
-                    android:textColor="#185FA5"
-                    android:textSize="13sp"
-                    android:lineSpacingExtra="3dp" />
+                
+                
+                
+                
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:text="Contoh pengaturan: semua persetujuan di bawah belum diaktifkan. Ini bukan catatan persetujuan asli Alfi." android:textColor="#185FA5" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+                
+                
+                
+                
+            
+            
+            
+            
             </LinearLayout>
+            
+            
+            
+            
 
+            
+            
+            
+            
             <!-- PANEL DATA KESEHATAN -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:orientation="vertical"
-                android:padding="18dp"
-                android:background="@drawable/bg_panel_privasi">
+            
+            
+            
+            
+            
+            
+            
+            
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:orientation="vertical" android:padding="18dp" android:background="@drawable/bg_panel_privasi">
+                
+                
+                
+                
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Data kesehatan"
-                    android:textColor="#182D44"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
+                
+                
+                
+                
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Data kesehatan" android:textColor="#182D44" android:textSize="17sp" android:textStyle="bold"/>
+                
+                
+                
+                
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="23dp"
-                    android:layout_marginTop="18dp"
-                    android:gravity="center"
-                    android:paddingStart="9dp"
-                    android:paddingEnd="9dp"
-                    android:text="Persetujuan khusus"
-                    android:textColor="#185FA5"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:background="@drawable/bg_status_privasi" />
+                
+                
+                
+                
+                <TextView android:layout_width="wrap_content" android:layout_height="23dp" android:layout_marginTop="18dp" android:gravity="center" android:paddingStart="9dp" android:paddingEnd="9dp" android:text="Persetujuan khusus" android:textColor="#185FA5" android:textSize="11sp" android:textStyle="bold" android:background="@drawable/bg_status_privasi"/>
+                
+                
+                
+                
 
+                
+                
+                
+                
                 <!-- PREFERENSI DATA KESEHATAN -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:orientation="horizontal"
-                    android:gravity="top">
+                
+                
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="horizontal" android:gravity="top">
+                    
+                    
+                    
+                    
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                    
+                    
+                    
+                    
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Pemrosesan data kesehatan"
-                            android:textColor="#182D44"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                        
+                        
+                        
+                        
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pemrosesan data kesehatan" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                        
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:text="Izinkan data profil kesehatan dan konsultasi digunakan untuk mendukung layanan kesehatan yang Anda pilih."
-                            android:textColor="#63758A"
-                            android:textSize="13sp"
-                            android:lineSpacingExtra="3dp" />
+                        
+                        
+                        
+                        
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Izinkan data profil kesehatan dan konsultasi digunakan untuk mendukung layanan kesehatan yang Anda pilih." android:textColor="#63758A" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+                        
+                        
+                        
+                        
 
-                        <TextView
-                            android:id="@+id/tvStatusDataKesehatan"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:text="Nonaktif"
-                            android:textColor="#63758A"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
+                        
+                        
+                        
+                        
+                        <TextView android:id="@+id/tvStatusDataKesehatan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Nonaktif" android:textColor="#63758A" android:textSize="11sp" android:textStyle="bold"/>
+                        
+                        
+                        
+                        
+                    
+                    
+                    
+                    
                     </LinearLayout>
+                    
+                    
+                    
+                    
 
-                    <Switch
-                        android:id="@+id/switchDataKesehatan"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:showText="false"
-                        android:checked="false" />
+                    
+                    
+                    
+                    
+                    <Switch android:id="@+id/switchDataKesehatan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:showText="false" android:checked="false"/>
+                    
+                    
+                    
+                    
+                
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
+                
 
+                
+                
+                
+                
                 <!-- DAMPAK PILIHAN -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:orientation="vertical">
+                
+                
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="vertical">
+                    
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Apa dampaknya?"
-                        android:textColor="#182D44"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Apa dampaknya?" android:textColor="#182D44" android:textSize="13sp" android:textStyle="bold"/>
+                    
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
-                        android:text="Tanpa persetujuan ini, fitur yang memerlukan data kesehatan mungkin tidak tersedia. Anda tetap dapat mengelola pengaturan akun."
-                        android:textColor="#63758A"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="3dp" />
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="Tanpa persetujuan ini, fitur yang memerlukan data kesehatan mungkin tidak tersedia. Anda tetap dapat mengelola pengaturan akun." android:textColor="#63758A" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+                    
+                    
+                    
+                    
+                
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
+                
+            
+            
+            
+            
             </LinearLayout>
+            
+            
+            
+            
 
+            
+            
+            
+            
             <!-- PANEL PREFERENSI OPSIONAL -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:orientation="vertical"
-                android:padding="18dp"
-                android:background="@drawable/bg_panel_privasi">
+            
+            
+            
+            
+            
+            
+            
+            
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:orientation="vertical" android:padding="18dp" android:background="@drawable/bg_panel_privasi">
+                
+                
+                
+                
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Preferensi opsional"
-                    android:textColor="#182D44"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
+                
+                
+                
+                
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Preferensi opsional" android:textColor="#182D44" android:textSize="17sp" android:textStyle="bold"/>
+                
+                
+                
+                
 
+                
+                
+                
+                
                 <!-- PERSONALISASI KONTEN -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:orientation="horizontal"
-                    android:gravity="top">
+                
+                
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="horizontal" android:gravity="top">
+                    
+                    
+                    
+                    
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                    
+                    
+                    
+                    
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Personalisasi konten"
-                            android:textColor="#182D44"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                        
+                        
+                        
+                        
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Personalisasi konten" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                        
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:text="Gunakan preferensi Anda untuk menyesuaikan konten kesehatan yang ditampilkan."
-                            android:textColor="#63758A"
-                            android:textSize="13sp"
-                            android:lineSpacingExtra="3dp" />
+                        
+                        
+                        
+                        
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Gunakan preferensi Anda untuk menyesuaikan konten kesehatan yang ditampilkan." android:textColor="#63758A" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+                        
+                        
+                        
+                        
 
-                        <TextView
-                            android:id="@+id/tvStatusPersonalisasi"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:text="Nonaktif"
-                            android:textColor="#63758A"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
+                        
+                        
+                        
+                        
+                        <TextView android:id="@+id/tvStatusPersonalisasi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Nonaktif" android:textColor="#63758A" android:textSize="11sp" android:textStyle="bold"/>
+                        
+                        
+                        
+                        
+                    
+                    
+                    
+                    
                     </LinearLayout>
+                    
+                    
+                    
+                    
 
-                    <Switch
-                        android:id="@+id/switchPersonalisasi"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:showText="false"
-                        android:checked="false" />
+                    
+                    
+                    
+                    
+                    <Switch android:id="@+id/switchPersonalisasi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:showText="false" android:checked="false"/>
+                    
+                    
+                    
+                    
+                
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
+                
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="18dp"
-                    android:background="#DEE6F0" />
+                
+                
+                
+                
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="18dp" android:background="#DEE6F0"/>
+                
+                
+                
+                
 
+                
+                
+                
+                
                 <!-- ANALITIK PENGGUNAAN -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:orientation="horizontal"
-                    android:gravity="top">
+                
+                
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="horizontal" android:gravity="top">
+                    
+                    
+                    
+                    
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                    
+                    
+                    
+                    
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Analitik penggunaan"
-                            android:textColor="#182D44"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                        
+                        
+                        
+                        
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Analitik penggunaan" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                        
+                        
+                        
+                        
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:text="Izinkan data penggunaan fitur membantu evaluasi pengalaman aplikasi."
-                            android:textColor="#63758A"
-                            android:textSize="13sp"
-                            android:lineSpacingExtra="3dp" />
+                        
+                        
+                        
+                        
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Izinkan data penggunaan fitur membantu evaluasi pengalaman aplikasi." android:textColor="#63758A" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+                        
+                        
+                        
+                        
 
-                        <TextView
-                            android:id="@+id/tvStatusAnalitik"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:text="Nonaktif"
-                            android:textColor="#63758A"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
+                        
+                        
+                        
+                        
+                        <TextView android:id="@+id/tvStatusAnalitik" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Nonaktif" android:textColor="#63758A" android:textSize="11sp" android:textStyle="bold"/>
+                        
+                        
+                        
+                        
+                    
+                    
+                    
+                    
                     </LinearLayout>
+                    
+                    
+                    
+                    
 
-                    <Switch
-                        android:id="@+id/switchAnalitik"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:showText="false"
-                        android:checked="false" />
+                    
+                    
+                    
+                    
+                    <Switch android:id="@+id/switchAnalitik" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:showText="false" android:checked="false"/>
+                    
+                    
+                    
+                    
+                
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
+                
+            
+            
+            
+            
             </LinearLayout>
+            
+            
+            
+            
 
+            
+            
+            
+            
             <!-- KETERANGAN -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Pilihan opsional tidak menentukan akses layanan utama. Persetujuan dapat diubah atau ditarik kembali dari halaman ini."
-                android:textColor="#63758A"
-                android:textSize="13sp"
-                android:lineSpacingExtra="3dp" />
+            
+            
+            
+            
+            
+            
+            
+            
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Pilihan opsional tidak menentukan akses layanan utama. Persetujuan dapat diubah atau ditarik kembali dari halaman ini." android:textColor="#63758A" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+            
+            
+            
+            
 
+            
+            
+            
+            
             <!-- PANEL KEBIJAKAN PRIVASI -->
-            <LinearLayout
-                android:id="@+id/itemKebijakanPrivasi"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:padding="18dp"
-                android:background="@drawable/bg_panel_privasi">
+            
+            
+            
+            
+            
+            
+            
+            
+            <LinearLayout android:id="@+id/itemKebijakanPrivasi" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:orientation="horizontal" android:gravity="center_vertical" android:padding="18dp" android:background="@drawable/bg_panel_privasi">
+                
+                
+                
+                
 
-                <TextView
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:gravity="center"
-                    android:text="▤"
-                    android:textColor="#2879C7"
-                    android:textSize="22sp"
-                    android:background="@drawable/bg_icon_privasi" />
+                
+                
+                
+                
+                <TextView android:layout_width="38dp" android:layout_height="38dp" android:gravity="center" android:text="▤" android:textColor="#2879C7" android:textSize="22sp" android:background="@drawable/bg_icon_privasi"/>
+                
+                
+                
+                
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="12dp"
-                    android:orientation="vertical">
+                
+                
+                
+                
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+                    
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Kebijakan privasi"
-                        android:textColor="#182D44"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Kebijakan privasi" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                    
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
-                        android:text="Pelajari tujuan dan penggunaan data"
-                        android:textColor="#63758A"
-                        android:textSize="12sp" />
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Pelajari tujuan dan penggunaan data" android:textColor="#63758A" android:textSize="12sp"/>
+                    
+                    
+                    
+                    
+                
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
+                
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="#63758A"
-                    android:textSize="26sp" />
+                
+                
+                
+                
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#63758A" android:textSize="26sp"/>
+                
+                
+                
+                
+            
+            
+            
+            
             </LinearLayout>
+            
+            
+            
+            
 
+            
+            
+            
+            
             <!-- SIMPAN PILIHAN -->
-            <Button
-                android:id="@+id/btnSimpanPrivasi"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="20dp"
-                android:text="Simpan pilihan"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:background="@drawable/bg_button_privasi" />
+            
+            
+            
+            
+            
+            
+            
+            
+            <Button android:id="@+id/btnSimpanPrivasi" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="20dp" android:text="Simpan pilihan" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:background="@drawable/bg_button_privasi"/>
+            
+            
+            
+            
 
+            
+            
+            
+            
             <!-- CATATAN BAWAH -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="Menyimpan pilihan tidak otomatis mengaktifkan persetujuan yang masih nonaktif."
-                android:textColor="#63758A"
-                android:textSize="12sp"
-                android:lineSpacingExtra="3dp" />
+            
+            
+            
+            
+            
+            
+            
+            
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Menyimpan pilihan tidak otomatis mengaktifkan persetujuan yang masih nonaktif." android:textColor="#63758A" android:textSize="12sp" android:lineSpacingExtra="3dp"/>
+            
+            
+            
+            
 
+        
+        
+        
+        
         </LinearLayout>
+        
+        
+        
+        
+    
+    
+    
+    
     </ScrollView>
+    
+    
+    
+    
 
+    
+    
+    
+    
     <!-- INDIKATOR HOME -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"
-        android:gravity="center">
+    
+    
+    
+    
+    
+    
+    
+    
+    <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:gravity="center">
+        
+        
 
-        <View
-            android:layout_width="134dp"
-            android:layout_height="5dp"
-            android:background="@drawable/bg_home_indicator" />
+        
+        
+        
+        
+        
+    
+    
     </LinearLayout>
+    
+    
+    
+    
+
+
+
+
 
 </LinearLayout>

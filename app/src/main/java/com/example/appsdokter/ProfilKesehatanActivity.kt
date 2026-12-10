@@ -6,6 +6,7 @@ import android.text.InputType
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -31,6 +32,8 @@ class ProfilKesehatanActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profil_kesehatan)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         tvProgres = findViewById(R.id.tvProgresKesehatan)
         progress = findViewById(R.id.progressKesehatan)
         tvAlergi = findViewById(R.id.tvStatusAlergi)
@@ -38,6 +41,11 @@ class ProfilKesehatanActivity : AppCompatActivity() {
         tvObat = findViewById(R.id.tvStatusObat)
         tvGolonganDarah = findViewById(R.id.tvGolonganDarah)
         tvTinggiBerat = findViewById(R.id.tvTinggiBerat)
+
+        // Tombol kembali di header Profil Kesehatan
+        findViewById<ImageView>(R.id.btnBackKesehatan).setOnClickListener {
+            finish()
+        }
 
         findViewById<TextView>(R.id.btnTambahAlergi).setOnClickListener {
             tampilkanInput(
