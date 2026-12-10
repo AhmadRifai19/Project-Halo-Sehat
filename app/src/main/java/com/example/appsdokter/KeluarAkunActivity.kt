@@ -44,8 +44,9 @@ class KeluarAkunActivity : AppCompatActivity() {
 
         // Tombol konfirmasi keluar akun
         findViewById<Button>(R.id.btnKonfirmasiKeluar).setOnClickListener {
-            // Hapus cache profil lokal agar tidak terbawa ke akun berikutnya
+            // Hapus cache profil & janji temu lokal agar tidak terbawa ke akun berikutnya
             getSharedPreferences("ProfilUser", MODE_PRIVATE).edit().clear().apply()
+            getSharedPreferences("JanjiTemu", MODE_PRIVATE).edit().clear().apply()
 
             // Mengakhiri sesi Firebase
             auth.signOut()

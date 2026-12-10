@@ -12,11 +12,15 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import coil.load
+import coil.transform.CircleCropTransformation
 import kotlinx.coroutines.launch
 import java.util.Calendar
 
 class InformasiPribadiActivity : AppCompatActivity() {
 
+    private lateinit var imgFotoInformasi: ImageView
+    private lateinit var tvNamaProfil: TextView
     private lateinit var etNama: EditText
     private lateinit var etTempatLahir: EditText
     private lateinit var etAlamat: EditText
@@ -35,6 +39,8 @@ class InformasiPribadiActivity : AppCompatActivity() {
 
         StatusBars.apply(this, findViewById(android.R.id.content))
 
+        imgFotoInformasi = findViewById(R.id.imgFotoInformasi)
+        tvNamaProfil = findViewById(R.id.tvNamaProfil)
         etNama = findViewById(R.id.etNamaLengkapInformasi)
         etTempatLahir = findViewById(R.id.etTempatLahirInformasi)
         etAlamat = findViewById(R.id.etAlamatInformasi)
@@ -50,6 +56,9 @@ class InformasiPribadiActivity : AppCompatActivity() {
             android.R.layout.simple_spinner_dropdown_item
         )
         spJenisKelamin.adapter = adapter
+
+        // Tampilkan foto & nama lokal lebih dulu agar tidak kosong saat loading
+        muatProfilLokal()
 
         lifecycleScope.launch { muatData() }
 
@@ -74,14 +83,41 @@ class InformasiPribadiActivity : AppCompatActivity() {
             }
     }
 
+    private fun muatProfilLokal() {
+        val sharedPreferences = getSharedPreferences("ProfilUser", MODE_PRIVATE)
+        val namaLokal = sharedPreferences.getString("nama_tampilan", "") ?: ""
+        val fotoLokal = sharedPreferences.getString("photo_url", null)
+
+        if (namaLokal.isNotEmpty()) {
+            tvNamaProfil.text = namaLokal
+        }
+        if (!fotoLokal.isNullOrEmpty()) {
+            tampilkanFoto(fotoLokal)
+        }
+    }
+
     private suspend fun muatData() {
         val data = UserProfileRepository.loadProfile()
 
-        etNama.setText(
-            data["nama"].takeUnless { it.isNullOrEmpty() }
-                ?: data["nama_tampilan"].takeUnless { it.isNullOrEmpty() }
-                ?: ""
-        )
+        val namaLengkap = data["nama"].takeUnless { it.isNullOrEmpty() }
+            ?: data["nama_tampilan"].takeUnless { it.isNullOrEmpty() }
+            ?: ""
+
+        etNama.setText(namaLengkap)
+        if (namaLengkap.isNotEmpty()) {
+            tvNamaProfil.text = data["nama_tampilan"].takeUnless { it.isNullOrEmpty() }
+                ?: namaLengkap
+        }
+
+        val fotoDb = data["photo_url"]
+        if (!fotoDb.isNullOrEmpty()) {
+            tampilkanFoto(fotoDb)
+            getSharedPreferences("ProfilUser", MODE_PRIVATE)
+                .edit()
+                .putString("photo_url", fotoDb)
+                .apply()
+        }
+
         etTempatLahir.setText(data["tempat_lahir"] ?: "")
         etAlamat.setText(data["alamat"] ?: "")
 
@@ -93,6 +129,15 @@ class InformasiPribadiActivity : AppCompatActivity() {
             ?: "Belum diisi"
         val posisi = daftarJenisKelamin.indexOf(jenis)
         spJenisKelamin.setSelection(if (posisi >= 0) posisi else 0)
+    }
+
+    private fun tampilkanFoto(url: String) {
+        imgFotoInformasi.load(url) {
+            crossfade(true)
+            transformations(CircleCropTransformation())
+            placeholder(R.drawable.ic_profile_placeholder)
+            error(R.drawable.ic_profile_placeholder)
+        }
     }
 
     private fun tampilkanDatePicker() {
