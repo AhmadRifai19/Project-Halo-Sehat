@@ -12,6 +12,8 @@ class DetailProfilActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detail_profil)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         val judul = intent.getStringExtra("JUDUL")
             ?: "Detail Profil"
 

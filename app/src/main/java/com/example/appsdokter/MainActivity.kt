@@ -23,15 +23,19 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Status bar normal seperti HP asli: tanpa edge-to-edge.
+        window.statusBarColor = android.graphics.Color.rgb(40, 121, 199)
+        window.navigationBarColor = android.graphics.Color.WHITE
+        window.decorView.systemUiVisibility = 0
         setContentView(R.layout.activity_main)
 
         NotificationHelper.createNotificationChannel(this)
         mintaIzinNotifikasi()
 
+        // Beri padding atas status bar ke container agar tidak menabrak
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 

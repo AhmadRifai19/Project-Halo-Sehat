@@ -20,6 +20,8 @@ class InformasiPribadiActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_informasi_pribadi)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         etNama = findViewById(R.id.etNamaLengkapInformasi)
         tvTanggal = findViewById(R.id.tvTanggalLahir)
         spJenisKelamin = findViewById(R.id.spJenisKelaminInformasi)

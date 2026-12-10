@@ -24,6 +24,8 @@ class PrivasiPersetujuanActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_privasi_persetujuan)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         // Inisialisasi komponen
         switchDataKesehatan = findViewById(R.id.switchDataKesehatan)
         switchPersonalisasi = findViewById(R.id.switchPersonalisasi)

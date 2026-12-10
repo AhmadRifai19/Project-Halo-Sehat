@@ -1,499 +1,560 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#F5F7FC">
+<?xml version="1.0" ?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#F5F7FC">
+    
+    
+    
+    
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true"
-        android:scrollbars="none">
+    
+    
+    
+    
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:scrollbars="none">
+        
+        
+        
+        
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+        
+        
+        
+        
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            
+            
+            
+            
 
+            
+            
+            
+            
             <!-- HEADER -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="215dp"
-                android:orientation="vertical"
-                android:background="@drawable/bg_header_kontak">
+            
+            
+            
+            
+            
+            
+                            
+                
+            
+            
+            <!-- HEADER PROFIL -->
+            
+            
+            
+                
+            
+                
+            
+            
+            <LinearLayout android:layout_width="match_parent" android:layout_height="160dp" android:orientation="vertical" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="30dp" android:paddingBottom="20dp" android:gravity="bottom" android:background="@drawable/bg_header_profile">
+                
+                
+                
+                    
 
-                <!-- STATUS PERANGKAT -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:gravity="center_vertical"
-                    android:paddingStart="28dp"
-                    android:paddingEnd="28dp">
+                
+                    
+                
+                
+                <ImageView android:id="@+id/btnBackKeamanan" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_arrow_back" android:background="@android:color/transparent" android:scaleType="centerInside" android:contentDescription="Kembali" android:padding="12dp" android:clickable="true" android:focusable="true" android:tint="#FFFFFF"/>
+                
+                
+                
+                    
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="9.41"
-                        android:textColor="#FFFFFF"
-                        android:textSize="15sp"
-                        android:textStyle="bold"/>
+                
+                    
+                
+                
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Keamanan Akun" android:textColor="#FFFFFF" android:textSize="21sp" android:textStyle="bold"/>
+                
+                
+                
+                    
 
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="1dp"
-                        android:layout_weight="1"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="●  Wi-Fi  ▰"
-                        android:textColor="#FFFFFF"
-                        android:textSize="11sp"/>
-                </LinearLayout>
-
-                <!-- KEMBALI -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:gravity="center_vertical"
-                    android:paddingStart="20dp">
-
-                    <ImageView
-                        android:id="@+id/btnBackKeamanan"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:src="@drawable/ic_arrow_left"
-                        android:contentDescription="Kembali"/>
-                </LinearLayout>
-
-                <!-- JUDUL -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="123dp"
-                    android:orientation="vertical"
-                    android:paddingStart="24dp"
-                    android:paddingEnd="24dp"
-                    android:paddingTop="14dp">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Keamanan Akun"
-                        android:textColor="#FFFFFF"
-                        android:textSize="26sp"
-                        android:textStyle="bold"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:text="Kelola kata sandi, verifikasi tambahan, dan perangkat Anda."
-                        android:textColor="#DFEDFF"
-                        android:textSize="14sp"
-                        android:lineSpacingExtra="3dp"/>
-                </LinearLayout>
+                
+                    
+                
+                
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Lindungi akun Anda dengan pengaturan keamanan." android:textColor="#E8F3FF" android:textSize="12sp"/>
+                
+                
+                
+                    
+            
+                
+            
+            
             </LinearLayout>
+            
+            
+            
+            
+            
 
+            
+            
+            
+            
             <!-- KONTEN -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-                android:paddingTop="24dp"
-                android:paddingBottom="28dp">
+            
+            
+            
+            
+            
+            
+            
+            
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="30dp" android:paddingBottom="28dp">
+                
+                
+                
+                
 
+                
+                
+                
+                
                 <!-- CATATAN KEAMANAN -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="68dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="14dp"
-                    android:background="@drawable/bg_note_kontak">
+                
+                
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:layout_width="match_parent" android:layout_height="68dp" android:orientation="horizontal" android:gravity="center_vertical" android:padding="14dp" android:background="@drawable/bg_note_kontak">
+                    
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="✓"
-                        android:textColor="#185FA5"
-                        android:textSize="18sp"
-                        android:textStyle="bold"/>
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✓" android:textColor="#185FA5" android:textSize="18sp" android:textStyle="bold"/>
+                    
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="10dp"
-                        android:text="Keadaan keamanan dan daftar perangkat berikut adalah contoh tampilan."
-                        android:textColor="#185FA5"
-                        android:textSize="13sp"
-                        android:lineSpacingExtra="3dp"/>
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:text="Keadaan keamanan dan daftar perangkat berikut adalah contoh tampilan." android:textColor="#185FA5" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+                    
+                    
+                    
+                    
+                
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
+                
 
+                
+                
+                
+                
                 <!-- PANEL UBAH KATA SANDI -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:orientation="vertical"
-                    android:padding="18dp"
-                    android:background="@drawable/bg_panel_kontak">
+                
+                
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:orientation="vertical" android:padding="18dp" android:background="@drawable/bg_panel_kontak">
+                    
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Ubah kata sandi"
-                        android:textColor="#182D44"
-                        android:textSize="17sp"
-                        android:textStyle="bold"/>
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ubah kata sandi" android:textColor="#182D44" android:textSize="17sp" android:textStyle="bold"/>
+                    
+                    
+                    
+                    
 
+                    
+                    
+                    
+                    
                     <!-- KATA SANDI SAAT INI -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
-                        android:text="Kata sandi saat ini"
-                        android:textColor="#182D44"
-                        android:textSize="13sp"
-                        android:textStyle="bold"/>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Kata sandi saat ini" android:textColor="#182D44" android:textSize="13sp" android:textStyle="bold"/>
+                    
+                    
+                    
+                    
 
-                    <EditText
-                        android:id="@+id/etPasswordLama"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="8dp"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
-                        android:hint="Masukkan kata sandi saat ini"
-                        android:textSize="14sp"
-                        android:singleLine="true"
-                        android:inputType="textPassword"
-                        android:background="@drawable/bg_input_kontak"/>
+                    
+                    
+                    
+                    
+                    <EditText android:id="@+id/etPasswordLama" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="8dp" android:paddingStart="14dp" android:paddingEnd="14dp" android:hint="Masukkan kata sandi saat ini" android:textSize="14sp" android:singleLine="true" android:inputType="textPassword" android:background="@drawable/bg_input_kontak"/>
+                    
+                    
+                    
+                    
 
+                    
+                    
+                    
+                    
                     <!-- KATA SANDI BARU -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="Kata sandi baru"
-                        android:textColor="#182D44"
-                        android:textSize="13sp"
-                        android:textStyle="bold"/>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Kata sandi baru" android:textColor="#182D44" android:textSize="13sp" android:textStyle="bold"/>
+                    
+                    
+                    
+                    
 
-                    <EditText
-                        android:id="@+id/etPasswordBaru"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="8dp"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
-                        android:hint="Buat kata sandi baru"
-                        android:textSize="14sp"
-                        android:singleLine="true"
-                        android:inputType="textPassword"
-                        android:background="@drawable/bg_input_kontak"/>
+                    
+                    
+                    
+                    
+                    <EditText android:id="@+id/etPasswordBaru" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="8dp" android:paddingStart="14dp" android:paddingEnd="14dp" android:hint="Buat kata sandi baru" android:textSize="14sp" android:singleLine="true" android:inputType="textPassword" android:background="@drawable/bg_input_kontak"/>
+                    
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Gunakan minimal 8 karakter dengan kombinasi huruf dan angka."
-                        android:textColor="#63758A"
-                        android:textSize="12sp"/>
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Gunakan minimal 8 karakter dengan kombinasi huruf dan angka." android:textColor="#63758A" android:textSize="12sp"/>
+                    
+                    
+                    
+                    
 
+                    
+                    
+                    
+                    
                     <!-- KONFIRMASI -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="Konfirmasi kata sandi baru"
-                        android:textColor="#182D44"
-                        android:textSize="13sp"
-                        android:textStyle="bold"/>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Konfirmasi kata sandi baru" android:textColor="#182D44" android:textSize="13sp" android:textStyle="bold"/>
+                    
+                    
+                    
+                    
 
-                    <EditText
-                        android:id="@+id/etKonfirmasiPassword"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="8dp"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
-                        android:hint="Ulangi kata sandi baru"
-                        android:textSize="14sp"
-                        android:singleLine="true"
-                        android:inputType="textPassword"
-                        android:background="@drawable/bg_input_kontak"/>
+                    
+                    
+                    
+                    
+                    <EditText android:id="@+id/etKonfirmasiPassword" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="8dp" android:paddingStart="14dp" android:paddingEnd="14dp" android:hint="Ulangi kata sandi baru" android:textSize="14sp" android:singleLine="true" android:inputType="textPassword" android:background="@drawable/bg_input_kontak"/>
+                    
+                    
+                    
+                    
 
+                    
+                    
+                    
+                    
                     <!-- TOMBOL PERBARUI -->
-                    <Button
-                        android:id="@+id/btnPerbaruiPassword"
-                        android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:layout_marginTop="18dp"
-                        android:text="Perbarui kata sandi"
-                        android:textColor="#FFFFFF"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
-                        android:textAllCaps="false"
-                        android:background="@drawable/bg_button_primary_kontak"/>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    <Button android:id="@+id/btnPerbaruiPassword" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="18dp" android:text="Perbarui kata sandi" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:textAllCaps="false" android:background="@drawable/bg_button_primary_kontak"/>
+                    
+                    
+                    
+                    
+                
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
+                
 
+                
+                
+                
+                
                 <!-- PANEL VERIFIKASI TAMBAHAN -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:orientation="vertical"
-                    android:padding="18dp"
-                    android:background="@drawable/bg_panel_kontak">
+                
+                
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:orientation="vertical" android:padding="18dp" android:background="@drawable/bg_panel_kontak">
+                    
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Verifikasi tambahan"
-                        android:textColor="#182D44"
-                        android:textSize="17sp"
-                        android:textStyle="bold"/>
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Verifikasi tambahan" android:textColor="#182D44" android:textSize="17sp" android:textStyle="bold"/>
+                    
+                    
+                    
+                    
 
+                    
+                    
+                    
+                    
                     <!-- AUTENTIKASI DUA LANGKAH -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
-                        android:orientation="horizontal">
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="horizontal">
+                        
+                        
+                        
+                        
 
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
+                        
+                        
+                        
+                        
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            
+                            
+                            
+                            
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Autentikasi dua langkah"
-                                android:textColor="#182D44"
-                                android:textSize="14sp"
-                                android:textStyle="bold"/>
+                            
+                            
+                            
+                            
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Autentikasi dua langkah" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
+                            
+                            
+                            
+                            
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="5dp"
-                                android:text="Minta kode verifikasi saat masuk dari perangkat baru."
-                                android:textColor="#63758A"
-                                android:textSize="13sp"/>
+                            
+                            
+                            
+                            
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Minta kode verifikasi saat masuk dari perangkat baru." android:textColor="#63758A" android:textSize="13sp"/>
+                            
+                            
+                            
+                            
 
-                            <TextView
-                                android:id="@+id/tvStatusAutentikasi"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="Nonaktif"
-                                android:textColor="#63758A"
-                                android:textSize="11sp"
-                                android:textStyle="bold"/>
+                            
+                            
+                            
+                            
+                            <TextView android:id="@+id/tvStatusAutentikasi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Nonaktif" android:textColor="#63758A" android:textSize="11sp" android:textStyle="bold"/>
+                            
+                            
+                            
+                            
+                        
+                        
+                        
+                        
                         </LinearLayout>
+                        
+                        
+                        
+                        
 
-                        <Switch
-                            android:id="@+id/switchAutentikasi"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:checked="false"/>
+                        
+                        
+                        
+                        
+                        <Switch android:id="@+id/switchAutentikasi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="false"/>
+                        
+                        
+                        
+                        
+                    
+                    
+                    
+                    
                     </LinearLayout>
+                    
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
-                        android:text="Contoh: belum diaktifkan. Verifikasi kontak Anda sebelum mengaturnya."
-                        android:textColor="#63758A"
-                        android:textSize="12sp"/>
+                    
+                    
+                    
+                    
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Contoh: belum diaktifkan. Verifikasi kontak Anda sebelum mengaturnya." android:textColor="#63758A" android:textSize="12sp"/>
+                    
+                    
+                    
+                    
 
-                    <Button
-                        android:id="@+id/btnAturVerifikasi"
-                        android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:layout_marginTop="18dp"
-                        android:text="Atur verifikasi dua langkah"
-                        android:textColor="#2879C7"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
-                        android:textAllCaps="false"
-                        android:background="@drawable/bg_button_outline_kontak"/>
+                    
+                    
+                    
+                    
+                    <Button android:id="@+id/btnAturVerifikasi" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="18dp" android:text="Atur verifikasi dua langkah" android:textColor="#2879C7" android:textSize="15sp" android:textStyle="bold" android:textAllCaps="false" android:background="@drawable/bg_button_outline_kontak"/>
+                    
+                    
+                    
+                    
+                
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
+                
 
+                
+                
+                
+                
                 <!-- PANEL SESI DAN PERANGKAT -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:orientation="vertical"
-                    android:padding="18dp"
-                    android:background="@drawable/bg_panel_kontak">
+                
+                
+                
+                
+                
+                
+                
+                
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:orientation="vertical" android:padding="18dp" android:background="@drawable/bg_panel_kontak">
+                    
+                    
+                    
+                    
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Sesi dan perangkat"
-                        android:textColor="#182D44"
-                        android:textSize="17sp"
-                        android:textStyle="bold"/>
-
-                    <!-- JUMLAH SESI -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
-                        android:paddingStart="9dp"
-                        android:paddingEnd="9dp"
-                        android:paddingTop="5dp"
-                        android:paddingBottom="5dp"
-                        android:text="2 sesi · contoh"
-                        android:textColor="#185FA5"
-                        android:textSize="11sp"
-                        android:textStyle="bold"
-                        android:background="@drawable/bg_note_kontak"/>
-
+                    
+                    
+                    
+                    
                     <!-- PERANGKAT SAAT INI -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
 
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_profile_placeholder"
-                            android:contentDescription="Perangkat saat ini"
-                            android:tint="#2879C7"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
 
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginStart="12dp"
-                            android:orientation="vertical">
+                        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_profile_placeholder" android:contentDescription="Perangkat saat ini" android:tint="#2879C7"/>
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="iPhone · aplikasi"
-                                android:textColor="#182D44"
-                                android:textSize="14sp"
-                                android:textStyle="bold"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:text="Perangkat ini · aktif sekarang"
-                                android:textColor="#63758A"
-                                android:textSize="12sp"/>
-                        </LinearLayout>
-                    </LinearLayout>
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="iPhone · aplikasi" android:textColor="#182D44" android:textSize="14sp" android:textStyle="bold"/>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="16dp"
-                        android:layout_marginBottom="16dp"
-                        android:background="#DDE6F0"/>
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Perangkat ini · aktif sekarang" android:textColor="#63758A" android:textSize="12sp"/>
 
-                    <!-- PERANGKAT LAIN -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_profile_placeholder"
-                            android:contentDescription="Perangkat lain"
-                            android:tint="#2879C7"/>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginStart="12dp"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Chrome · Windows"
-                                android:textColor="#182D44"
-                                android:textSize="14sp"
-                                android:textStyle="bold"/>
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:text="Terakhir aktif: hari ini, 08.15"
-                                android:textColor="#63758A"
-                                android:textSize="12sp"/>
                         </LinearLayout>
 
-                        <TextView
-                            android:id="@+id/btnAkhiriSesi"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Akhiri"
-                            android:textColor="#C3424C"
-                            android:textSize="12sp"
-                            android:textStyle="bold"/>
-                    </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:background="@drawable/bg_note_kontak" android:paddingStart="9dp" android:paddingEnd="9dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:text="Aktif" android:textColor="#185FA5" android:textSize="11sp" android:textStyle="bold"/>
 
-                    <!-- KELUAR PERANGKAT LAIN -->
-                    <Button
-                        android:id="@+id/btnKeluarPerangkatLain"
-                        android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:layout_marginTop="18dp"
-                        android:text="Keluar dari perangkat lain"
-                        android:textColor="#2879C7"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
-                        android:textAllCaps="false"
-                        android:background="@drawable/bg_button_outline_kontak"/>
+                    </LinearLayout>
+                    
+                    
+                    
+                    
+                
+                
+                
+                
                 </LinearLayout>
+                
+                
+                
+                
 
+                
+                
+                
+                
                 <!-- CATATAN BAWAH -->
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:text="Tidak mengenali perangkat? Akhiri sesinya dan segera ubah kata sandi Anda."
-                    android:textColor="#63758A"
-                    android:textSize="13sp"
-                    android:lineSpacingExtra="3dp"/>
+                
+                
+                
+                
+                
+                
+                
+                
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Tidak mengenali perangkat? Akhiri sesinya dan segera ubah kata sandi Anda." android:textColor="#63758A" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
+                
+                
+                
+                
 
+            
+            
+            
+            
             </LinearLayout>
+            
+            
+            
+            
+        
+        
+        
+        
         </LinearLayout>
+        
+        
+        
+        
+    
+    
+    
+    
     </ScrollView>
-
-    <!-- INDIKATOR BAWAH -->
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"
-        android:background="#F5F7FC">
-
-        <View
-            android:layout_width="134dp"
-            android:layout_height="5dp"
-            android:layout_gravity="center"
-            android:background="@drawable/bg_home_indicator"/>
-    </FrameLayout>
-
 </LinearLayout>

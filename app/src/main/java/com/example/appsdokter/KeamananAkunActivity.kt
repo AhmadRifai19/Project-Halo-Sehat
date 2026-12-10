@@ -16,6 +16,8 @@ class KeamananAkunActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_keamanan_akun)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         // Tombol kembali
         findViewById<ImageView>(R.id.btnBackKeamanan).setOnClickListener {
             finish()
@@ -84,21 +86,5 @@ class KeamananAkunActivity : AppCompatActivity() {
             ).show()
         }
 
-        // Akhiri sesi perangkat lain
-        findViewById<TextView>(R.id.btnAkhiriSesi).setOnClickListener {
-            Toast.makeText(
-                this,
-                "Fitur akhiri sesi akan dibuat selanjutnya",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-
-        findViewById<Button>(R.id.btnKeluarPerangkatLain).setOnClickListener {
-            Toast.makeText(
-                this,
-                "Fitur keluar perangkat lain akan dibuat selanjutnya",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
     }
 }

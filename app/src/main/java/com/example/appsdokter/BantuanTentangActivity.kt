@@ -5,6 +5,7 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -16,8 +17,10 @@ class BantuanTentangActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_bantuan_tentang)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         // TOMBOL KEMBALI
-        findViewById<TextView>(R.id.btnBackBantuan).setOnClickListener {
+        findViewById<ImageView>(R.id.btnBackBantuan).setOnClickListener {
             finish()
         }
 

@@ -15,6 +15,8 @@ class KontakAkunActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_kontak_akun)
 
+        StatusBars.apply(this, findViewById(android.R.id.content))
+
         // Inisialisasi komponen
         val etEmail = findViewById<EditText>(R.id.etEmail)
         val etNomorHP = findViewById<EditText>(R.id.etNomorHP)
