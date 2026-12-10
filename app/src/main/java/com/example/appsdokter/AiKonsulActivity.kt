@@ -1,28 +1,64 @@
 package com.example.appsdokter
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
 import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetDialog
 
 class AiKonsulActivity : AppCompatActivity() {
+
+    private val attachmentListKonsul = mutableListOf<Uri>()
+    private var attachmentAdapterKonsul: AttachmentAdapter? = null
+
+    // Pilih file/gambar (sama seperti halaman chat AI)
+    private val pickFileLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        uri?.let {
+            attachmentListKonsul.add(it)
+            attachmentAdapterKonsul?.notifyDataSetChanged()
+            findViewById<RecyclerView>(R.id.rvAttachmentsKonsul).visibility = View.VISIBLE
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ai_konsul)
 
         val pesan = findViewById<EditText>(R.id.et_ai_message)
-        val kirim = findViewById<ImageButton>(R.id.btn_send_message)
+        val kirim = findViewById<ImageButton>(R.id.btnKirimChat)
+        val lampiran = findViewById<ImageView>(R.id.btnLampiran)
+        
+        // Lampiran
+        val attachmentRecyclerView = findViewById<RecyclerView>(R.id.rvAttachmentsKonsul)
+        attachmentAdapterKonsul = AttachmentAdapter(attachmentListKonsul) { uri ->
+            attachmentListKonsul.remove(uri)
+            attachmentAdapterKonsul?.notifyDataSetChanged()
+            if (attachmentListKonsul.isEmpty()) {
+                findViewById<RecyclerView>(R.id.rvAttachmentsKonsul).visibility = View.GONE
+            }
+        }
+        attachmentRecyclerView.adapter = attachmentAdapterKonsul
+        attachmentRecyclerView.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
 
         kirim.setOnClickListener {
             val isiPesan = pesan.text.toString().trim()
 
             if (isiPesan.isNotEmpty()) {
-                bukaChat(isiPesan)
+                bukaChat(isiPesan, attachmentListKonsul.toList())
                 pesan.text.clear()
+                attachmentListKonsul.clear()
+                attachmentAdapterKonsul?.notifyDataSetChanged()
+                findViewById<RecyclerView>(R.id.rvAttachmentsKonsul).visibility = View.GONE
             } else {
                 Toast.makeText(
                     this,
@@ -30,6 +66,10 @@ class AiKonsulActivity : AppCompatActivity() {
                     Toast.LENGTH_SHORT
                 ).show()
             }
+        }
+
+        lampiran.setOnClickListener {
+            showAttachmentOptions()
         }
 
         // --- QUICK CHAT: klik topik langsung buka percakapan dengan AI ---
@@ -52,10 +92,24 @@ class AiKonsulActivity : AppCompatActivity() {
         setupBottomNav(R.id.navAiKonsul)
     }
 
-    private fun bukaChat(pesanAwal: String) {
+    private fun bukaChat(pesanAwal: String, lampiran: List<Uri> = emptyList()) {
         val intent = Intent(this, AiConversationActivity::class.java)
         intent.putExtra("INITIAL_MESSAGE", pesanAwal)
+        intent.putStringArrayListExtra("ATTACHMENTS", lampiran.map { it.toString() }.toCollection(ArrayList()))
         startActivity(intent)
         applyTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+    }
+
+    private fun showAttachmentOptions() {
+        val dialog = BottomSheetDialog(this)
+        val view = LayoutInflater.from(this).inflate(R.layout.bottom_sheet_attachment, null)
+        view.findViewById<android.widget.Button>(R.id.btn_option_gallery).setOnClickListener {
+            pickFileLauncher.launch("image/*"); dialog.dismiss()
+        }
+        view.findViewById<android.widget.Button>(R.id.btn_option_file).setOnClickListener {
+            pickFileLauncher.launch("application/pdf"); dialog.dismiss()
+        }
+        dialog.setContentView(view)
+        dialog.show()
     }
 }

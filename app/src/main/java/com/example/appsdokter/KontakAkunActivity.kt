@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 
 class KontakAkunActivity : AppCompatActivity() {
 
@@ -35,8 +36,17 @@ class KontakAkunActivity : AppCompatActivity() {
             val email = data["email"].takeUnless { it.isNullOrEmpty() }
                 ?: FirebaseAuth.getInstance().currentUser?.email
                 ?: ""
+            val nomorHP = data["no_hp"].takeUnless { it.isNullOrEmpty() } ?: ""
             etEmail.setText(email)
-            etNomorHP.setText(data["no_hp"] ?: "")
+            etNomorHP.setText(nomorHP)
+
+            findViewById<TextView>(R.id.tvStatusNomor).apply {
+                text = if (nomorHP.isNotEmpty()) "Tersimpan" else "Belum disimpan"
+                setTextColor(
+                    if (nomorHP.isNotEmpty()) android.graphics.Color.rgb(36, 122, 98)
+                    else android.graphics.Color.rgb(145, 98, 27)
+                )
+            }
         }
 
         btnBack.setOnClickListener { finish() }
@@ -51,18 +61,43 @@ class KontakAkunActivity : AppCompatActivity() {
             etNomorHP.setSelection(etNomorHP.text.length)
         }
 
-        // Tanpa SMS berbayar: nomor HP disimpan sebagai data profil.
+        // Tanpa SMS/OTP: tombol ini menyimpan nomor sebagai data kontak.
         btnVerifikasiNomor.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Nomor HP tersimpan sebagai data kontak.",
-                Toast.LENGTH_SHORT
-            ).show()
+            val nomorHP = etNomorHP.text.toString().trim()
+            val nomorNormal = nomorHP.replace("[-\\s()]".toRegex(), "").removePrefix("+")
+
+            if (nomorNormal.isEmpty()) {
+                etNomorHP.error = "Nomor HP tidak boleh kosong"
+                etNomorHP.requestFocus()
+                return@setOnClickListener
+            }
+
+            val nomorSimpan = if (nomorNormal.startsWith("62")) "0" + nomorNormal.substring(2) else nomorNormal
+            if (!nomorSimpan.matches(Regex("^(08|62)[0-9]{8,14}$"))) {
+                etNomorHP.error = "Nomor HP tidak valid (contoh: 081234567890)"
+                etNomorHP.requestFocus()
+                return@setOnClickListener
+            }
+
+            lifecycleScope.launch {
+                val berhasil = UserProfileRepository.saveProfile(mapOf("no_hp" to nomorSimpan))
+                findViewById<TextView>(R.id.tvStatusNomor).apply {
+                    text = if (berhasil) "Tersimpan" else "Tersimpan lokal"
+                    setTextColor(if (berhasil) android.graphics.Color.rgb(36, 122, 98) else android.graphics.Color.rgb(145, 98, 27))
+                }
+                Toast.makeText(
+                    this@KontakAkunActivity,
+                    if (berhasil) "Nomor HP berhasil disimpan" else "Nomor tersimpan lokal",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         }
 
         btnSimpanKontak.setOnClickListener {
             val email = etEmail.text.toString().trim()
             val nomorHP = etNomorHP.text.toString().trim()
+                .replace("[-\\s()]".toRegex(), "")
+                .removePrefix("+")
 
             if (email.isEmpty()) {
                 etEmail.error = "Email tidak boleh kosong"
@@ -82,8 +117,9 @@ class KontakAkunActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            if (!nomorHP.matches(Regex("^(08|\\+628|628)[0-9]{8,12}$"))) {
-                etNomorHP.error = "Nomor HP tidak valid (contoh: 08xxxxxxxxxx)"
+            val nomorSimpan = if (nomorHP.startsWith("62")) "0" + nomorHP.substring(2) else nomorHP
+            if (!nomorSimpan.matches(Regex("^(08|62)[0-9]{8,14}$"))) {
+                etNomorHP.error = "Nomor HP tidak valid (contoh: 081234567890)"
                 etNomorHP.requestFocus()
                 return@setOnClickListener
             }
@@ -92,21 +128,45 @@ class KontakAkunActivity : AppCompatActivity() {
                 val berhasil = UserProfileRepository.saveProfile(
                     mapOf(
                         "email" to email,
-                        "no_hp" to nomorHP
+                        "no_hp" to nomorSimpan
                     )
                 )
 
+                var pesan = if (berhasil) {
+                    "Kontak akun berhasil disimpan"
+                } else {
+                    "Tersimpan lokal. Data online akan disinkronkan saat login."
+                }
+
+                // Update email Firebase Auth jika berubah
+                val currentUser = FirebaseAuth.getInstance().currentUser
+                val currentEmail = currentUser?.email ?: ""
+                if (email != currentEmail && email.isNotEmpty()) {
+                    try {
+                        currentUser?.updateEmail(email)?.await()
+                        pesan = "$pesan\nEmail login juga diperbarui. Silakan login ulang."
+                    } catch (e: Exception) {
+                        pesan = "$pesan\nGagal update email login: ${e.message}"
+                    }
+                }
+
                 Toast.makeText(
                     this@KontakAkunActivity,
-                    if (berhasil) {
-                        "Kontak akun berhasil disimpan"
-                    } else {
-                        "Tersimpan lokal. Data online akan disinkronkan saat login."
-                    },
-                    Toast.LENGTH_SHORT
+                    pesan,
+                    Toast.LENGTH_LONG
                 ).show()
 
-                if (berhasil) finish()
+                if (berhasil) {
+                    findViewById<TextView>(R.id.tvStatusNomor).apply {
+                        text = "Tersimpan"
+                        setTextColor(android.graphics.Color.rgb(36, 122, 98))
+                    }
+                } else {
+                    findViewById<TextView>(R.id.tvStatusNomor).apply {
+                        text = "Tersimpan lokal"
+                        setTextColor(android.graphics.Color.rgb(145, 98, 27))
+                    }
+                }
             }
         }
     }

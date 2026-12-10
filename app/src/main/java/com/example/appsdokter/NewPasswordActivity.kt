@@ -55,7 +55,13 @@ class NewPasswordActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            auth.currentUser?.updatePassword(newPass)?.addOnCompleteListener { task ->
+            val currentUser = auth.currentUser
+            if (currentUser == null) {
+                Toast.makeText(this, "Sesi pengguna tidak ditemukan. Silakan ulangi proses reset password.", Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+
+            currentUser.updatePassword(newPass).addOnCompleteListener { task ->
                 if (task.isSuccessful) {
                     Toast.makeText(this, "Password berhasil diubah", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this, VerifikasiBerhasilActivity::class.java)
