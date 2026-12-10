@@ -3,32 +3,32 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#F5F7FC">
+    android:background="#F5F7FC"
+    android:orientation="vertical">
 
-<!-- HEADER SERAGAM -->
+    <!-- HEADER SERAGAM -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="160dp"
+        android:background="@drawable/bg_header_profile"
+        android:gravity="bottom"
         android:orientation="vertical"
         android:paddingStart="22dp"
-        android:paddingEnd="22dp"
         android:paddingTop="30dp"
-        android:paddingBottom="20dp"
-        android:gravity="bottom"
-        android:background="@drawable/bg_header_profile">
+        android:paddingEnd="22dp"
+        android:paddingBottom="20dp">
 
         <ImageView
             android:id="@+id/btnKembali"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:src="@drawable/ic_arrow_back"
             android:background="@android:color/transparent"
-            android:scaleType="centerInside"
-            android:padding="12dp"
-            android:contentDescription="Kembali"
             android:clickable="true"
+            android:contentDescription="Kembali"
             android:focusable="true"
+            android:padding="12dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_arrow_back"
             android:tint="#FFFFFF" />
 
         <TextView
@@ -63,17 +63,17 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingStart="20dp"
-            android:paddingEnd="20dp"
             android:paddingTop="18dp"
+            android:paddingEnd="20dp"
             android:paddingBottom="24dp">
 
             <!-- Kartu 1: Antrean Aktif -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@drawable/bg_emergency_card"
                 android:orientation="vertical"
-                android:padding="18dp"
-                android:background="@drawable/bg_emergency_card">
+                android:padding="18dp">
 
                 <!-- Header Kartu -->
                 <RelativeLayout
@@ -90,14 +90,15 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvBadgeAntrean"
                         android:layout_width="wrap_content"
                         android:layout_height="26dp"
                         android:layout_alignParentEnd="true"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
                         android:background="@drawable/bg_queue_badge"
                         android:gravity="center"
-                        android:text="Hari ini"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="Terjadwal"
                         android:textColor="#115E36"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -109,8 +110,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:orientation="vertical"
-                    android:gravity="center">
+                    android:gravity="center"
+                    android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -120,6 +121,7 @@
                         android:textSize="13sp" />
 
                     <TextView
+                        android:id="@+id/tvNomorAntrean"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -129,6 +131,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvPoliFasilitas"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
@@ -164,6 +167,7 @@
                             android:textSize="12.5sp" />
 
                         <TextView
+                            android:id="@+id/tvWaktuTunggu"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
@@ -187,6 +191,7 @@
                             android:textSize="12.5sp" />
 
                         <TextView
+                            android:id="@+id/tvAntreanSaatIni"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
@@ -210,6 +215,7 @@
                             android:textSize="12.5sp" />
 
                         <TextView
+                            android:id="@+id/tvSisaAntrean"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
@@ -229,9 +235,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:background="@drawable/bg_emergency_card"
                 android:orientation="vertical"
-                android:padding="18dp"
-                android:background="@drawable/bg_emergency_card">
+                android:padding="18dp">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -246,8 +252,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <FrameLayout
                         android:layout_width="34dp"
@@ -258,16 +264,16 @@
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:layout_gravity="center"
-                            android:src="@drawable/ic_map_pin_outline"
-                            android:contentDescription="Lokasi" />
+                            android:contentDescription="Lokasi"
+                            android:src="@drawable/ic_map_pin_outline" />
 
                     </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginStart="12dp"
+                        android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView
@@ -278,10 +284,11 @@
                             android:textSize="12sp" />
 
                         <TextView
+                            android:id="@+id/tvLokasiPoli"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Gedung RS lantai 3"
+                            android:text="RS Soegaten"
                             android:textColor="#182D44"
                             android:textSize="12.5sp"
                             android:textStyle="bold" />
@@ -295,8 +302,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <FrameLayout
                         android:layout_width="34dp"
@@ -307,16 +314,16 @@
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:layout_gravity="center"
-                            android:src="@drawable/ic_user_outline"
-                            android:contentDescription="Dokter" />
+                            android:contentDescription="Dokter"
+                            android:src="@drawable/ic_user_outline" />
 
                     </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginStart="12dp"
+                        android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView
@@ -327,6 +334,7 @@
                             android:textSize="12sp" />
 
                         <TextView
+                            android:id="@+id/tvDokterPoli"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
@@ -339,13 +347,13 @@
 
                 </LinearLayout>
 
-                <!-- Jam Operasional -->
+                <!-- Jadwal Janji -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <FrameLayout
                         android:layout_width="34dp"
@@ -356,27 +364,28 @@
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:layout_gravity="center"
+                            android:contentDescription="Jadwal"
                             android:src="@drawable/ic_clock_outline"
-                            app:tint="#2374C6"
-                            android:contentDescription="Jam Operasional" />
+                            app:tint="#2374C6" />
 
                     </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginStart="12dp"
+                        android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Jam Operasional"
+                            android:text="Jadwal Konsultasi"
                             android:textColor="#64748B"
                             android:textSize="12sp" />
 
                         <TextView
+                            android:id="@+id/tvJamPoli"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
@@ -396,9 +405,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:background="@drawable/bg_emergency_card"
                 android:orientation="vertical"
-                android:padding="18dp"
-                android:background="@drawable/bg_emergency_card">
+                android:padding="18dp">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -413,10 +422,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:orientation="horizontal"
+                    android:background="@drawable/bg_history_item"
                     android:gravity="center_vertical"
-                    android:padding="12dp"
-                    android:background="@drawable/bg_history_item">
+                    android:orientation="horizontal"
+                    android:padding="12dp">
 
                     <TextView
                         android:layout_width="42dp"
@@ -431,8 +440,8 @@
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginStart="12dp"
+                        android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView
@@ -460,10 +469,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:orientation="horizontal"
+                    android:background="@drawable/bg_history_item"
                     android:gravity="center_vertical"
-                    android:padding="12dp"
-                    android:background="@drawable/bg_history_item">
+                    android:orientation="horizontal"
+                    android:padding="12dp">
 
                     <TextView
                         android:layout_width="42dp"
@@ -478,8 +487,8 @@
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginStart="12dp"
+                        android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView

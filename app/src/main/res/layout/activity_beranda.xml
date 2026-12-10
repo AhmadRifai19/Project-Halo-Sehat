@@ -8,8 +8,8 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="false"
-        android:clipToPadding="false">
+        android:clipToPadding="false"
+        android:fillViewport="false">
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -58,12 +58,10 @@
                 android:layout_width="63dp"
                 android:layout_height="63dp"
                 android:layout_gravity="top|end"
-                android:layout_marginEnd="18dp"
                 android:layout_marginTop="59dp"
-                android:src="@drawable/profile_ring"
-                android:contentDescription="Foto profil" />
-
-            <!-- ================= BANNER AI HEALTH ================= -->
+                android:layout_marginEnd="18dp"
+                android:contentDescription="Foto profil"
+                android:src="@drawable/profile_ring" />
 
             <ImageView
                 android:id="@+id/imgFotoProfilBeranda"
@@ -76,15 +74,16 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/profile_avatar" />
 
+            <!-- ================= BANNER AI HEALTH ================= -->
+
             <androidx.viewpager2.widget.ViewPager2
                 android:id="@+id/viewPagerBanner"
                 android:layout_width="match_parent"
                 android:layout_height="185dp"
                 android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
                 android:layout_marginTop="189dp"
+                android:layout_marginEnd="16dp"
                 android:orientation="horizontal" />
-
 
             <!-- ================= LAYANAN CEPAT ================= -->
 
@@ -102,10 +101,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="200dp"
                 android:layout_marginStart="19dp"
-                android:layout_marginEnd="19dp"
                 android:layout_marginTop="414dp"
-                android:orientation="horizontal"
+                android:layout_marginEnd="19dp"
                 android:gravity="center"
+                android:orientation="horizontal"
                 android:weightSum="3">
 
                 <!-- Kartu Buat Janji -->
@@ -113,22 +112,22 @@
                     android:id="@+id/cardBuatJanji"
                     android:layout_width="0dp"
                     android:layout_height="200dp"
-                    android:layout_weight="1"
                     android:layout_marginHorizontal="5dp"
-                    android:orientation="vertical"
-                    android:gravity="center"
+                    android:layout_weight="1"
                     android:background="@drawable/bg_service_card"
                     android:clickable="true"
-                    android:focusable="true">
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
                     <ImageView
                         android:layout_width="55dp"
                         android:layout_height="55dp"
-                        android:padding="7dp"
                         android:background="@drawable/bg_service_icon"
-                        android:src="@drawable/icon_buat_janji"
+                        android:contentDescription="Buat Janji"
+                        android:padding="7dp"
                         android:scaleType="fitCenter"
-                        android:contentDescription="Buat Janji" />
+                        android:src="@drawable/icon_buat_janji" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -143,10 +142,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
+                        android:gravity="center"
                         android:text="Daftar Konsultasi"
                         android:textColor="#8291A5"
-                        android:textSize="8sp"
-                        android:gravity="center" />
+                        android:textSize="8sp" />
 
                 </LinearLayout>
 
@@ -155,41 +154,41 @@
                     android:id="@+id/cardGawatDarurat"
                     android:layout_width="0dp"
                     android:layout_height="200dp"
-                    android:layout_weight="1"
                     android:layout_marginHorizontal="5dp"
-                    android:orientation="vertical"
-                    android:gravity="center"
+                    android:layout_weight="1"
                     android:background="@drawable/bg_service_card"
                     android:clickable="true"
-                    android:focusable="true">
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
                     <ImageView
                         android:layout_width="55dp"
                         android:layout_height="55dp"
-                        android:padding="7dp"
                         android:background="@drawable/bg_service_icon"
-                        android:src="@drawable/icon_emergency"
+                        android:contentDescription="Gawat Darurat"
+                        android:padding="7dp"
                         android:scaleType="fitCenter"
-                        android:contentDescription="Gawat Darurat" />
+                        android:src="@drawable/icon_emergency" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="7dp"
+                        android:gravity="center"
                         android:text="Gawat Darurat"
                         android:textColor="#19324D"
                         android:textSize="10sp"
-                        android:textStyle="bold"
-                        android:gravity="center" />
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
+                        android:gravity="center"
                         android:text="Pasien di prioritas"
                         android:textColor="#8291A5"
-                        android:textSize="8sp"
-                        android:gravity="center" />
+                        android:textSize="8sp" />
 
                 </LinearLayout>
 
@@ -198,22 +197,22 @@
                     android:id="@+id/cardCekAntrean"
                     android:layout_width="0dp"
                     android:layout_height="200dp"
-                    android:layout_weight="1"
                     android:layout_marginHorizontal="5dp"
-                    android:orientation="vertical"
-                    android:gravity="center"
+                    android:layout_weight="1"
                     android:background="@drawable/bg_service_card"
                     android:clickable="true"
-                    android:focusable="true">
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
                     <ImageView
                         android:layout_width="55dp"
                         android:layout_height="55dp"
-                        android:padding="7dp"
                         android:background="@drawable/bg_service_icon"
-                        android:src="@drawable/icon_cek_antrean"
+                        android:contentDescription="Cek Antrean"
+                        android:padding="7dp"
                         android:scaleType="fitCenter"
-                        android:contentDescription="Cek Antrean" />
+                        android:src="@drawable/icon_cek_antrean" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -228,15 +227,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
+                        android:gravity="center"
                         android:text="Lihat status Antrean"
                         android:textColor="#8291A5"
-                        android:textSize="8sp"
-                        android:gravity="center" />
+                        android:textSize="8sp" />
 
                 </LinearLayout>
 
             </LinearLayout>
-
 
             <!-- ================= JANJI TEMU MENDATANG ================= -->
 
@@ -251,58 +249,161 @@
                 android:textStyle="bold" />
 
             <!-- Kotak Janji Temu -->
-            <LinearLayout
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
                 android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
                 android:layout_marginTop="650dp"
-                android:orientation="vertical"
-                android:gravity="center"
+                android:layout_marginEnd="24dp"
                 android:background="@drawable/bg_service_card">
 
-                <!-- Ikon Kalender -->
-                <ImageView
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:src="@android:drawable/ic_menu_my_calendar"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Kalender" />
+                <!-- 1. TAMPILAN KOSONG (Belum ada janji temu) -->
+                <LinearLayout
+                    android:id="@+id/layoutJanjiKosong"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:visibility="visible">
 
-                <!-- Belum Ada Janji -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="Belum ada janji temu"
-                    android:textColor="#19324D"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
+                    <ImageView
+                        android:layout_width="35dp"
+                        android:layout_height="35dp"
+                        android:contentDescription="Kalender"
+                        android:scaleType="fitCenter"
+                        android:src="@android:drawable/ic_menu_my_calendar" />
 
-                <!-- Keterangan -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="Buat janji dengan dokter sesuai kebutuhan Anda."
-                    android:textColor="#8291A5"
-                    android:textSize="8sp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Belum ada janji temu"
+                        android:textColor="#19324D"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
-                <!-- Tombol Cari Dokter -->
-                <Button
-                    android:layout_width="105dp"
-                    android:layout_height="32dp"
-                    android:layout_marginTop="6dp"
-                    android:text="Cari Dokter"
-                    android:textSize="9sp"
-                    android:textStyle="bold"
-                    android:textColor="#FFFFFF"
-                    android:backgroundTint="#2780D1"
-                    android:minHeight="0dp"
-                    android:minWidth="0dp"
-                    android:padding="0dp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="Buat janji dengan dokter sesuai kebutuhan Anda."
+                        android:textColor="#8291A5"
+                        android:textSize="10sp" />
 
-            </LinearLayout>
+                    <Button
+                        android:id="@+id/btnCariDokter"
+                        android:layout_width="115dp"
+                        android:layout_height="34dp"
+                        android:layout_marginTop="10dp"
+                        android:backgroundTint="#2780D1"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:padding="0dp"
+                        android:text="Cari Dokter"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- 2. TAMPILAN AKTIF (Jika janji temu berhasil dibuat) -->
+                <LinearLayout
+                    android:id="@+id/layoutJanjiAktif"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:padding="18dp"
+                    android:visibility="gone">
+
+                    <!-- Baris Atas: Label & Badge Status -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvPoliJanji"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Poli Umum"
+                            android:textColor="#2879C7"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvStatusJanji"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_status_profil"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:text="Terjadwal"
+                            android:textColor="#185FA5"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Nama Dokter -->
+                    <TextView
+                        android:id="@+id/tvDokterJanji"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="dr. Andi Wijaya"
+                        android:textColor="#19324D"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <!-- Nama Fasilitas / RS -->
+                    <TextView
+                        android:id="@+id/tvFasilitasJanji"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="RSUD Kota Madiun"
+                        android:textColor="#63758A"
+                        android:textSize="12sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="12dp"
+                        android:background="#E6EDF5" />
+
+                    <!-- Baris Bawah: Tanggal/Jam & Tombol Lihat Antrean -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvWaktuJanji"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="12 Des 2026 • 09:00 WIB"
+                            android:textColor="#19324D"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Lihat detail →"
+                            android:textColor="#2879C7"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </FrameLayout>
 
         </FrameLayout>
 
