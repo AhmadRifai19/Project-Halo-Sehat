@@ -9,6 +9,7 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -37,8 +38,14 @@ class AiKonsulActivity : AppCompatActivity() {
         val pesan = findViewById<EditText>(R.id.et_ai_message)
         val kirim = findViewById<ImageButton>(R.id.btnKirimChat)
         val lampiran = findViewById<ImageView>(R.id.btnLampiran)
-        
-        // Lampiran
+        val scroll = findViewById<ScrollView>(R.id.konsulScrollView)
+
+        // Scroll ke kolom input saat fokus (agar tidak tertutup keyboard)
+        pesan.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                scroll.postDelayed({ scroll.fullScroll(View.FOCUS_DOWN) }, 250)
+            }
+        }
         val attachmentRecyclerView = findViewById<RecyclerView>(R.id.rvAttachmentsKonsul)
         attachmentAdapterKonsul = AttachmentAdapter(attachmentListKonsul) { uri ->
             attachmentListKonsul.remove(uri)
