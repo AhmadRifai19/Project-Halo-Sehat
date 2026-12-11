@@ -2,10 +2,13 @@ package com.example.appsdokter
 
 import android.net.Uri
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
+import android.view.LayoutInflater
 import android.view.animation.AnimationUtils
+import android.view.ViewGroup
 import android.widget.*
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -58,6 +61,16 @@ class AiConversationActivity : AppCompatActivity() {
         setContentView(R.layout.activity_ai_conversation)
 
         StatusBars.apply(this, findViewById(android.R.id.content))
+
+        // Keyboard insets: dorong konten ke atas saat keyboard terbuka
+        val contentRoot = findViewById<View>(android.R.id.content)
+        ViewCompat.setOnApplyWindowInsetsListener(contentRoot) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            contentRoot.setPadding(contentRoot.paddingLeft, bars.top, contentRoot.paddingRight, ime.bottom)
+            insets
+        }
+        // Insets akan dipanggil otomatis setelah view terpasang.
 
         val etPesan = findViewById<EditText>(R.id.etPesan)
         val btnKirimPesan = findViewById<ImageView>(R.id.btnKirimPesan)
